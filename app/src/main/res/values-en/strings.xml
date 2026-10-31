@@ -1,0 +1,29 @@
+<resources>
+    <!-- General & Application -->
+    <string name="app_name">Account Management</string>
+    <string name="home_page_title">Welcome!</string>
+
+    <!-- Login Screen (LoginActivity) -->
+    <string name="login_title">Application</string>
+    <string name="login_subtitle">Log in to your account</string>
+    <string name="email_hint">E-mail</string>
+    <string name="password_hint">Password</string>
+    <string name="login_button_text">LOG IN</string>
+    <string name="no_account_link">No account? <b><u>Sign up</u></b></string>
+
+    <!-- Register Screen (RegisterActivity) -->
+    <string name="register_title">Create an account</string>
+    <string name="name_hint">Last Name</string>
+    <string name="firstname_hint">First Name</string>
+    <string name="confirm_password_hint">Confirm password</string>
+    <string name="register_button_text">SIGN UP</string>
+    <string name="have_account_link">Already have an account? <b><u>Log in</u></b></string>
+
+    <!-- Home Screen (HomeActivity) -->
+    <string name="logout_button_text">LOG OUT</string>
+    <string name="welcome_user">Welcome, %s!</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="desc_mascot">Application mascot</string>
+
+</resources>
