@@ -1,0 +1,28 @@
+<resources>
+    <!-- Général & Application -->
+    <string name="app_name">Gestion Comptes</string>
+    <string name="home_page_title">Bienvenue !</string>
+
+    <!-- Écran de Connexion (LoginActivity) -->
+    <string name="login_title">Application</string>
+    <string name="login_subtitle">Connectez-vous à votre espace</string>
+    <string name="email_hint">E-mail</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="login_button_text">SE CONNECTER</string>
+    <string name="no_account_link">Pas de compte ? <b><u>S\'inscrire</u></b></string>
+
+    <!-- Écran d'Inscription (RegisterActivity) -->
+    <string name="register_title">Créer un compte</string>
+    <string name="name_hint">Nom</string>
+    <string name="firstname_hint">Prénom</string>
+    <string name="confirm_password_hint">Confirmer le mot de passe</string>
+    <string name="register_button_text">S\'INSCRIRE</string>
+    <string name="have_account_link">Déjà un compte ? <b><u>Se connecter</u></b></string>
+
+    <!-- Écran d'Accueil (HomeActivity) -->
+    <string name="logout_button_text">SE DÉCONNECTER</string>
+    <string name="welcome_user">Bienvenue, %s !</string>
+    <!-- Descriptions d'accessibilité -->
+    <string name="desc_mascot">Mascotte de l\'application</string>
+
+</resources>

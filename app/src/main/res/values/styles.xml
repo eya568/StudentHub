@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.Comptes.Input" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">@color/input_bg</item>
+        <item name="boxCornerRadiusTopStart">20dp</item>
+        <item name="boxCornerRadiusTopEnd">20dp</item>
+        <item name="boxCornerRadiusBottomStart">20dp</item>
+        <item name="boxCornerRadiusBottomEnd">20dp</item>
+        <!-- no underline -->
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <!-- visible hint / floating label -->
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="hintTextColor">@color/primary_brown</item>
+        <!-- visible icons -->
+        <item name="startIconTint">@color/primary_brown</item>
+        <item name="endIconTint">@color/primary_brown</item>
+    </style>
+</resources>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="screen_bg">#F3EEE3</color>
+
+    <color name="card_bg">#FFFFFF</color>
+
+    <color name="primary_brown">#78553B</color>
+
+    <color name="text_dark">#1E1A17</color>
+
+    <color name="input_bg">#F3EBE4</color>
+    <color name="text_hint">#8A7B70</color>
+</resources>
