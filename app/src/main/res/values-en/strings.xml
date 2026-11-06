@@ -22,6 +22,14 @@
     <!-- Home Screen (HomeActivity) -->
     <string name="logout_button_text">LOG OUT</string>
     <string name="welcome_user">Welcome, %s!</string>
+    <string name="home_section">Home</string>
+    <string name="calendar_section">Calendar</string>
+    <string name="notes_section">Notes</string>
+    <string name="profile_section">Profile</string>
+    <string name="materials_section">My Subjects</string>
+    <string name="tasks_section">My Tasks</string>
+    <string name="upcoming_events_section">Upcoming Events</string>
+
 
     <!-- Accessibility Descriptions -->
     <string name="desc_mascot">Application mascot</string>

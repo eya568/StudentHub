@@ -24,5 +24,13 @@
     <string name="welcome_user">Bienvenue, %s !</string>
     <!-- Descriptions d'accessibilité -->
     <string name="desc_mascot">Mascotte de l\'application</string>
+    <string name="home_section">Acceuil</string>
+    <string name="calendar_section">Calendrier</string>
+    <string name="notes_section">Notes</string>
+    <string name="profile_section">Profil</string>
+    <string name="materials_section">Mes matières</string>
+    <string name="tasks_section">Mes tâches</string>"
+    <string name="upcoming_events_section">Prochains évènements</string>"
+
 
 </resources>
