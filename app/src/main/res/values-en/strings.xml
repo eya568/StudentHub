@@ -29,7 +29,10 @@
     <string name="materials_section">My Subjects</string>
     <string name="tasks_section">My Tasks</string>
     <string name="upcoming_events_section">Upcoming Events</string>
-
+    <string name="home_title">StudentHub</string>
+    <string name="title_activity_main">Main Activity</string>
+    <string name="title_activity_home">Home</string>
+    <string name="title_activity_home_nav">Home Navigation</string>
 
     <!-- Accessibility Descriptions -->
     <string name="desc_mascot">Application mascot</string>

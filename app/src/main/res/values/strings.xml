@@ -21,7 +21,11 @@
 
     <!-- Écran d'Accueil (HomeActivity) -->
     <string name="logout_button_text">SE DÉCONNECTER</string>
+    <string name="home_title">StudentHub</string>
     <string name="welcome_user">Bienvenue, %s !</string>
+    <string name="title_activity_main">Écran Principal</string>
+    <string name="title_activity_home">Accueil</string>
+    <string name="title_activity_home_nav">Navigation Accueil</string>
     <!-- Descriptions d'accessibilité -->
     <string name="desc_mascot">Mascotte de l\'application</string>
     <string name="home_section">Acceuil</string>
@@ -29,8 +33,8 @@
     <string name="notes_section">Notes</string>
     <string name="profile_section">Profil</string>
     <string name="materials_section">Mes matières</string>
-    <string name="tasks_section">Mes tâches</string>"
-    <string name="upcoming_events_section">Prochains évènements</string>"
+    <string name="tasks_section">Mes tâches</string>
+    <string name="upcoming_events_section">Prochains évènements</string>
 
 
 </resources>

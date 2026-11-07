@@ -24,7 +24,7 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Welcome Header Card -->
+            <!-- Welcome, Header Card -->
             <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -42,7 +42,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="StudentHub"
+                        android:text="@string/home_page_title"
                         android:textColor="@color/primary_brown"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -51,7 +51,7 @@
                         android:id="@+id/tvWelcome"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Bonjour"
+                        android:text="@string/welcome_user"
                         android:textColor="@color/text_dark"
                         android:textSize="22sp"
                         android:textStyle="bold" />
