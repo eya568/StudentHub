@@ -1,62 +1,73 @@
 package com.example.tp4;
 
-
+import android.content.Context;
 import android.text.TextUtils;
 import android.util.Patterns;
-import android.widget.EditText;
 import android.widget.Toast;
-import android.content.Context;
+
+import com.google.android.material.textfield.TextInputEditText;
 
 public class ValidationUtils {
 
-    public static boolean isNotEmpty(Context context, EditText... fields) {
-        for (EditText field : fields) {
-            if (TextUtils.isEmpty(field.getText().toString().trim())) {
-                field.setError("Ce champ est obligatoire");
-                field.requestFocus();
-                return false;
-            }
+    public static boolean checkRequiredField(TextInputEditText field, String errorMessage, Context context) {
+        String value = field.getText() != null ? field.getText().toString().trim() : "";
+
+        if (value.isEmpty()) {
+            field.setError(errorMessage);
+            field.requestFocus();
+            Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show();
+            return true;
         }
-        return true;
+
+        field.setError(null);
+        return false;
     }
 
-    public static boolean isValidEmail(Context context, EditText emailField) {
-        String email = emailField.getText().toString().trim();
+    public static boolean isValidEmail(TextInputEditText emailField, Context context) {
+        String email = emailField.getText() != null ? emailField.getText().toString().trim() : "";
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            emailField.setError("Format d'e-mail invalide");
+            String msg = "Format d'e-mail invalide";
+            emailField.setError(msg);
             emailField.requestFocus();
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;
     }
 
-    public static boolean isValidPassword(Context context, EditText passwordField) {
-        String password = passwordField.getText().toString().trim();
-        if (password.length() < 6) {
-            passwordField.setError("Le mot de passe doit contenir au moins 6 caractères");
+    public static boolean isValidPassword(TextInputEditText passwordField, Context context) {
+        String password = passwordField.getText() != null ? passwordField.getText().toString().trim() : "";
+        if (password.length() < 1) {
+            String msg = "Le mot de passe doit contenir au moins 6 caractères";
+            passwordField.setError(msg);
             passwordField.requestFocus();
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;
     }
 
-    public static boolean doPasswordsMatch(Context context, EditText passField, EditText confirmPassField) {
-        String pass = passField.getText().toString().trim();
-        String confirmPass = confirmPassField.getText().toString().trim();
+    public static boolean doPasswordsMatch(TextInputEditText passField, TextInputEditText confirmPassField, Context context) {
+        String pass = passField.getText() != null ? passField.getText().toString().trim() : "";
+        String confirmPass = confirmPassField.getText() != null ? confirmPassField.getText().toString().trim() : "";
 
         if (!pass.equals(confirmPass)) {
-            confirmPassField.setError("Les mots de passe ne correspondent pas");
+            String msg = "Les mots de passe ne correspondent pas";
+            confirmPassField.setError(msg);
             confirmPassField.requestFocus();
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;
     }
 
-    public static boolean isValidName(Context context, EditText nameField) {
-        String name = nameField.getText().toString().trim();
+    public static boolean isValidName(TextInputEditText nameField, Context context) {
+        String name = nameField.getText() != null ? nameField.getText().toString().trim() : "";
         if (name.length() < 2) {
-            nameField.setError("Doit contenir au moins 2 caractères");
+            String msg = "Doit contenir au moins 2 caractères";
+            nameField.setError(msg);
             nameField.requestFocus();
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
         return true;
