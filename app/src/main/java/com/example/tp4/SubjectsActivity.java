@@ -36,6 +36,9 @@ public class SubjectsActivity extends AppCompatActivity {
 
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
+
         btnGoToAddSubject.setOnClickListener(v -> {
             Intent intent = new Intent(SubjectsActivity.this, AddSubjectActivity.class);
             intent.putExtra("USER_ID", userId);

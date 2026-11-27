@@ -8,16 +8,42 @@
     android:background="@color/screen_bg"
     tools:context=".SubjectsActivity">
 
-    <TextView
-        android:id="@+id/tvSubjectsTitle"
-        style="@style/AppTitle"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/headerLayout"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:text="@string/materials_section"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="8dp"
+        android:paddingTop="12dp"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnBack"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Retour"
+            android:textColor="@color/primary_brown"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSubjectsTitle"
+            style="@style/AppTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/materials_section"
+            android:textSize="20sp" />
+
+        <View
+            android:layout_width="70dp"
+            android:layout_height="1dp" />
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvEmptyMessage"
@@ -40,7 +66,7 @@
         android:layout_marginTop="16dp"
         android:layout_marginBottom="16dp"
         app:layout_constraintBottom_toTopOf="@+id/btnGoToAddSubject"
-        app:layout_constraintTop_toBottomOf="@+id/tvSubjectsTitle" />
+        app:layout_constraintTop_toBottomOf="@+id/headerLayout" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnGoToAddSubject"

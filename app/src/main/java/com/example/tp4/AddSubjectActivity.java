@@ -28,6 +28,8 @@ public class AddSubjectActivity extends AppCompatActivity {
         etTeacher = findViewById(R.id.etSubjectTeacher);
         etDesc = findViewById(R.id.etSubjectDesc);
         btnAdd = findViewById(R.id.btnAddSubject);
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
 
         dbHelper = new DatabaseHelper(this);
         userId = getIntent().getIntExtra("USER_ID", -1);

@@ -27,6 +27,8 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         tvDescription = findViewById(R.id.tvDetailDescription);
         btnEdit = findViewById(R.id.btnEdit);
         btnDelete = findViewById(R.id.btnDelete);
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
 
         dbHelper = new DatabaseHelper(this);
 
