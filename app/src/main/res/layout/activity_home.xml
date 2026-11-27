@@ -106,7 +106,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:backgroundTint="@color/primary_brown"
-                        android:text="Accéder à mes matières"
+                        android:text="@string/acc_der_mes_mati_res"
                         android:textColor="#FFFFFF"
                         android:textSize="13sp"
                         android:textStyle="bold"

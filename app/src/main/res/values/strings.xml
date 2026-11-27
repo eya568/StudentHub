@@ -41,6 +41,8 @@
     <string name="nom_de_la_mati_re">Nom de la matière</string>
     <string name="nouvelle_mati_re">Nouvelle matière</string>
     <string name="ajouter">AJOUTER</string>
+    <string name="retour">⬅️ Retour</string>
+    <string name="acc_der_mes_mati_res">Accéder à mes matières</string>
 
 
 </resources>

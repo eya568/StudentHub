@@ -37,4 +37,13 @@
         <item name="android:textStyle">bold</item>
         <item name="android:padding">10dp</item>
     </style>
+    <style name="AppTextButton" parent="Widget.MaterialComponents.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/primary_brown</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.05</item>
+        <item name="rippleColor">@color/primary_brown</item>
+    </style>
 </resources>
