@@ -99,5 +99,7 @@ public class AddSubjectActivity extends AppCompatActivity {
                 return false;
             }
         }
+
+        return success;
     }
 }
