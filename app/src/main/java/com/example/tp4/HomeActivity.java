@@ -13,8 +13,9 @@ import androidx.core.view.WindowInsetsCompat;
 public class HomeActivity extends AppCompatActivity {
 
     TextView tvWelcome;
-    Button btnAddMatiere;
+    Button btnMySubjects;
     int userId;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,12 +38,12 @@ public class HomeActivity extends AppCompatActivity {
         );
 
         tvWelcome = findViewById(R.id.tvWelcome);
+        btnMySubjects = findViewById(R.id.btnMySubjects);
 
         String userPrenom = getIntent().getStringExtra("USER_PRENOM");
         userId = getIntent().getIntExtra("USER_ID", -1);
-        btnAddMatiere = findViewById(R.id.btnAddMatiere);
 
-        btnAddMatiere.setOnClickListener(v -> {
+        btnMySubjects.setOnClickListener(v -> {
             Intent intent = new Intent(HomeActivity.this, SubjectsActivity.class);
             intent.putExtra("USER_ID", userId);
             startActivity(intent);
