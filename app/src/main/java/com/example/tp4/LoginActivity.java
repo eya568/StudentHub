@@ -21,6 +21,15 @@ public class LoginActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login);
+        SessionManager sessionManager = new SessionManager(this);
+        if (sessionManager.isLoggedIn()) {
+            Intent intent = new Intent(this, HomeActivity.class);
+            intent.putExtra("USER_PRENOM", sessionManager.getUserPrenom());
+            intent.putExtra("USER_ID", sessionManager.getUserId());
+            startActivity(intent);
+            finish();
+            return;
+        }
 
         loginButton = findViewById(R.id.btnLogin);
         emailEditText = findViewById(R.id.etEmail);
@@ -30,7 +39,6 @@ public class LoginActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
 
         loginButton.setOnClickListener(v -> {
-            // 1. Vérification centralisée
             if (ValidationUtils.checkRequiredField(emailEditText, "Veuillez saisir votre e-mail.", this)) return;
             if (ValidationUtils.checkRequiredField(passwordEditText, "Veuillez saisir votre mot de passe.", this)) return;
             if (!ValidationUtils.isValidEmail(emailEditText, this)) return;
@@ -40,6 +48,7 @@ public class LoginActivity extends AppCompatActivity {
 
             User user = dbHelper.checkUser(email, password);
             if (user != null) {
+                sessionManager.createLoginSession(user.getId(), user.getPrenom());
                 Toast.makeText(this, "Connexion réussie", Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(this, HomeActivity.class);
                 intent.putExtra("USER_PRENOM", user.getPrenom());

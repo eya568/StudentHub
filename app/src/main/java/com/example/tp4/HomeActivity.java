@@ -54,5 +54,26 @@ public class HomeActivity extends AppCompatActivity {
         } else {
             tvWelcome.setText(R.string.home_page_title);
         }
+        Button btnLogout = findViewById(R.id.btnLogout);
+
+        btnLogout.setOnClickListener(v -> {
+            SessionManager sessionManager = new SessionManager(this);
+            sessionManager.logout();
+
+            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
+
+        btnLogout.setOnClickListener(v -> {
+            SessionManager sessionManager = new SessionManager(this);
+            sessionManager.logout();
+
+            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
     }
 }
