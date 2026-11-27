@@ -43,7 +43,7 @@ public class HomeActivity extends AppCompatActivity {
 
         if (userPrenom != null && !userPrenom.isEmpty()) {
 
-                    tvWelcome.setText(super.getString(R.string.welcome_user, userPrenom));
+            tvWelcome.setText(getString(R.string.welcome_user, userPrenom));
         } else {
             tvWelcome.setText(R.string.home_page_title);
         }
