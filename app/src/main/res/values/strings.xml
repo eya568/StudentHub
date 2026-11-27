@@ -35,6 +35,12 @@
     <string name="materials_section">Mes matières</string>
     <string name="tasks_section">Mes tâches</string>
     <string name="upcoming_events_section">Prochains évènements</string>
+    <string name="description_optionnelle">Description (optionnelle)</string>
+    <string name="nom_de_l_enseignant">Nom de l\'enseignant</string>
+    <string name="code_de_la_mati_re">Code de la matière</string>
+    <string name="nom_de_la_mati_re">Nom de la matière</string>
+    <string name="nouvelle_mati_re">Nouvelle matière</string>
+    <string name="ajouter">AJOUTER</string>
 
 
 </resources>

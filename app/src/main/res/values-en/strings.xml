@@ -37,4 +37,11 @@
     <!-- Accessibility Descriptions -->
     <string name="desc_mascot">Application mascot</string>
 
+    <!-- Add Subject Screen (AddSubjectActivity) -->
+    <string name="nom_de_la_mati_re">Subject Name</string>
+    <string name="nouvelle_mati_re">New Subject</string>
+    <string name="ajouter">ADD</string>
+    <string name="description_optionnelle">Description (optional)</string>
+    <string name="nom_de_l_enseignant">Teacher Name</string>
+    <string name="code_de_la_mati_re">Subject Code</string>
 </resources>
