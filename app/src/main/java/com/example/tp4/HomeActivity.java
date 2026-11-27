@@ -43,7 +43,7 @@ public class HomeActivity extends AppCompatActivity {
         btnAddMatiere = findViewById(R.id.btnAddMatiere);
 
         btnAddMatiere.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, AddSubjectActivity.class);
+            Intent intent = new Intent(HomeActivity.this, SubjectsActivity.class);
             intent.putExtra("USER_ID", userId);
             startActivity(intent);
         });
