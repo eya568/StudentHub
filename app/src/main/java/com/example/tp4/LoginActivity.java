@@ -40,13 +40,18 @@ public class LoginActivity extends AppCompatActivity {
         //initializing the db helper
         dbHelper = new DatabaseHelper(this);
         loginButton.setOnClickListener(v -> {
-            String email = emailEditText.getText().toString();
-            String password = passwordEditText.getText().toString();
-            //check for empty fields
-            if (email.isEmpty() || password.isEmpty()) {
+            if (!ValidationUtils.isNotEmpty(this, emailEditText, passwordEditText)) {
                 Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
                 return;
             }
+
+            if (!ValidationUtils.isValidEmail(this, emailEditText)) {
+                return;
+            }
+
+            String email = emailEditText.getText().toString().trim();
+            String password = passwordEditText.getText().toString().trim();
+
             //check if user exists
             User user = dbHelper.checkUser(email, password);
             if (user != null) {
@@ -59,7 +64,6 @@ public class LoginActivity extends AppCompatActivity {
             } else {
                 Toast.makeText(this, "Identifiants incorrects", Toast.LENGTH_SHORT).show();
             }
-
         });
 
         //the button nav to register

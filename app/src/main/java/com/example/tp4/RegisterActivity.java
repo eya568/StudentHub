@@ -55,45 +55,42 @@ public class RegisterActivity extends AppCompatActivity {
             finish();
         });
     }
-    //Helper for format validation
     private boolean validateAndRegister() {
-        String nom = nomEditText.getText().toString().trim();
-        String prenom = prenomEditText.getText().toString().trim();
-        String email = emailEditText.getText().toString().trim();
-        String password = passwordEditText.getText().toString().trim();
-        String confirmPassword = confirmPasswordEditText.getText().toString().trim();
-
-        if (nom.isEmpty() || prenom.isEmpty() || email.isEmpty() || password.isEmpty() || confirmPassword.isEmpty()) {
+        // 1. Check if all fields are filled
+        if (!ValidationUtils.isNotEmpty(this, nomEditText, prenomEditText, emailEditText, passwordEditText, confirmPasswordEditText)) {
             Toast.makeText(this, "Veuillez remplir tous les champs", Toast.LENGTH_SHORT).show();
             return false;
         }
 
-        if (nom.length() < 2 || prenom.length() < 2) {
-            Toast.makeText(this, "Le nom et le prénom doivent contenir au moins 2 caractères", Toast.LENGTH_SHORT).show();
+        if (!ValidationUtils.isValidName(this, nomEditText) ||
+                !ValidationUtils.isValidName(this, prenomEditText)) {
             return false;
         }
 
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            Toast.makeText(this, "Format d'e-mail invalide", Toast.LENGTH_SHORT).show();
+        if (!ValidationUtils.isValidEmail(this, emailEditText)) {
             return false;
         }
 
-        if (password.length() < 6) {
-            Toast.makeText(this, "Le mot de passe doit contenir au moins 6 caractères", Toast.LENGTH_SHORT).show();
+        if (!ValidationUtils.isValidPassword(this, passwordEditText)) {
             return false;
         }
 
-        if (!password.equals(confirmPassword)) {
-            Toast.makeText(this, "Les mots de passe ne correspondent pas", Toast.LENGTH_SHORT).show();
+        if (!ValidationUtils.doPasswordsMatch(this, passwordEditText, confirmPasswordEditText)) {
             return false;
         }
 
+        String email = emailEditText.getText().toString().trim();
         if (dbHelper.checkEmailExists(email)) {
+            emailEditText.setError("Cet email est déjà utilisé");
+            emailEditText.requestFocus();
             Toast.makeText(this, "Cet email est déjà utilisé", Toast.LENGTH_SHORT).show();
             return false;
         }
 
-        // If all checks pass, insert into database
+        String nom = nomEditText.getText().toString().trim();
+        String prenom = prenomEditText.getText().toString().trim();
+        String password = passwordEditText.getText().toString().trim();
+
         boolean success = dbHelper.addUser(nom, prenom, email, password);
         if (success) {
             Toast.makeText(this, "Compte créé avec succès", Toast.LENGTH_SHORT).show();
