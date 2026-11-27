@@ -59,6 +59,7 @@ public class LoginActivity extends AppCompatActivity {
                 //start home activity
                 Intent intent = new Intent(this, HomeActivity.class);
                 intent.putExtra("USER_PRENOM", user.getPrenom());
+                intent.putExtra("USER_ID", user.getId());
                 startActivity(intent);
                 finish();
             } else {
