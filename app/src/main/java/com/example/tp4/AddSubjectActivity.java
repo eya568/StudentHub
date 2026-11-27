@@ -1,14 +1,11 @@
 package com.example.tp4;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -18,18 +15,13 @@ public class AddSubjectActivity extends AppCompatActivity {
     Button btnAdd;
     DatabaseHelper dbHelper;
     int userId;
+    boolean isEditMode = false;
+    int matiereId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_add_subject);
-
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
 
         etName = findViewById(R.id.etSubjectName);
         etCode = findViewById(R.id.etSubjectCode);
@@ -38,8 +30,20 @@ public class AddSubjectActivity extends AppCompatActivity {
         btnAdd = findViewById(R.id.btnAddSubject);
 
         dbHelper = new DatabaseHelper(this);
-
         userId = getIntent().getIntExtra("USER_ID", -1);
+
+        isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
+
+        if (isEditMode) {
+            matiereId = getIntent().getIntExtra("MATIERE_ID", -1);
+            etName.setText(getIntent().getStringExtra("MATIERE_NOM"));
+            etCode.setText(getIntent().getStringExtra("MATIERE_CODE"));
+            etTeacher.setText(getIntent().getStringExtra("MATIERE_ENSEIGNANT"));
+            etDesc.setText(getIntent().getStringExtra("MATIERE_DESC"));
+            btnAdd.setText("MODIFIER");
+        } else {
+            btnAdd.setText("AJOUTER");
+        }
 
         btnAdd.setOnClickListener(v -> {
             if (validerEtEnregistrer()) {
@@ -54,23 +58,46 @@ public class AddSubjectActivity extends AppCompatActivity {
         String teacher = etTeacher.getText() != null ? etTeacher.getText().toString().trim() : "";
         String desc = etDesc.getText() != null ? etDesc.getText().toString().trim() : "";
 
-        if (ValidationUtils.checkRequiredField(etName, "Veuillez saisir le nom de la matière.", this)) {
-            return false;
-        }
+        if (ValidationUtils.checkRequiredField(etName, "Veuillez saisir le nom de la matière.", this)) return false;
+        if (ValidationUtils.checkRequiredField(etCode, "Veuillez saisir le code de la matière.", this)) return false;
 
-        if (ValidationUtils.checkRequiredField(etCode, "Veuillez saisir le code de la matière.", this)) {
-            return false;
-        }
+        boolean success;
 
-        Matiere newMatiere = new Matiere(userId, name, code, teacher, desc);
-        boolean success = dbHelper.addMatiere(newMatiere);
+        if (isEditMode) {
+            Matiere updatedMatiere = new Matiere(matiereId, userId, name, code, teacher, desc);
+            success = dbHelper.updateMatiere(updatedMatiere);
 
-        if (success) {
-            Toast.makeText(this, "Matière ajoutée avec succès.", Toast.LENGTH_SHORT).show();
-            return true;
+            if (success) {
+                Toast.makeText(this, "Matière modifiée avec succès.", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
+                intent.putExtra("USER_ID", userId);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+                return true;
+            } else {
+                Toast.makeText(this, "Erreur lors de la modification.", Toast.LENGTH_SHORT).show();
+                return false;
+            }
+
         } else {
-            Toast.makeText(this, "Erreur lors de l'ajout.", Toast.LENGTH_SHORT).show();
-            return false;
+            Matiere newMatiere = new Matiere(userId, name, code, teacher, desc);
+            success = dbHelper.addMatiere(newMatiere);
+
+            if (success) {
+                Toast.makeText(this, "Matière ajoutée avec succès.", Toast.LENGTH_SHORT).show();
+
+                Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
+                intent.putExtra("USER_ID", userId);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+                return true;
+            } else {
+                Toast.makeText(this, "Erreur lors de l'ajout.", Toast.LENGTH_SHORT).show();
+                return false;
+            }
         }
     }
 }

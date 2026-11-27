@@ -1,6 +1,8 @@
 package com.example.tp4;
 
-public class Matiere {
+import java.io.Serializable;
+
+public class Matiere implements Serializable {
     private int id;
     private int userId;
     private String nom;
