@@ -48,6 +48,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_MAT_ENSEIGNANT + " TEXT, "
                 + COL_MAT_DESC + " TEXT, "
                 + "FOREIGN KEY(" + COL_MAT_USER_ID + ") REFERENCES " + TABLE_USERS + "(" + COLUMN_ID + "))";
+        db.execSQL(CREATE_MATIERES_TABLE);
         db.execSQL(CREATE_USERS_TABLE);
     }
 

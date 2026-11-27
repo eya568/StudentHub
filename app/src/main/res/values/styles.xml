@@ -16,4 +16,25 @@
         <item name="startIconTint">@color/primary_brown</item>
         <item name="endIconTint">@color/primary_brown</item>
     </style>
+
+    <!-- Style pour les boutons principaux -->
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="backgroundTint">@color/primary_brown</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.1</item>
+    </style>
+
+    <!-- Style pour les titres de page -->
+    <style name="AppTitle" parent="TextAppearance.MaterialComponents.Headline5">
+        <item name="android:textColor">@color/primary_brown</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">10dp</item>
+    </style>
 </resources>
