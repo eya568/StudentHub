@@ -118,7 +118,17 @@
                     android:text="@string/ajouter" />
 
             </LinearLayout>
+
         </androidx.cardview.widget.CardView>
+
     </FrameLayout>
+
 </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/bottom_nav_menu" />
+
 </LinearLayout>

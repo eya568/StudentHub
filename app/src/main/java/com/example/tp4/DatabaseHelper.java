@@ -65,7 +65,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COLUMN_NOM, nom);
         values.put(COLUMN_PRENOM, prenom);
         values.put(COLUMN_EMAIL, email);
-        values.put(COLUMN_PASSWORD, password);
+        values.put(COLUMN_PASSWORD, ValidationUtils.hashPassword(password));
 
         long result = db.insert(TABLE_USERS, null, values);
         db.close();
@@ -76,8 +76,9 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         User user = null;
 
+        String hashedPassword = ValidationUtils.hashPassword(password);
         String selection = COLUMN_EMAIL + " = ? AND " + COLUMN_PASSWORD + " = ?";
-        String[] selectionArgs = { email, password };
+        String[] selectionArgs = { email, hashedPassword };
 
         Cursor cursor = db.query(TABLE_USERS, null, selection, selectionArgs, null, null, null);
         if (cursor != null && cursor.moveToFirst()) {

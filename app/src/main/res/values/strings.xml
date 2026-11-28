@@ -43,6 +43,13 @@
     <string name="ajouter">AJOUTER</string>
     <string name="retour">⬅️ Retour</string>
     <string name="acc_der_mes_mati_res">Accéder à mes matières</string>
+    <string name="enseignant">Enseignant</string>
+    <string name="description">Description</string>
+    <string name="description_de_la_mati_re">Description de la matière</string>
+    <string name="modifier">MODIFIER</string>
+    <string name="supprimer">SUPPRIMER</string>
+    <string name="code">Code</string>
+    <string name="aucune_mati_re_ajout_e_pour_le_moment">Aucune matière ajoutée pour le moment.</string>
 
 
 </resources>
