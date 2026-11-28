@@ -21,12 +21,22 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public static final String COLUMN_PASSWORD = "password";
     //matier
     public static final String TABLE_MATIERES = "matieres";
+    public static final String TABLE_TASKS = "tasks";
     public static final String COL_MAT_ID = "id";
     public static final String COL_MAT_USER_ID = "user_id";
     public static final String COL_MAT_NOM = "nom";
     public static final String COL_MAT_CODE = "code";
     public static final String COL_MAT_ENSEIGNANT = "enseignant";
     public static final String COL_MAT_DESC = "description";
+    // Colonnes de la table tasks
+    public static final String COL_TASK_ID = "id";
+    public static final String COL_TASK_TITLE = "title";
+    public static final String COL_TASK_DESCRIPTION = "description";
+    public static final String COL_TASK_DUE_DATE = "due_date";
+    public static final String COL_TASK_PRIORITY = "priority";
+    public static final String COL_TASK_STATUS = "status";
+    public static final String COL_TASK_SUBJECT_ID = "subject_id";
+    public static final String COL_TASK_USER_ID = "user_id";
     public DatabaseHelper(Context context) {
         super(context, DATABASE_NAME, null, DATABASE_VERSION);
     }
@@ -39,6 +49,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COLUMN_PRENOM + " TEXT NOT NULL, "
                 + COLUMN_EMAIL + " TEXT UNIQUE NOT NULL, "
                 + COLUMN_PASSWORD + " TEXT NOT NULL" + ")";
+        db.execSQL(CREATE_USERS_TABLE);
         //create table matier
         String CREATE_MATIERES_TABLE = "CREATE TABLE " + TABLE_MATIERES + "("
                 + COL_MAT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
@@ -49,14 +60,43 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                 + COL_MAT_DESC + " TEXT, "
                 + "FOREIGN KEY(" + COL_MAT_USER_ID + ") REFERENCES " + TABLE_USERS + "(" + COLUMN_ID + "))";
         db.execSQL(CREATE_MATIERES_TABLE);
-        db.execSQL(CREATE_USERS_TABLE);
+        // Ajout de données de task
+        // Create table tasks
+        String CREATE_TASKS_TABLE = "CREATE TABLE " + TABLE_TASKS + "("
+                + COL_TASK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                + COL_TASK_TITLE + " TEXT NOT NULL, "
+                + COL_TASK_DESCRIPTION + " TEXT, "
+                + COL_TASK_DUE_DATE + " TEXT, "
+                + COL_TASK_PRIORITY + " TEXT, "
+                + COL_TASK_STATUS + " TEXT, "
+                + COL_TASK_SUBJECT_ID + " INTEGER NOT NULL, "
+                + COL_TASK_USER_ID + " INTEGER NOT NULL, "
+                + "FOREIGN KEY(" + COL_TASK_SUBJECT_ID + ") REFERENCES " + TABLE_MATIERES + "(" + COL_MAT_ID + ") ON DELETE CASCADE)";
+        db.execSQL(CREATE_TASKS_TABLE);
+
+
     }
 
+
+    //new version of onupgrade
+    //so that the user and matier table
+    //aren't deleted when the database is upgraded
+    //with the new task table
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_MATIERES);
-        onCreate(db);
+        if (oldVersion < 2) {
+            String CREATE_TASKS_TABLE = "CREATE TABLE IF NOT EXISTS " + TABLE_TASKS + "("
+                    + COL_TASK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
+                    + COL_TASK_TITLE + " TEXT NOT NULL, "
+                    + COL_TASK_DESCRIPTION + " TEXT, "
+                    + COL_TASK_DUE_DATE + " TEXT, "
+                    + COL_TASK_PRIORITY + " TEXT, "
+                    + COL_TASK_STATUS + " TEXT, "
+                    + COL_TASK_SUBJECT_ID + " INTEGER NOT NULL, "
+                    + COL_TASK_USER_ID + " INTEGER NOT NULL, "
+                    + "FOREIGN KEY(" + COL_TASK_SUBJECT_ID + ") REFERENCES " + TABLE_MATIERES + "(" + COL_MAT_ID + ") ON DELETE CASCADE)";
+            db.execSQL(CREATE_TASKS_TABLE);
+        }
     }
 
     public boolean addUser(String nom, String prenom, String email, String password) {
@@ -156,6 +196,98 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public boolean deleteMatiere(int id) {
         SQLiteDatabase db = this.getWritableDatabase();
         int result = db.delete(TABLE_MATIERES, COL_MAT_ID + "=?", new String[]{String.valueOf(id)});
+        db.close();
+        return result > 0;
+    }
+
+    //crude for task
+    //crud task
+    public boolean addTask(Task task) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TASK_TITLE, task.getTitle());
+        values.put(COL_TASK_DESCRIPTION, task.getDescription());
+        values.put(COL_TASK_DUE_DATE, task.getDueDate());
+        values.put(COL_TASK_PRIORITY, task.getPriority());
+        values.put(COL_TASK_STATUS, task.getStatus());
+        values.put(COL_TASK_SUBJECT_ID, task.getSubjectId());
+        values.put(COL_TASK_USER_ID, task.getUserId());
+        long result = db.insert(TABLE_TASKS, null, values);
+        db.close();
+        return result != -1;
+    }
+
+    public List<Task> getAllTasksByUser(int userId) {
+        List<Task> tasks = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_TASKS, null, COL_TASK_USER_ID + "=?",
+                new String[]{String.valueOf(userId)}, null, null, null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                Task task = new Task(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_TITLE)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DESCRIPTION)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DUE_DATE)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_PRIORITY)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_STATUS)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_SUBJECT_ID)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_USER_ID))
+                );
+                tasks.add(task);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        db.close();
+        return tasks;
+    }
+
+    public List<Task> getTasksBySubject(int subjectId) {
+        List<Task> tasks = new ArrayList<>();
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_TASKS, null, COL_TASK_SUBJECT_ID + "=?",
+                new String[]{String.valueOf(subjectId)}, null, null, null);
+
+        if (cursor.moveToFirst()) {
+            do {
+                Task task = new Task(
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_ID)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_TITLE)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DESCRIPTION)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_DUE_DATE)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_PRIORITY)),
+                        cursor.getString(cursor.getColumnIndexOrThrow(COL_TASK_STATUS)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_SUBJECT_ID)),
+                        cursor.getInt(cursor.getColumnIndexOrThrow(COL_TASK_USER_ID))
+                );
+                tasks.add(task);
+            } while (cursor.moveToNext());
+        }
+        cursor.close();
+        db.close();
+        return tasks;
+    }
+
+    public boolean updateTask(Task task) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COL_TASK_TITLE, task.getTitle());
+        values.put(COL_TASK_DESCRIPTION, task.getDescription());
+        values.put(COL_TASK_DUE_DATE, task.getDueDate());
+        values.put(COL_TASK_PRIORITY, task.getPriority());
+        values.put(COL_TASK_STATUS, task.getStatus());
+        values.put(COL_TASK_SUBJECT_ID, task.getSubjectId());
+        values.put(COL_TASK_USER_ID, task.getUserId());
+        int result = db.update(TABLE_TASKS, values, COL_TASK_ID + "=?",
+                new String[]{String.valueOf(task.getId())});
+        db.close();
+        return result > 0;
+    }
+
+    public boolean deleteTask(int id) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        int result = db.delete(TABLE_TASKS, COL_TASK_ID + "=?", new String[]{String.valueOf(id)});
         db.close();
         return result > 0;
     }
