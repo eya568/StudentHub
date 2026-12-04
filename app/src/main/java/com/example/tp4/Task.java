@@ -11,8 +11,9 @@ public class Task {
     private String status;
     private int subjectId;
     private int userId;
+    private String subjectName;
 
-    // Constructeur
+    // Constructeurs
     public Task(int id, String title, String description, String dueDate,
                 String priority, String status, int subjectId, int userId) {
         this.id = id;
@@ -23,8 +24,14 @@ public class Task {
         this.status = status;
         this.subjectId = subjectId;
         this.userId = userId;
+        this.subjectName = subjectName;
     }
-
+    public Task(int id, String title, String description, String dueDate,
+                String priority, String status, int subjectId, int userId,
+                String subjectName) {
+        this(id, title, description, dueDate, priority, status, subjectId, userId);
+        this.subjectName = subjectName;
+    }
     // Getters
     public int getId() { return id; }
     public String getTitle() { return title; }
@@ -34,6 +41,7 @@ public class Task {
     public String getStatus() { return status; }
     public int getSubjectId() { return subjectId; }
     public int getUserId() { return userId; }
+    public String getSubjectName() { return subjectName; }
 
     // Setters
     public void setId(int id) { this.id = id; }
@@ -44,4 +52,6 @@ public class Task {
     public void setStatus(String status) { this.status = status; }
     public void setSubjectId(int subjectId) { this.subjectId = subjectId; }
     public void setUserId(int userId) { this.userId = userId; }
+    public void setSubjectName(String subjectName) { this.subjectName = subjectName; }
+
 }
