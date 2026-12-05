@@ -1,27 +1,47 @@
 package com.example.tp4;
 
 import android.content.Context;
-import android.text.TextUtils;
 import android.util.Patterns;
+import android.view.ViewParent;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import com.google.android.material.textfield.TextInputEditText;
+import com.google.android.material.textfield.TextInputLayout;
 
 import java.security.MessageDigest;
 
 public class ValidationUtils {
 
+    public static void setErrorOnField(EditText field, String errorMessage) {
+        if (field == null) return;
+        ViewParent parent = field.getParent();
+        while (parent != null && !(parent instanceof TextInputLayout)) {
+            parent = parent.getParent();
+        }
+        if (parent instanceof TextInputLayout) {
+            TextInputLayout til = (TextInputLayout) parent;
+            til.setError(errorMessage);
+        } else {
+            field.setError(errorMessage);
+        }
+    }
+
+    public static void clearErrorOnField(EditText field) {
+        setErrorOnField(field, null);
+    }
+
     public static boolean checkRequiredField(TextInputEditText field, String errorMessage, Context context) {
         String value = field.getText() != null ? field.getText().toString().trim() : "";
 
         if (value.isEmpty()) {
-            field.setError(errorMessage);
+            setErrorOnField(field, errorMessage);
             field.requestFocus();
             Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show();
             return true;
         }
 
-        field.setError(null);
+        clearErrorOnField(field);
         return false;
     }
 
@@ -29,23 +49,25 @@ public class ValidationUtils {
         String email = emailField.getText() != null ? emailField.getText().toString().trim() : "";
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
             String msg = "Format d'e-mail invalide";
-            emailField.setError(msg);
+            setErrorOnField(emailField, msg);
             emailField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
+        clearErrorOnField(emailField);
         return true;
     }
 
     public static boolean isValidPassword(TextInputEditText passwordField, Context context) {
         String password = passwordField.getText() != null ? passwordField.getText().toString().trim() : "";
-        if (password.length() < 1) {
+        if (password.length() < 6) {
             String msg = "Le mot de passe doit contenir au moins 6 caractères";
-            passwordField.setError(msg);
+            setErrorOnField(passwordField, msg);
             passwordField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
+        clearErrorOnField(passwordField);
         return true;
     }
 
@@ -55,11 +77,12 @@ public class ValidationUtils {
 
         if (!pass.equals(confirmPass)) {
             String msg = "Les mots de passe ne correspondent pas";
-            confirmPassField.setError(msg);
+            setErrorOnField(confirmPassField, msg);
             confirmPassField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
+        clearErrorOnField(confirmPassField);
         return true;
     }
 
@@ -67,11 +90,12 @@ public class ValidationUtils {
         String name = nameField.getText() != null ? nameField.getText().toString().trim() : "";
         if (name.length() < 2) {
             String msg = "Doit contenir au moins 2 caractères";
-            nameField.setError(msg);
+            setErrorOnField(nameField, msg);
             nameField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
             return false;
         }
+        clearErrorOnField(nameField);
         return true;
     }
 

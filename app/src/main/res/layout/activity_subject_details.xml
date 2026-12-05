@@ -116,7 +116,7 @@
                         android:layout_weight="1"
                         android:backgroundTint="@color/primary_brown"
                         android:text="@string/modifier"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:cornerRadius="28dp" />
@@ -127,9 +127,9 @@
                         android:layout_height="56dp"
                         android:layout_marginStart="8dp"
                         android:layout_weight="1"
-                        android:backgroundTint="#D32F2F"
+                        android:backgroundTint="@color/color_delete"
                         android:text="@string/supprimer"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold"
                         app:cornerRadius="28dp" />

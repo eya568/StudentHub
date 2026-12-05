@@ -41,6 +41,7 @@
                     android:textStyle="bold" />
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilNom"
                     style="@style/Widget.Comptes.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -56,6 +57,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilPrenom"
                     style="@style/Widget.Comptes.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -72,6 +74,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilRegEmail"
                     style="@style/Widget.Comptes.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -88,6 +91,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilRegPassword"
                     style="@style/Widget.Comptes.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -105,6 +109,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilConfirmPassword"
                     style="@style/Widget.Comptes.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -120,7 +125,6 @@
                         android:inputType="textPassword"
                         android:textColor="@color/text_dark" />
                 </com.google.android.material.textfield.TextInputLayout>
-
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnRegister"

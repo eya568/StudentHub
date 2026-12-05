@@ -24,7 +24,6 @@ public class Task {
         this.status = status;
         this.subjectId = subjectId;
         this.userId = userId;
-        this.subjectName = subjectName;
     }
     public Task(int id, String title, String description, String dueDate,
                 String priority, String status, int subjectId, int userId,

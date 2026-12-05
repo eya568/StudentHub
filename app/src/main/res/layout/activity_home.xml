@@ -107,7 +107,7 @@
                         android:layout_height="48dp"
                         android:backgroundTint="@color/primary_brown"
                         android:text="@string/acc_der_mes_mati_res"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="13sp"
                         android:textStyle="bold"
                         app:cornerRadius="24dp" />
@@ -137,6 +137,17 @@
                         android:textColor="@color/text_dark"
                         android:textSize="18sp"
                         android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnMyTasks"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:backgroundTint="@color/primary_brown"
+                        android:text="Accéder à mes tâches"
+                        android:textColor="@color/white"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="24dp" />
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

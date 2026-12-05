@@ -11,7 +11,7 @@ import java.util.List;
 
 public class DatabaseHelper extends SQLiteOpenHelper {
     private static final String DATABASE_NAME = "gestion_comptes.db";
-    private static final int DATABASE_VERSION = 2;
+    private static final int DATABASE_VERSION = 3;
 
     public static final String TABLE_USERS = "users";
     public static final String COLUMN_ID = "id";
@@ -46,7 +46,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
 
 
     private String getCreateUsersTableSql() {
-        return "CREATE TABLE " + TABLE_USERS + "("
+        return "CREATE TABLE IF NOT EXISTS " + TABLE_USERS + "("
                 + COLUMN_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + COLUMN_NOM + " TEXT NOT NULL, "
                 + COLUMN_PRENOM + " TEXT NOT NULL, "
@@ -55,7 +55,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     private String getCreateMatieresTableSql() {
-        return "CREATE TABLE " + TABLE_MATIERES + "("
+        return "CREATE TABLE IF NOT EXISTS " + TABLE_MATIERES + "("
                 + COL_MAT_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + COL_MAT_USER_ID + " INTEGER NOT NULL, "
                 + COL_MAT_NOM + " TEXT NOT NULL, "
@@ -66,7 +66,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     }
 
     private String getCreateTasksTableSql() {
-        return "CREATE TABLE " + TABLE_TASKS + "("
+        return "CREATE TABLE IF NOT EXISTS " + TABLE_TASKS + "("
                 + COL_TASK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
                 + COL_TASK_TITLE + " TEXT NOT NULL, "
                 + COL_TASK_DESCRIPTION + " TEXT, "
@@ -84,24 +84,20 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         db.execSQL(getCreateMatieresTableSql());
         db.execSQL(getCreateTasksTableSql());
     }
-    //new version of onupgrade
-    //so that the user and matier table
-    //aren't deleted when the database is upgraded
-    //with the new task table
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        if (oldVersion < 2) {
-            db.execSQL("CREATE TABLE IF NOT EXISTS " + TABLE_TASKS + "("
-                    + COL_TASK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, "
-                    + COL_TASK_TITLE + " TEXT NOT NULL, "
-                    + COL_TASK_DESCRIPTION + " TEXT, "
-                    + COL_TASK_DUE_DATE + " TEXT, "
-                    + COL_TASK_PRIORITY + " TEXT, "
-                    + COL_TASK_STATUS + " TEXT, "
-                    + COL_TASK_SUBJECT_ID + " INTEGER NOT NULL, "
-                    + COL_TASK_USER_ID + " INTEGER NOT NULL, "
-                    + "FOREIGN KEY(" + COL_TASK_SUBJECT_ID + ") REFERENCES " + TABLE_MATIERES + "(" + COL_MAT_ID + ") ON DELETE CASCADE)");
+        if (oldVersion < 3) {
+            db.execSQL(getCreateTasksTableSql());
         }
+    }
+
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        super.onOpen(db);
+        db.execSQL(getCreateUsersTableSql());
+        db.execSQL(getCreateMatieresTableSql());
+        db.execSQL(getCreateTasksTableSql());
     }
 
 
@@ -272,11 +268,16 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<Task> getAllTasksByUser(int userId) {
         List<Task> tasks = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(TABLE_TASKS, null, COL_TASK_USER_ID + "=?",
-                new String[]{String.valueOf(userId)}, null, null, null);
+        
+        String query = "SELECT t.*, t." + COL_TASK_ID + " as task_id, m." + COL_MAT_NOM + " as subject_name " +
+                       "FROM " + TABLE_TASKS + " t " +
+                       "JOIN " + TABLE_MATIERES + " m ON t." + COL_TASK_SUBJECT_ID + " = m." + COL_MAT_ID + " " +
+                       "WHERE t." + COL_TASK_USER_ID + " = ?";
+                       
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(userId)});
         if (cursor.moveToFirst()) {
             do {
-                tasks.add(taskFromCursor(cursor));
+                tasks.add(taskWithSubjectFromCursor(cursor));
             } while (cursor.moveToNext());
         }
         cursor.close();

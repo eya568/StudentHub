@@ -62,7 +62,7 @@ public class RegisterActivity extends AppCompatActivity {
         String email = emailEditText.getText().toString().trim();
         if (dbHelper.checkEmailExists(email)) {
             String msg = "Cet email est déjà utilisé";
-            emailEditText.setError(msg);
+            ValidationUtils.setErrorOnField(emailEditText, msg);
             emailEditText.requestFocus();
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
             return false;

@@ -4,6 +4,7 @@ import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,12 +48,14 @@ public class AddTask extends AppCompatActivity {
         spinnerMatiere = findViewById(R.id.spinnerMatiere);
         spinnerPriority = findViewById(R.id.spinnerPriority);
         btnSaveTask = findViewById(R.id.btnSaveTask);
+        Button btnBack = findViewById(R.id.btnBack);
+        btnBack.setOnClickListener(v -> finish());
 
         loadMatieres();
 
         ArrayAdapter<String> priorityAdapter = new ArrayAdapter<>(
                 this,
-                android.R.layout.simple_list_item_1,
+                R.layout.item_dropdown,
                 new String[]{"Basse", "Moyenne", "Haute"});
         spinnerPriority.setAdapter(priorityAdapter);
 
@@ -77,12 +80,13 @@ public class AddTask extends AppCompatActivity {
 
         ArrayAdapter<String> adapter = new ArrayAdapter<>(
                 this,
-                android.R.layout.simple_list_item_1,
+                R.layout.item_dropdown,
                 noms);
         spinnerMatiere.setAdapter(adapter);
 
         spinnerMatiere.setOnItemClickListener((parent, view, position, id) -> {
             selectedSubjectId = matieres.get(position).getId();
+            ValidationUtils.clearErrorOnField(spinnerMatiere);
         });
     }
 
@@ -93,6 +97,7 @@ public class AddTask extends AppCompatActivity {
                 (view, year, month, dayOfMonth) -> {
                     String date = String.format("%04d-%02d-%02d", year, month + 1, dayOfMonth);
                     etDueDate.setText(date);
+                    ValidationUtils.clearErrorOnField(etDueDate);
                 },
                 c.get(Calendar.YEAR),
                 c.get(Calendar.MONTH),
@@ -101,22 +106,34 @@ public class AddTask extends AppCompatActivity {
     }
 
     private void saveTask() {
-        String title = etTitle.getText().toString().trim();
-        String description = etDescription.getText().toString().trim();
-        String dueDate = etDueDate.getText().toString().trim();
-        String priority = spinnerPriority.getText().toString().trim();
+        String title = etTitle.getText() != null ? etTitle.getText().toString().trim() : "";
+        String description = etDescription.getText() != null ? etDescription.getText().toString().trim() : "";
+        String dueDate = etDueDate.getText() != null ? etDueDate.getText().toString().trim() : "";
+        String priority = spinnerPriority.getText() != null ? spinnerPriority.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(title)) {
-            etTitle.setError("Le titre est obligatoire");
+            ValidationUtils.setErrorOnField(etTitle, "Le titre est obligatoire");
+            etTitle.requestFocus();
             return;
+        } else {
+            ValidationUtils.clearErrorOnField(etTitle);
         }
-        if (TextUtils.isEmpty(dueDate)) {
-            etDueDate.setError("La date limite est obligatoire");
-            return;
-        }
+
         if (selectedSubjectId == -1) {
+            ValidationUtils.setErrorOnField(spinnerMatiere, "Choisissez une matière");
+            spinnerMatiere.requestFocus();
             Toast.makeText(this, "Choisissez une matière", Toast.LENGTH_SHORT).show();
             return;
+        } else {
+            ValidationUtils.clearErrorOnField(spinnerMatiere);
+        }
+
+        if (TextUtils.isEmpty(dueDate)) {
+            ValidationUtils.setErrorOnField(etDueDate, "La date limite est obligatoire");
+            etDueDate.requestFocus();
+            return;
+        } else {
+            ValidationUtils.clearErrorOnField(etDueDate);
         }
 
         Task task = new Task(

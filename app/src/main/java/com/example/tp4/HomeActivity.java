@@ -49,6 +49,13 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
+        Button btnMyTasks = findViewById(R.id.btnMyTasks);
+        btnMyTasks.setOnClickListener(v -> {
+            Intent intent = new Intent(HomeActivity.this, TasksActivity.class);
+            intent.putExtra("USER_ID", userId);
+            startActivity(intent);
+        });
+
         if (userPrenom != null && !userPrenom.isEmpty()) {
             tvWelcome.setText(getString(R.string.welcome_user, userPrenom));
         } else {
