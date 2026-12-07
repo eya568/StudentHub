@@ -143,7 +143,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
                         android:backgroundTint="@color/primary_brown"
-                        android:text="Accéder à mes tâches"
+                        android:text="@string/acc_der_mes_taches"
                         android:textColor="@color/white"
                         android:textSize="13sp"
                         android:textStyle="bold"

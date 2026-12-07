@@ -104,4 +104,15 @@
     <string name="a_faire">To do</string>
     <string name="termine">Done</string>
     <string name="la_priorite_est_obligatoire">Please select priority</string>
+    <string name="matiere_modifiee_avec_succes">Subject modified successfully.</string>
+    <string name="matiere_supprimee_avec_succes">Subject deleted successfully.</string>
+    <string name="aucune_matiere_ajoutez_en_d_abord">No subjects. Add one first.</string>
+    <string name="supprimer_la_matiere">Delete subject</string>
+    <string name="voulez_vous_vraiment_supprimer_matiere">Are you sure you want to delete \"%s\"?</string>
+    <string name="cet_email_est_deja_utilise">This email is already in use</string>
+    <string name="format_d_email_invalide">Invalid email format</string>
+    <string name="les_mots_de_passe_ne_correspondent_pas">Passwords do not match</string>
+    <string name="doit_contenir_au_moins_2_caracteres">Must contain at least 2 characters</string>
+    <string name="acc_der_mes_taches">Access my tasks</string>
+    <string name="matiere_concernee">Concerned subject</string>
 </resources>

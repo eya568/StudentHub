@@ -45,7 +45,7 @@
                         style="@style/AppTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Nouvelle tâche" />
+                        android:text="@string/nouvelle_t_che" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilTitle"
@@ -53,7 +53,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
-                        android:hint="Titre de la tâche">
+                        android:hint="@string/titre_de_la_t_che">
 
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etTitle"
@@ -69,7 +69,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:hint="Description">
+                        android:hint="@string/description_optionnelle">
                         <com.google.android.material.textfield.TextInputEditText
                             android:id="@+id/etDescription"
                             android:layout_width="match_parent"
@@ -86,7 +86,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:hint="Matière concernée">
+                        android:hint="@string/matiere_concernee">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/spinnerMatiere"
@@ -124,7 +124,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
-                        android:hint="Priorité">
+                        android:hint="@string/priorit">
 
                         <com.google.android.material.textfield.MaterialAutoCompleteTextView
                             android:id="@+id/spinnerPriority"
@@ -138,7 +138,7 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btnSaveTask"
                         style="@style/AppButton"
-                        android:text="ENREGISTRER"/>
+                        android:text="@string/enregistrer"/>
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>

@@ -32,7 +32,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
         dbHelper = new DatabaseHelper(this);
 
-        matiere = (Matiere) getIntent().getSerializableExtra(getString(R.string.matiere));
+        matiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
 
         if (matiere != null) {
             tvName.setText(matiere.getNom());
@@ -62,17 +62,17 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
     private void showDeleteDialog() {
         new AlertDialog.Builder(this)
-                .setTitle("Supprimer la matière")
-                .setMessage("Voulez-vous vraiment supprimer \"" + matiere.getNom() + "\" ?")
-                .setPositiveButton("Supprimer", (dialog, which) -> {
+                .setTitle(R.string.supprimer_la_matiere)
+                .setMessage(getString(R.string.voulez_vous_vraiment_supprimer_matiere, matiere.getNom()))
+                .setPositiveButton(R.string.supprimer, (dialog, which) -> {
                     if (dbHelper.deleteMatiere(matiere.getId())) {
-                        Toast.makeText(this, "Matière supprimée avec succès.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.matiere_supprimee_avec_succes, Toast.LENGTH_SHORT).show();
                         finish();
                     } else {
-                        Toast.makeText(this, "Erreur lors de la suppression.", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(this, R.string.erreur_lors_de_la_suppression, Toast.LENGTH_SHORT).show();
                     }
                 })
-                .setNegativeButton("Annuler", null)
+                .setNegativeButton(R.string.annuler, null)
                 .show();
     }
 }

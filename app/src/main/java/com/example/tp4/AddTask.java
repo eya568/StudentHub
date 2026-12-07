@@ -101,7 +101,7 @@ public class AddTask extends AppCompatActivity {
         matieres = dbHelper.getAllMatieresByUser(userId);
 
         if (matieres.isEmpty()) {
-            Toast.makeText(this, "Aucune matière. Ajoutez-en d'abord.", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, R.string.aucune_matiere_ajoutez_en_d_abord, Toast.LENGTH_LONG).show();
             btnSaveTask.setEnabled(false);
             return;
         }

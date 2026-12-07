@@ -48,7 +48,7 @@ public class ValidationUtils {
     public static boolean isValidEmail(TextInputEditText emailField, Context context) {
         String email = emailField.getText() != null ? emailField.getText().toString().trim() : "";
         if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            String msg = "Format d'e-mail invalide";
+            String msg = context.getString(R.string.format_d_email_invalide);
             setErrorOnField(emailField, msg);
             emailField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
@@ -76,7 +76,7 @@ public class ValidationUtils {
         String confirmPass = confirmPassField.getText() != null ? confirmPassField.getText().toString().trim() : "";
 
         if (!pass.equals(confirmPass)) {
-            String msg = "Les mots de passe ne correspondent pas";
+            String msg = context.getString(R.string.les_mots_de_passe_ne_correspondent_pas);
             setErrorOnField(confirmPassField, msg);
             confirmPassField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
@@ -89,7 +89,7 @@ public class ValidationUtils {
     public static boolean isValidName(TextInputEditText nameField, Context context) {
         String name = nameField.getText() != null ? nameField.getText().toString().trim() : "";
         if (name.length() < 2) {
-            String msg = "Doit contenir au moins 2 caractères";
+            String msg = context.getString(R.string.doit_contenir_au_moins_2_caracteres);
             setErrorOnField(nameField, msg);
             nameField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();

@@ -70,7 +70,7 @@ public class AddSubjectActivity extends AppCompatActivity {
             success = dbHelper.updateMatiere(updatedMatiere);
 
             if (success) {
-                Toast.makeText(this, "Matière modifiée avec succès.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.matiere_modifiee_avec_succes, Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
                 intent.putExtra("USER_ID", userId);
