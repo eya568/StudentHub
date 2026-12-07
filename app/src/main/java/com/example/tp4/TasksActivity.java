@@ -67,7 +67,10 @@ public class TasksActivity extends AppCompatActivity {
             recyclerView.setVisibility(View.VISIBLE);
 
             TaskAdapter adapter = new TaskAdapter(tasksList, task -> {
-                // Click listener for task item
+                Intent intent = new Intent(TasksActivity.this, TaskDetailsActivity.class);
+                intent.putExtra("USER_ID", userId);
+                intent.putExtra("TASK_ID", task.getId());
+                startActivity(intent);
             });
             recyclerView.setAdapter(adapter);
         }

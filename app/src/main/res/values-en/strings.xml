@@ -4,7 +4,7 @@
     <string name="home_page_title">Welcome!</string>
 
     <!-- Login Screen (LoginActivity) -->
-    <string name="login_title">Application</string>
+    <string name="login_title">StudentHub</string>
     <string name="login_subtitle">Log in to your account</string>
     <string name="email_hint">E-mail</string>
     <string name="password_hint">Password</string>
@@ -37,7 +37,7 @@
     <!-- Accessibility Descriptions -->
     <string name="desc_mascot">Application mascot</string>
 
-    <!-- Add Subject Screen (AddSubjectActivity) -->
+    <!-- Subjects & Tasks -->
     <string name="nom_de_la_mati_re">Subject Name</string>
     <string name="nouvelle_mati_re">New Subject</string>
     <string name="ajouter">ADD</string>
@@ -53,4 +53,55 @@
     <string name="supprimer">DELETE</string>
     <string name="code">Code</string>
     <string name="aucune_mati_re_ajout_e_pour_le_moment">No subjects added yet.</string>
+    <string name="utilisateur_non_identifi">Unidentified user</string>
+    <string name="modifier_la_t_che">Edit task</string>
+    <string name="nouvelle_t_che">New task</string>
+    <string name="enregistrer">SAVE</string>
+    <string name="le_titre_est_obligatoire">Title is required</string>
+    <string name="choisissez_une_mati_re">Choose a subject</string>
+    <string name="la_date_limite_est_obligatoire">Due date is required</string>
+    <string name="en_cours">In progress</string>
+    <string name="la_t_che_a_t_modifi_e_avec_succ_s">Task modified successfully.</string>
+    <string name="erreur_lors_de_la_modification">Error during modification.</string>
+    <string name="t_che_enregistr_e">Task saved</string>
+    <string name="erreur_lors_de_l_enregistrement">Error during saving</string>
+    <string name="erreur_lors_de_l_ajout">Error during addition.</string>
+    <string name="mati_re_ajout_e_avec_succ_s">Subject added successfully.</string>
+    <string name="veuillez_saisir_le_nom_de_la_mati_re">Please enter the subject name.</string>
+    <string name="veuillez_saisir_le_code_de_la_mati_re">Please enter the subject code.</string>
+    <string name="veuillez_saisir_votre_e_mail">Please enter your email.</string>
+    <string name="veuillez_saisir_votre_mot_de_passe">Please enter your password.</string>
+    <string name="connexion_r_ussie">Login successful</string>
+    <string name="identifiants_incorrects">Incorrect credentials</string>
+    <string name="veuillez_saisir_votre_nom">Please enter your name.</string>
+    <string name="veuillez_saisir_votre_pr_nom">Please enter your firstname.</string>
+    <string name="veuillez_saisir_un_mot_de_passe">Please enter a password.</string>
+    <string name="veuillez_confirmer_le_mot_de_passe">Please confirm the password.</string>
+    <string name="compte_cr_avec_succ_s">Account created successfully</string>
+    <string name="erreur_lors_de_l_inscription">Error during registration</string>
+    <string name="enseignant_non_renseign">Teacher: Not specified</string>
+    <string name="non_renseign">Not specified</string>
+    <string name="aucune_description">No description.</string>
+    <string name="non_d_finie">Not defined</string>
+    <string name="normale">Normal</string>
+    <string name="t_che_introuvable">Task not found</string>
+    <string name="supprimer_la_t_che">Delete task</string>
+    <string name="voulez_vous_vraiment_supprimer">Do you really want to delete \"</string>
+    <string name="t_che_supprim_e_avec_succ_s">Task deleted successfully.</string>
+    <string name="erreur_lors_de_la_suppression">Error during deletion.</string>
+    <string name="annuler">Cancel</string>
+    <string name="le_mot_de_passe_doit_contenir_au_moins_6_caract_res">Password must contain at least 6 characters</string>
+    <string name="description_de_la_t_che">Task description</string>
+    <string name="mati_re_associ_e">Associated subject</string>
+    <string name="date_limite">Due date</string>
+    <string name="priorit">Priority</string>
+    <string name="statut">Status</string>
+    <string name="aucune_t_che_ajout_e_pour_le_moment">No tasks added yet.</string>
+    <string name="ajouter_une_t_che">ADD TASK</string>
+    <string name="titre_de_la_t_che">Task title</string>
+    <string name="modifier_le_statut">Change status</string>
+    <string name="statut_mis_a_jour">Status updated successfully.</string>
+    <string name="a_faire">To do</string>
+    <string name="termine">Done</string>
+    <string name="la_priorite_est_obligatoire">Please select priority</string>
 </resources>

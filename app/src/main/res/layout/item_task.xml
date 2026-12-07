@@ -23,7 +23,7 @@
             android:textColor="@color/primary_brown"
             android:textSize="18sp"
             android:textStyle="bold"
-            tools:text="Titre de la tâche" />
+            tools:text="@string/titre_de_la_t_che" />
 
         <TextView
             android:id="@+id/tvTaskSubject"
@@ -32,7 +32,7 @@
             android:layout_marginTop="4dp"
             android:textColor="@color/text_dark"
             android:textSize="14sp"
-            tools:text="Matière : Développement Mobile" />
+            tools:text="@string/mati_re_d_veloppement_mobile" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -56,7 +56,7 @@
                 android:textColor="@color/text_dark"
                 android:textSize="13sp"
                 android:textStyle="bold"
-                tools:text="Priorité : Élevée" />
+                tools:text="@string/priorit_lev_e" />
         </LinearLayout>
 
         <TextView
@@ -67,7 +67,7 @@
             android:textColor="@color/primary_brown"
             android:textSize="13sp"
             android:textStyle="bold"
-            tools:text="Statut : À faire" />
+            tools:text="@string/statut_faire" />
 
     </LinearLayout>
 </androidx.cardview.widget.CardView>

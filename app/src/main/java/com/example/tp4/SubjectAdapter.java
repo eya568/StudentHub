@@ -33,13 +33,13 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         Matiere matiere = subjects.get(position);
         holder.tvName.setText(matiere.getNom());
-        holder.tvCode.setText("Code: " + matiere.getCode());
+        holder.tvCode.setText(R.string.code + matiere.getCode());
 
         String teacher = matiere.getEnseignant();
         if (teacher == null || teacher.isEmpty()) {
-            holder.tvTeacher.setText("Enseignant: Non renseigné");
+            holder.tvTeacher.setText(R.string.enseignant_non_renseign);
         } else {
-            holder.tvTeacher.setText("Enseignant: " + teacher);
+            holder.tvTeacher.setText(R.string.enseignant + teacher);
         }
 
         holder.itemView.setOnClickListener(v -> {
@@ -62,6 +62,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
             tvName = itemView.findViewById(R.id.tvItemSubjectName);
             tvCode = itemView.findViewById(R.id.tvItemSubjectCode);
             tvTeacher = itemView.findViewById(R.id.tvItemSubjectTeacher);
+
         }
     }
 }

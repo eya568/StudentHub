@@ -4,7 +4,7 @@
     <string name="home_page_title">Bienvenue !</string>
 
     <!-- Écran de Connexion (LoginActivity) -->
-    <string name="login_title">Application</string>
+    <string name="login_title">StudentHub</string>
     <string name="login_subtitle">Connectez-vous à votre espace</string>
     <string name="email_hint">E-mail</string>
     <string name="password_hint">Mot de passe</string>
@@ -50,6 +50,68 @@
     <string name="supprimer">SUPPRIMER</string>
     <string name="code">Code</string>
     <string name="aucune_mati_re_ajout_e_pour_le_moment">Aucune matière ajoutée pour le moment.</string>
+    <string name="utilisateur_non_identifi">Utilisateur non identifié</string>
+    <string name="modifier_la_t_che">Modifier la tâche</string>
+    <string name="nouvelle_t_che">Nouvelle tâche</string>
+    <string name="enregistrer">ENREGISTRER</string>
+    <string name="le_titre_est_obligatoire">Le titre est obligatoire</string>
+    <string name="choisissez_une_mati_re">Choisissez une matière</string>
+    <string name="la_date_limite_est_obligatoire">La date limite est obligatoire</string>
+    <string name="en_cours">En cours</string>
+    <string name="la_t_che_a_t_modifi_e_avec_succ_s">La tâche a été modifiée avec succès.</string>
+    <string name="erreur_lors_de_la_modification">Erreur lors de la modification.</string>
+    <string name="t_che_enregistr_e">Tâche enregistrée</string>
+    <string name="erreur_lors_de_l_enregistrement">Erreur lors de l\'enregistrement</string>
+    <string name="erreur_lors_de_l_ajout">Erreur lors de l\'ajout.</string>
+    <string name="mati_re_ajout_e_avec_succ_s">Matière ajoutée avec succès.</string>
+    <string name="veuillez_saisir_le_nom_de_la_mati_re">Veuillez saisir le nom de la matière.</string>
+    <string name="veuillez_saisir_le_code_de_la_mati_re">Veuillez saisir le code de la matière.</string>
+    <string name="matiere_desc">MATIERE_DESC</string>
+    <string name="matiere_enseignant">MATIERE_ENSEIGNANT</string>
+    <string name="matiere_code">MATIERE_CODE</string>
+    <string name="matiere_nom">MATIERE_NOM</string>
+    <string name="matiere_id">MATIERE_ID</string>
+    <string name="veuillez_saisir_votre_e_mail">Veuillez saisir votre e-mail.</string>
+    <string name="veuillez_saisir_votre_mot_de_passe">Veuillez saisir votre mot de passe.</string>
+    <string name="connexion_r_ussie">Connexion réussie</string>
+    <string name="user_prenom">USER_PRENOM</string>
+    <string name="user_id">USER_ID</string>
+    <string name="identifiants_incorrects">Identifiants incorrects</string>
+    <string name="veuillez_saisir_votre_nom">Veuillez saisir votre nom.</string>
+    <string name="veuillez_saisir_votre_pr_nom">Veuillez saisir votre prénom.</string>
+    <string name="veuillez_saisir_un_mot_de_passe">Veuillez saisir un mot de passe.</string>
+    <string name="veuillez_confirmer_le_mot_de_passe">Veuillez confirmer le mot de passe.</string>
+    <string name="compte_cr_avec_succ_s">Compte créé avec succès</string>
+    <string name="erreur_lors_de_l_inscription">Erreur lors de l\'inscription</string>
+    <string name="enseignant_non_renseign">Enseignant: Non renseigné</string>
+    <string name="matiere">MATIERE</string>
+    <string name="non_renseign">Non renseigné</string>
+    <string name="aucune_description">Aucune description.</string>
+    <string name="non_d_finie">Non définie</string>
+    <string name="normale">Normale</string>
+    <string name="t_che_introuvable">Tâche introuvable</string>
+    <string name="supprimer_la_t_che">Supprimer la tâche</string>
+    <string name="voulez_vous_vraiment_supprimer">Voulez-vous vraiment supprimer \"</string>
+    <string name="t_che_supprim_e_avec_succ_s">Tâche supprimée avec succès.</string>
+    <string name="erreur_lors_de_la_suppression">Erreur lors de la suppression.</string>
+    <string name="annuler">Annuler</string>
+    <string name="le_mot_de_passe_doit_contenir_au_moins_6_caract_res">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="description_de_la_t_che">Description de la tâche</string>
+    <string name="mati_re_associ_e">Matière associée</string>
+    <string name="date_limite">Date limite</string>
+    <string name="priorit">Priorité</string>
+    <string name="statut">Statut</string>
+    <string name="aucune_t_che_ajout_e_pour_le_moment">Aucune tâche ajoutée pour le moment.</string>
+    <string name="ajouter_une_t_che">AJOUTER UNE TÂCHE</string>
+    <string name="titre_de_la_t_che">Titre de la tâche</string>
+    <string name="mati_re_d_veloppement_mobile">Matière : Développement Mobile</string>
+    <string name="priorit_lev_e">Priorité : Élevée</string>
+    <string name="statut_faire">Statut : À faire</string>
+    <string name="modifier_le_statut">Modifier le statut</string>
+    <string name="statut_mis_a_jour">Statut mis à jour avec succès.</string>
+    <string name="a_faire">À faire</string>
+    <string name="termine">Terminée</string>
+    <string name="la_priorite_est_obligatoire">Veuillez sélectionner la priorité</string>
 
 
 </resources>

@@ -39,8 +39,8 @@ public class LoginActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
 
         loginButton.setOnClickListener(v -> {
-            if (ValidationUtils.checkRequiredField(emailEditText, "Veuillez saisir votre e-mail.", this)) return;
-            if (ValidationUtils.checkRequiredField(passwordEditText, "Veuillez saisir votre mot de passe.", this)) return;
+            if (ValidationUtils.checkRequiredField(emailEditText, getString(R.string.veuillez_saisir_votre_e_mail), this)) return;
+            if (ValidationUtils.checkRequiredField(passwordEditText, getString(R.string.veuillez_saisir_votre_mot_de_passe), this)) return;
             if (!ValidationUtils.isValidEmail(emailEditText, this)) return;
 
             String email = emailEditText.getText().toString().trim();
@@ -49,14 +49,14 @@ public class LoginActivity extends AppCompatActivity {
             User user = dbHelper.checkUser(email, password);
             if (user != null) {
                 sessionManager.createLoginSession(user.getId(), user.getPrenom());
-                Toast.makeText(this, "Connexion réussie", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.connexion_r_ussie, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(this, HomeActivity.class);
-                intent.putExtra("USER_PRENOM", user.getPrenom());
-                intent.putExtra("USER_ID", user.getId());
+                intent.putExtra(getString(R.string.user_prenom), user.getPrenom());
+                intent.putExtra(getString(R.string.user_id), user.getId());
                 startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, "Identifiants incorrects", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.identifiants_incorrects, Toast.LENGTH_SHORT).show();
             }
         });
 

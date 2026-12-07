@@ -1,6 +1,8 @@
 package com.example.tp4;
 
-public class Task {
+import java.io.Serializable;
+
+public class Task implements Serializable {
 
     // Attributs
     private int id;

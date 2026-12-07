@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -27,6 +28,9 @@ public class AddTask extends AppCompatActivity {
     private List<Matiere> matieres = new ArrayList<>();
     private int userId;
     private int selectedSubjectId = -1;
+    private boolean isEditMode = false;
+    private int taskId = -1;
+    private Task existingTask = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,10 +41,13 @@ public class AddTask extends AppCompatActivity {
 
         userId = getIntent().getIntExtra("USER_ID", -1);
         if (userId == -1) {
-            Toast.makeText(this, "Utilisateur non identifié", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.utilisateur_non_identifi, Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
+
+        isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
+        taskId = getIntent().getIntExtra("TASK_ID", -1);
 
         etTitle = findViewById(R.id.etTitle);
         etDescription = findViewById(R.id.etDescription);
@@ -49,6 +56,7 @@ public class AddTask extends AppCompatActivity {
         spinnerPriority = findViewById(R.id.spinnerPriority);
         btnSaveTask = findViewById(R.id.btnSaveTask);
         Button btnBack = findViewById(R.id.btnBack);
+        TextView tvTitleHeader = findViewById(R.id.tvAddTaskTitle);
         btnBack.setOnClickListener(v -> finish());
 
         loadMatieres();
@@ -58,6 +66,31 @@ public class AddTask extends AppCompatActivity {
                 R.layout.item_dropdown,
                 new String[]{"Basse", "Moyenne", "Haute"});
         spinnerPriority.setAdapter(priorityAdapter);
+        spinnerPriority.setOnItemClickListener((parent, view, position, id) -> {
+            ValidationUtils.clearErrorOnField(spinnerPriority);
+        });
+
+        if (isEditMode && taskId != -1) {
+            existingTask = dbHelper.getTaskById(taskId);
+            if (existingTask != null) {
+                if (tvTitleHeader != null) tvTitleHeader.setText(R.string.modifier_la_t_che);
+                etTitle.setText(existingTask.getTitle());
+                etDescription.setText(existingTask.getDescription());
+                etDueDate.setText(existingTask.getDueDate());
+                spinnerPriority.setText(existingTask.getPriority(), false);
+                selectedSubjectId = existingTask.getSubjectId();
+                for (Matiere m : matieres) {
+                    if (m.getId() == selectedSubjectId) {
+                        spinnerMatiere.setText(m.getNom(), false);
+                        break;
+                    }
+                }
+                btnSaveTask.setText(R.string.modifier);
+            }
+        } else {
+            if (tvTitleHeader != null) tvTitleHeader.setText(R.string.nouvelle_t_che);
+            btnSaveTask.setText(R.string.enregistrer);
+        }
 
         etDueDate.setOnClickListener(v -> showDatePicker());
 
@@ -112,7 +145,7 @@ public class AddTask extends AppCompatActivity {
         String priority = spinnerPriority.getText() != null ? spinnerPriority.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(title)) {
-            ValidationUtils.setErrorOnField(etTitle, "Le titre est obligatoire");
+            ValidationUtils.setErrorOnField(etTitle, getString(R.string.le_titre_est_obligatoire));
             etTitle.requestFocus();
             return;
         } else {
@@ -120,41 +153,61 @@ public class AddTask extends AppCompatActivity {
         }
 
         if (selectedSubjectId == -1) {
-            ValidationUtils.setErrorOnField(spinnerMatiere, "Choisissez une matière");
+            ValidationUtils.setErrorOnField(spinnerMatiere, getString(R.string.choisissez_une_mati_re));
             spinnerMatiere.requestFocus();
-            Toast.makeText(this, "Choisissez une matière", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.choisissez_une_mati_re, Toast.LENGTH_SHORT).show();
             return;
         } else {
             ValidationUtils.clearErrorOnField(spinnerMatiere);
         }
 
         if (TextUtils.isEmpty(dueDate)) {
-            ValidationUtils.setErrorOnField(etDueDate, "La date limite est obligatoire");
+            ValidationUtils.setErrorOnField(etDueDate, getString(R.string.la_date_limite_est_obligatoire));
             etDueDate.requestFocus();
             return;
         } else {
             ValidationUtils.clearErrorOnField(etDueDate);
         }
 
+        if (TextUtils.isEmpty(priority)) {
+            ValidationUtils.setErrorOnField(spinnerPriority, getString(R.string.la_priorite_est_obligatoire));
+            spinnerPriority.requestFocus();
+            Toast.makeText(this, R.string.la_priorite_est_obligatoire, Toast.LENGTH_SHORT).show();
+            return;
+        } else {
+            ValidationUtils.clearErrorOnField(spinnerPriority);
+        }
+
         Task task = new Task(
-                0,
+                isEditMode ? taskId : 0,
                 title,
                 description,
                 dueDate,
                 priority,
-                "En cours",
+                existingTask != null ? existingTask.getStatus() : getString(R.string.en_cours),
                 selectedSubjectId,
                 userId
-
         );
 
-        boolean ok = dbHelper.addTask(task);
-        if (ok) {
-            Toast.makeText(this, "Tâche enregistrée", Toast.LENGTH_SHORT).show();
-            setResult(RESULT_OK);
-            finish();
+        boolean ok;
+        if (isEditMode) {
+            ok = dbHelper.updateTask(task);
+            if (ok) {
+                Toast.makeText(this, R.string.la_t_che_a_t_modifi_e_avec_succ_s, Toast.LENGTH_SHORT).show();
+                setResult(RESULT_OK);
+                finish();
+            } else {
+                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+            }
         } else {
-            Toast.makeText(this, "Erreur lors de l'enregistrement", Toast.LENGTH_SHORT).show();
+            ok = dbHelper.addTask(task);
+            if (ok) {
+                Toast.makeText(this, R.string.t_che_enregistr_e, Toast.LENGTH_SHORT).show();
+                setResult(RESULT_OK);
+                finish();
+            } else {
+                Toast.makeText(this, R.string.erreur_lors_de_l_enregistrement, Toast.LENGTH_SHORT).show();
+            }
         }
     }
 }

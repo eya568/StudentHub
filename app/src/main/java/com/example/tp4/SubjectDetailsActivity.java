@@ -32,14 +32,14 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
         dbHelper = new DatabaseHelper(this);
 
-        matiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
+        matiere = (Matiere) getIntent().getSerializableExtra(getString(R.string.matiere));
 
         if (matiere != null) {
             tvName.setText(matiere.getNom());
             tvCode.setText(matiere.getCode());
-            tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : "Non renseigné");
+            tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
             tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
-                    ? matiere.getDescription() : "Aucune description.");
+                    ? matiere.getDescription() : getString(R.string.aucune_description));
         }
 
         btnEdit.setOnClickListener(v -> {

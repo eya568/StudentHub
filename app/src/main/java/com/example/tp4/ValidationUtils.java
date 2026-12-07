@@ -61,7 +61,7 @@ public class ValidationUtils {
     public static boolean isValidPassword(TextInputEditText passwordField, Context context) {
         String password = passwordField.getText() != null ? passwordField.getText().toString().trim() : "";
         if (password.length() < 6) {
-            String msg = "Le mot de passe doit contenir au moins 6 caractères";
+            String msg = context.getString(R.string.le_mot_de_passe_doit_contenir_au_moins_6_caract_res);
             setErrorOnField(passwordField, msg);
             passwordField.requestFocus();
             Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();

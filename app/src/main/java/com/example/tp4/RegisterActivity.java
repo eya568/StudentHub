@@ -48,11 +48,11 @@ public class RegisterActivity extends AppCompatActivity {
     }
 
     private boolean validateAndRegister() {
-        if (ValidationUtils.checkRequiredField(nomEditText, "Veuillez saisir votre nom.", this)) return false;
-        if (ValidationUtils.checkRequiredField(prenomEditText, "Veuillez saisir votre prénom.", this)) return false;
-        if (ValidationUtils.checkRequiredField(emailEditText, "Veuillez saisir votre e-mail.", this)) return false;
-        if (ValidationUtils.checkRequiredField(passwordEditText, "Veuillez saisir un mot de passe.", this)) return false;
-        if (ValidationUtils.checkRequiredField(confirmPasswordEditText, "Veuillez confirmer le mot de passe.", this)) return false;
+        if (ValidationUtils.checkRequiredField(nomEditText, getString(R.string.veuillez_saisir_votre_nom), this)) return false;
+        if (ValidationUtils.checkRequiredField(prenomEditText, getString(R.string.veuillez_saisir_votre_pr_nom), this)) return false;
+        if (ValidationUtils.checkRequiredField(emailEditText, getString(R.string.veuillez_saisir_votre_e_mail), this)) return false;
+        if (ValidationUtils.checkRequiredField(passwordEditText, getString(R.string.veuillez_saisir_un_mot_de_passe), this)) return false;
+        if (ValidationUtils.checkRequiredField(confirmPasswordEditText, getString(R.string.veuillez_confirmer_le_mot_de_passe), this)) return false;
 
         if (!ValidationUtils.isValidName(nomEditText, this) || !ValidationUtils.isValidName(prenomEditText, this)) return false;
         if (!ValidationUtils.isValidEmail(emailEditText, this)) return false;
@@ -74,10 +74,10 @@ public class RegisterActivity extends AppCompatActivity {
 
         boolean success = dbHelper.addUser(nom, prenom, email, password);
         if (success) {
-            Toast.makeText(this, "Compte créé avec succès", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.compte_cr_avec_succ_s, Toast.LENGTH_SHORT).show();
             return true;
         } else {
-            Toast.makeText(this, "Erreur lors de l'inscription", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.erreur_lors_de_l_inscription, Toast.LENGTH_SHORT).show();
             return false;
         }
     }

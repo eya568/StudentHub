@@ -239,6 +239,7 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         values.put(COL_TASK_STATUS, task.getStatus());
         values.put(COL_TASK_SUBJECT_ID, task.getSubjectId());
         values.put(COL_TASK_USER_ID, task.getUserId());
+
         return values;
     }
 
@@ -331,5 +332,21 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         cursor.close();
         db.close();
         return tasks;
+    }
+
+    public Task getTaskById(int taskId) {
+        Task task = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        String query = "SELECT t.*, t." + COL_TASK_ID + " as task_id, m." + COL_MAT_NOM + " as subject_name " +
+                       "FROM " + TABLE_TASKS + " t " +
+                       "LEFT JOIN " + TABLE_MATIERES + " m ON t." + COL_TASK_SUBJECT_ID + " = m." + COL_MAT_ID + " " +
+                       "WHERE t." + COL_TASK_ID + " = ?";
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(taskId)});
+        if (cursor != null && cursor.moveToFirst()) {
+            task = taskWithSubjectFromCursor(cursor);
+            cursor.close();
+        }
+        db.close();
+        return task;
     }
 }

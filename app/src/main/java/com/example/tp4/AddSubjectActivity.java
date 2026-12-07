@@ -37,14 +37,14 @@ public class AddSubjectActivity extends AppCompatActivity {
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
 
         if (isEditMode) {
-            matiereId = getIntent().getIntExtra("MATIERE_ID", -1);
-            etName.setText(getIntent().getStringExtra("MATIERE_NOM"));
-            etCode.setText(getIntent().getStringExtra("MATIERE_CODE"));
-            etTeacher.setText(getIntent().getStringExtra("MATIERE_ENSEIGNANT"));
-            etDesc.setText(getIntent().getStringExtra("MATIERE_DESC"));
-            btnAdd.setText("MODIFIER");
+            matiereId = getIntent().getIntExtra(getString(R.string.matiere_id), -1);
+            etName.setText(getIntent().getStringExtra(getString(R.string.matiere_nom)));
+            etCode.setText(getIntent().getStringExtra(getString(R.string.matiere_code)));
+            etTeacher.setText(getIntent().getStringExtra(getString(R.string.matiere_enseignant)));
+            etDesc.setText(getIntent().getStringExtra(getString(R.string.matiere_desc)));
+            btnAdd.setText(R.string.modifier);
         } else {
-            btnAdd.setText("AJOUTER");
+            btnAdd.setText(R.string.ajouter);
         }
 
         btnAdd.setOnClickListener(v -> {
@@ -60,8 +60,8 @@ public class AddSubjectActivity extends AppCompatActivity {
         String teacher = etTeacher.getText() != null ? etTeacher.getText().toString().trim() : "";
         String desc = etDesc.getText() != null ? etDesc.getText().toString().trim() : "";
 
-        if (ValidationUtils.checkRequiredField(etName, "Veuillez saisir le nom de la matière.", this)) return false;
-        if (ValidationUtils.checkRequiredField(etCode, "Veuillez saisir le code de la matière.", this)) return false;
+        if (ValidationUtils.checkRequiredField(etName, getString(R.string.veuillez_saisir_le_nom_de_la_mati_re), this)) return false;
+        if (ValidationUtils.checkRequiredField(etCode, getString(R.string.veuillez_saisir_le_code_de_la_mati_re), this)) return false;
 
         boolean success;
 
@@ -79,7 +79,7 @@ public class AddSubjectActivity extends AppCompatActivity {
                 finish();
                 return true;
             } else {
-                Toast.makeText(this, "Erreur lors de la modification.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
                 return false;
             }
 
@@ -88,7 +88,7 @@ public class AddSubjectActivity extends AppCompatActivity {
             success = dbHelper.addMatiere(newMatiere);
 
             if (success) {
-                Toast.makeText(this, "Matière ajoutée avec succès.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.mati_re_ajout_e_avec_succ_s, Toast.LENGTH_SHORT).show();
 
                 Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
                 intent.putExtra("USER_ID", userId);
@@ -97,7 +97,7 @@ public class AddSubjectActivity extends AppCompatActivity {
                 finish();
                 return true;
             } else {
-                Toast.makeText(this, "Erreur lors de l'ajout.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.erreur_lors_de_l_ajout, Toast.LENGTH_SHORT).show();
                 return false;
             }
         }
