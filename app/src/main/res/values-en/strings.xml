@@ -115,4 +115,29 @@
     <string name="doit_contenir_au_moins_2_caracteres">Must contain at least 2 characters</string>
     <string name="acc_der_mes_taches">Access my tasks</string>
     <string name="matiere_concernee">Concerned subject</string>
+
+    <!-- Login & Register UI -->
+    <string name="login_hero_title">Your semester,\nyour way.</string>
+    <string name="login_hero_subtitle">Your courses, your tasks, and a little more space in your head.</string>
+    <string name="ton_email">Your e-mail</string>
+    <string name="email_placeholder">you@university.edu</string>
+    <string name="ton_mot_de_passe">Your password</string>
+    <string name="password_dots_placeholder">••••••••</string>
+    <string name="se_connecter_arrow">Log in →</string>
+    <string name="pas_encore_de_compte_s_inscrire">No account yet? Sign up</string>
+    <string name="login_motivation">No need to be perfect to move forward.</string>
+
+    <string name="reg_kicker">Make yourself at home</string>
+    <string name="reg_hero_title">Let\'s get acquainted?</string>
+    <string name="nom_required">Last Name *</string>
+    <string name="nom_placeholder">Saad</string>
+    <string name="prenom_required">First Name *</string>
+    <string name="prenom_placeholder">Al Mansour</string>
+    <string name="email_required">E-mail address *</string>
+    <string name="reg_email_placeholder">Saad.Mansour@univ.edu</string>
+    <string name="password_required">Password *</string>
+    <string name="password_min_length_hint">6 characters minimum.</string>
+    <string name="confirm_password_required">Confirm password *</string>
+    <string name="se_dansscrire">Sign up</string>
+    <string name="deja_un_compte_se_connecter">Already have an account? Log in</string>
 </resources>

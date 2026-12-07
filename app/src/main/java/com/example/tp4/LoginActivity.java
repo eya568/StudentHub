@@ -2,6 +2,7 @@ package com.example.tp4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -51,8 +52,8 @@ public class LoginActivity extends AppCompatActivity {
                 sessionManager.createLoginSession(user.getId(), user.getPrenom());
                 Toast.makeText(this, R.string.connexion_r_ussie, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(this, HomeActivity.class);
-                intent.putExtra(getString(R.string.user_prenom), user.getPrenom());
-                intent.putExtra(getString(R.string.user_id), user.getId());
+                intent.putExtra("USER_PRENOM", user.getPrenom());
+                intent.putExtra("USER_ID", user.getId());
                 startActivity(intent);
                 finish();
             } else {

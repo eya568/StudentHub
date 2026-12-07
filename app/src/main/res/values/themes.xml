@@ -5,6 +5,8 @@
         <item name="colorOnPrimary">@color/white</item>
         <item name="android:colorBackground">@color/screen_bg</item>
         <item name="android:popupBackground">@drawable/bg_dropdown_popup</item>
+        <item name="android:fontFamily">@font/nunito_regular</item>
+        <item name="fontFamily">@font/nunito_regular</item>
     </style>
 
     <style name="Theme.TP4" parent="Base.Theme.TP4" />

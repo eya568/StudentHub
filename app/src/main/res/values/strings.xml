@@ -124,5 +124,30 @@
     <string name="acc_der_mes_taches">Accéder à mes tâches</string>
     <string name="matiere_concernee">Matière concernée</string>
 
+    <!-- Login & Register UI -->
+    <string name="login_hero_title">Ton semestre,\nà ta façon.</string>
+    <string name="login_hero_subtitle">Tes cours, tes tâches et un peu plus de place dans ta tête.</string>
+    <string name="ton_email">Ton e-mail</string>
+    <string name="email_placeholder">toi@universite.fr</string>
+    <string name="ton_mot_de_passe">Ton mot de passe</string>
+    <string name="password_dots_placeholder">••••••••</string>
+    <string name="se_connecter_arrow">Se connecter →</string>
+    <string name="pas_encore_de_compte_s_inscrire">Pas encore de compte ? S\'inscrire</string>
+    <string name="login_motivation">Pas besoin d\'être parfait·e pour avancer.</string>
+
+    <string name="reg_kicker">Fais comme chez toi</string>
+    <string name="reg_hero_title">On fait connaissance ?</string>
+    <string name="nom_required">Nom *</string>
+    <string name="nom_placeholder">Saad</string>
+    <string name="prenom_required">Prénom *</string>
+    <string name="prenom_placeholder">Al Mansour</string>
+    <string name="email_required">Adresse e-mail *</string>
+    <string name="reg_email_placeholder">Saad.Mansour@univ.fr</string>
+    <string name="password_required">Mot de passe *</string>
+    <string name="password_min_length_hint">6 caractères minimum.</string>
+    <string name="confirm_password_required">Confirmer le mot de passe *</string>
+    <string name="se_dansscrire">S\'inscrire</string>
+    <string name="deja_un_compte_se_connecter">Déjà un compte ? Se connecter</string>
+
 
 </resources>
