@@ -2,7 +2,7 @@ package com.example.tp4;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Button;
+import android.view.View;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -10,12 +10,17 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.List;
+
 public class HomeActivity extends AppCompatActivity {
 
-    TextView tvWelcome;
-    Button btnMySubjects;
-    int userId;
+    private TextView tvWelcome, tvSubjectsCount, tvTasksCount;
 
+    private View btnMySubjects, btnMyTasks, btnLogout;
+
+    private DatabaseHelper dbHelper;
+    private SessionManager sessionManager;
+    private int userId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,50 +42,86 @@ public class HomeActivity extends AppCompatActivity {
                 }
         );
 
-        tvWelcome = findViewById(R.id.tvWelcome);
-        btnMySubjects = findViewById(R.id.btnMySubjects);
+        dbHelper = new DatabaseHelper(this);
+        sessionManager = new SessionManager(this);
 
-        String userPrenom = getIntent().getStringExtra("USER_PRENOM");
+        tvWelcome      = findViewById(R.id.tvWelcome);
+        tvSubjectsCount = findViewById(R.id.tvSubjectsCount);
+        tvTasksCount   = findViewById(R.id.tvTasksCount);
+        btnMySubjects  = findViewById(R.id.btnMySubjects);
+        btnMyTasks     = findViewById(R.id.btnMyTasks);
+        btnLogout      = findViewById(R.id.btnLogout);
+
+        // ---- Resolve user id: intent first, then session, else bounce to login ----
         userId = getIntent().getIntExtra("USER_ID", -1);
-
-        btnMySubjects.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, SubjectsActivity.class);
-            intent.putExtra("USER_ID", userId);
-            startActivity(intent);
-        });
-
-        Button btnMyTasks = findViewById(R.id.btnMyTasks);
-        btnMyTasks.setOnClickListener(v -> {
-            Intent intent = new Intent(HomeActivity.this, TasksActivity.class);
-            intent.putExtra("USER_ID", userId);
-            startActivity(intent);
-        });
-
-        if (userPrenom != null && !userPrenom.isEmpty()) {
-            tvWelcome.setText(getString(R.string.welcome_user, userPrenom));
-        } else {
-            tvWelcome.setText(R.string.home_page_title);
+        if (userId == -1) {
+            userId = sessionManager.getUserId();
         }
-        Button btnLogout = findViewById(R.id.btnLogout);
+        if (userId == -1) {
+            goToLogin();
+            return;
+        }
 
-        btnLogout.setOnClickListener(v -> {
-            SessionManager sessionManager = new SessionManager(this);
-            sessionManager.logout();
+        // ---- Resolve first name (same fallback strategy) ----
+        String userPrenom = getIntent().getStringExtra("USER_PRENOM");
+        if (userPrenom == null || userPrenom.isEmpty()) {
+            userPrenom = sessionManager.getUserPrenom();
+        }
+        if (tvWelcome != null && userPrenom != null && !userPrenom.isEmpty()) {
+            tvWelcome.setText(getString(R.string.salut_user, userPrenom));
+        }
 
-            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
+        if (btnMySubjects != null) {
+            btnMySubjects.setOnClickListener(v -> {
+                Intent intent = new Intent(HomeActivity.this, SubjectsActivity.class);
+                intent.putExtra("USER_ID", userId);
+                startActivity(intent);
+            });
+        }
 
-        btnLogout.setOnClickListener(v -> {
-            SessionManager sessionManager = new SessionManager(this);
-            sessionManager.logout();
+        if (btnMyTasks != null) {
+            btnMyTasks.setOnClickListener(v -> {
+                Intent intent = new Intent(HomeActivity.this, TasksActivity.class);
+                intent.putExtra("USER_ID", userId);
+                startActivity(intent);
+            });
+        }
 
-            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        });
+        if (btnLogout != null) {
+            btnLogout.setOnClickListener(v -> {
+                sessionManager.logout();
+                goToLogin();
+            });
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        loadCounts();
+    }
+
+    private void loadCounts() {
+        if (userId == -1 || dbHelper == null) return;
+
+        List<Matiere> matieres = dbHelper.getAllMatieresByUser(userId);
+        int subjectCount = matieres != null ? matieres.size() : 0;
+        if (tvSubjectsCount != null) {
+            tvSubjectsCount.setText(getString(R.string.matiere_count_format, subjectCount));
+        }
+
+        List<Task> tasks = dbHelper.getAllTasksByUser(userId);
+        int taskCount = tasks != null ? tasks.size() : 0;
+        if (tvTasksCount != null) {
+            tvTasksCount.setText(getString(R.string.task_count_format, taskCount));
+        }
+    }
+
+    /** Clears the back stack and returns the user to the login screen. */
+    private void goToLogin() {
+        Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

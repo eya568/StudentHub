@@ -19,4 +19,9 @@
     <color name="error_text">#C0392B</color>
     <color name="color_delete">#D32F2F</color>
     <color name="white">#FFFFFF</color>
+     <!-- Home Dashboard Cards -->
+    <color name="home_card_green">#DFF0D8</color>
+    <color name="home_card_blue">#D6EAF8</color>
+    <color name="home_card_pink">#F4E6F1</color>
+    <color name="home_card_orange">#FADBD8</color>
 </resources>

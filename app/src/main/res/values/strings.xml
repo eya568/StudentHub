@@ -148,6 +148,9 @@
     <string name="confirm_password_required">Confirmer le mot de passe *</string>
     <string name="se_dansscrire">S\'inscrire</string>
     <string name="deja_un_compte_se_connecter">Déjà un compte ? Se connecter</string>
+    <string name="salut_user">Salut %s !</string>
+    <string name="matiere_count_format">%d cours</string>
+    <string name="task_count_format">%d à retrouver</string>
 
 
 </resources>

@@ -13,6 +13,8 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         style="@style/AppTextButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:text="@string/retour" />
     <ScrollView
         android:layout_width="match_parent"
@@ -114,6 +116,9 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnAddSubject"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
                     style="@style/AppButton"
                     android:text="@string/ajouter" />
 
