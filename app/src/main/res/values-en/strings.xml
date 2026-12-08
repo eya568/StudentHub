@@ -5,7 +5,7 @@
 
     <!-- Login Screen (LoginActivity) -->
     <string name="login_title">StudentHub</string>
-    <string name="login_subtitle">Log in to your account</string>
+    <string name="login_subtitle">Log in to your workspace</string>
     <string name="email_hint">E-mail</string>
     <string name="password_hint">Password</string>
     <string name="login_button_text">LOG IN</string>
@@ -13,15 +13,23 @@
 
     <!-- Register Screen (RegisterActivity) -->
     <string name="register_title">Create an account</string>
-    <string name="name_hint">Last Name</string>
-    <string name="firstname_hint">First Name</string>
+    <string name="name_hint">Last name</string>
+    <string name="firstname_hint">First name</string>
     <string name="confirm_password_hint">Confirm password</string>
     <string name="register_button_text">SIGN UP</string>
     <string name="have_account_link">Already have an account? <b><u>Log in</u></b></string>
 
     <!-- Home Screen (HomeActivity) -->
     <string name="logout_button_text">LOG OUT</string>
+    <string name="home_title">StudentHub</string>
     <string name="welcome_user">Welcome, %s!</string>
+    <string name="title_activity_main">Main Screen</string>
+    <string name="title_activity_home">Home</string>
+    <string name="title_activity_home_nav">Home Navigation</string>
+
+    <!-- Accessibility Descriptions -->
+    <string name="desc_mascot">Application mascot</string>
+
     <string name="home_section">Home</string>
     <string name="calendar_section">Calendar</string>
     <string name="notes_section">Notes</string>
@@ -29,22 +37,13 @@
     <string name="materials_section">My Subjects</string>
     <string name="tasks_section">My Tasks</string>
     <string name="upcoming_events_section">Upcoming Events</string>
-    <string name="home_title">StudentHub</string>
-    <string name="title_activity_main">Main Activity</string>
-    <string name="title_activity_home">Home</string>
-    <string name="title_activity_home_nav">Home Navigation</string>
-
-    <!-- Accessibility Descriptions -->
-    <string name="desc_mascot">Application mascot</string>
-
-    <!-- Subjects & Tasks -->
-    <string name="nom_de_la_mati_re">Subject Name</string>
-    <string name="nouvelle_mati_re">New Subject</string>
-    <string name="ajouter">ADD</string>
     <string name="description_optionnelle">Description (optional)</string>
     <string name="nom_de_l_enseignant">Teacher Name</string>
     <string name="code_de_la_mati_re">Subject Code</string>
-    <string name="retour">⬅️ Back</string>
+    <string name="nom_de_la_mati_re">Subject Name</string>
+    <string name="nouvelle_mati_re">New Subject</string>
+    <string name="ajouter">ADD</string>
+    <string name="retour">Back</string>
     <string name="acc_der_mes_mati_res">Access my subjects</string>
     <string name="enseignant">Teacher</string>
     <string name="description">Description</string>
@@ -69,17 +68,25 @@
     <string name="mati_re_ajout_e_avec_succ_s">Subject added successfully.</string>
     <string name="veuillez_saisir_le_nom_de_la_mati_re">Please enter the subject name.</string>
     <string name="veuillez_saisir_le_code_de_la_mati_re">Please enter the subject code.</string>
+    <string name="matiere_desc">SUBJECT_DESC</string>
+    <string name="matiere_enseignant">SUBJECT_TEACHER</string>
+    <string name="matiere_code">SUBJECT_CODE</string>
+    <string name="matiere_nom">SUBJECT_NAME</string>
+    <string name="matiere_id">SUBJECT_ID</string>
     <string name="veuillez_saisir_votre_e_mail">Please enter your email.</string>
     <string name="veuillez_saisir_votre_mot_de_passe">Please enter your password.</string>
     <string name="connexion_r_ussie">Login successful</string>
+    <string name="user_prenom">USER_FIRSTNAME</string>
+    <string name="user_id">USER_ID</string>
     <string name="identifiants_incorrects">Incorrect credentials</string>
-    <string name="veuillez_saisir_votre_nom">Please enter your name.</string>
-    <string name="veuillez_saisir_votre_pr_nom">Please enter your firstname.</string>
+    <string name="veuillez_saisir_votre_nom">Please enter your last name.</string>
+    <string name="veuillez_saisir_votre_pr_nom">Please enter your first name.</string>
     <string name="veuillez_saisir_un_mot_de_passe">Please enter a password.</string>
     <string name="veuillez_confirmer_le_mot_de_passe">Please confirm the password.</string>
     <string name="compte_cr_avec_succ_s">Account created successfully</string>
     <string name="erreur_lors_de_l_inscription">Error during registration</string>
     <string name="enseignant_non_renseign">Teacher: Not specified</string>
+    <string name="matiere">SUBJECT</string>
     <string name="non_renseign">Not specified</string>
     <string name="aucune_description">No description.</string>
     <string name="non_d_finie">Not defined</string>
@@ -97,8 +104,11 @@
     <string name="priorit">Priority</string>
     <string name="statut">Status</string>
     <string name="aucune_t_che_ajout_e_pour_le_moment">No tasks added yet.</string>
-    <string name="ajouter_une_t_che">ADD TASK</string>
+    <string name="ajouter_une_t_che">ADD A TASK</string>
     <string name="titre_de_la_t_che">Task title</string>
+    <string name="mati_re_d_veloppement_mobile">Subject: Mobile Development</string>
+    <string name="priorit_lev_e">Priority: High</string>
+    <string name="statut_faire">Status: To do</string>
     <string name="modifier_le_statut">Change status</string>
     <string name="statut_mis_a_jour">Status updated successfully.</string>
     <string name="a_faire">To do</string>
@@ -117,6 +127,10 @@
     <string name="matiere_concernee">Concerned subject</string>
 
     <!-- Login & Register UI -->
+    <!-- Home Banner UI -->
+    <string name="home_banner_title">One thing\nat a time.</string>
+    <string name="home_banner_subtitle">You\'ve got this, we help you stay organized daily.</string>
+
     <string name="login_hero_title">Your semester,\nyour way.</string>
     <string name="login_hero_subtitle">Your courses, your tasks, and a little more space in your head.</string>
     <string name="ton_email">Your e-mail</string>
@@ -141,6 +155,12 @@
     <string name="se_dansscrire">Sign up</string>
     <string name="deja_un_compte_se_connecter">Already have an account? Log in</string>
     <string name="salut_user">Hello %s!</string>
-    <string name="matiere_count_format">%d courses</string>
-    <string name="task_count_format">%d remaining</string>
+    <string name="task_count_format">%d to find</string>
+
+    <string name="mes_matieres">My Subjects</string>
+    <string name="ajouter_une_matiere">+ Add a subject</string>
+    <plurals name="matiere_count_format">
+        <item quantity="one">%d course</item>
+        <item quantity="other">%d courses</item>
+    </plurals>
 </resources>

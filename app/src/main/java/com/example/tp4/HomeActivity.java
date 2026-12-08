@@ -62,7 +62,6 @@ public class HomeActivity extends AppCompatActivity {
             return;
         }
 
-        // ---- Resolve first name (same fallback strategy) ----
         String userPrenom = getIntent().getStringExtra("USER_PRENOM");
         if (userPrenom == null || userPrenom.isEmpty()) {
             userPrenom = sessionManager.getUserPrenom();
@@ -107,7 +106,11 @@ public class HomeActivity extends AppCompatActivity {
         List<Matiere> matieres = dbHelper.getAllMatieresByUser(userId);
         int subjectCount = matieres != null ? matieres.size() : 0;
         if (tvSubjectsCount != null) {
-            tvSubjectsCount.setText(getString(R.string.matiere_count_format, subjectCount));
+            tvSubjectsCount.setText(getResources().getQuantityString(
+                    R.plurals.matiere_count_format,
+                    subjectCount,
+                    subjectCount
+            ));
         }
 
         List<Task> tasks = dbHelper.getAllTasksByUser(userId);

@@ -16,7 +16,7 @@ import java.util.List;
 public class SubjectsActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private TextView tvEmptyMessage;
+    private TextView tvEmptyMessage, tvSubjectCount;
     private Button btnGoToAddSubject, btnBack;
 
     private DatabaseHelper dbHelper;
@@ -33,10 +33,10 @@ public class SubjectsActivity extends AppCompatActivity {
 
         recyclerView      = findViewById(R.id.recyclerViewSubjects);
         tvEmptyMessage    = findViewById(R.id.tvEmptyMessage);
+        tvSubjectCount    = findViewById(R.id.tvSubjectCount);
         btnGoToAddSubject = findViewById(R.id.btnGoToAddSubject);
         btnBack           = findViewById(R.id.btnBack);
 
-        // ---- Resolve user id: intent, then session, else bounce to login ----
         userId = getIntent().getIntExtra("USER_ID", -1);
         if (userId == -1) {
             userId = sessionManager.getUserId();
@@ -76,10 +76,18 @@ public class SubjectsActivity extends AppCompatActivity {
     }
 
     private void loadSubjects() {
-        // Defensive: DB may return null if the query fails / no cursor
         List<Matiere> subjectsList = dbHelper.getAllMatieresByUser(userId);
         if (subjectsList == null) {
             subjectsList = Collections.emptyList();
+        }
+
+        if (tvSubjectCount != null) {
+            String countText = getResources().getQuantityString(
+                    R.plurals.matiere_count_format,
+                    subjectsList.size(),
+                    subjectsList.size()
+            );
+            tvSubjectCount.setText(countText);
         }
 
         if (tvEmptyMessage != null) {
@@ -90,8 +98,7 @@ public class SubjectsActivity extends AppCompatActivity {
 
             SubjectAdapter adapter = new SubjectAdapter(subjectsList, matiere -> {
                 Intent intent = new Intent(SubjectsActivity.this, SubjectDetailsActivity.class);
-                // Pass only the id — safer than passing the whole Matiere
-                // (which must be Serializable/Parcelable to survive the bundle).
+                // Pass only the id — safer than passing the whole object
                 intent.putExtra("MATIERE_ID", matiere.getId());
                 intent.putExtra("USER_ID", userId);
                 startActivity(intent);

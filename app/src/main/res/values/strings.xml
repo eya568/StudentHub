@@ -41,7 +41,7 @@
     <string name="nom_de_la_mati_re">Nom de la matière</string>
     <string name="nouvelle_mati_re">Nouvelle matière</string>
     <string name="ajouter">AJOUTER</string>
-    <string name="retour">⬅️ Retour</string>
+    <string name="retour">Retour</string>
     <string name="acc_der_mes_mati_res">Accéder à mes matières</string>
     <string name="enseignant">Enseignant</string>
     <string name="description">Description</string>
@@ -124,6 +124,10 @@
     <string name="acc_der_mes_taches">Accéder à mes tâches</string>
     <string name="matiere_concernee">Matière concernée</string>
 
+    <!-- Home Banner UI -->
+    <string name="home_banner_title">Une chose\nà la fois.</string>
+    <string name="home_banner_subtitle">Tu gères, on t\'aide à t\'organiser au quotidien.</string>
+
     <!-- Login & Register UI -->
     <string name="login_hero_title">Ton semestre,\nà ta façon.</string>
     <string name="login_hero_subtitle">Tes cours, tes tâches et un peu plus de place dans ta tête.</string>
@@ -149,8 +153,14 @@
     <string name="se_dansscrire">S\'inscrire</string>
     <string name="deja_un_compte_se_connecter">Déjà un compte ? Se connecter</string>
     <string name="salut_user">Salut %s !</string>
-    <string name="matiere_count_format">%d cours</string>
     <string name="task_count_format">%d à retrouver</string>
+
+     <string name="mes_matieres">Mes matières</string>
+    <string name="ajouter_une_matiere">+ Ajouter une matière</string>
+    <plurals name="matiere_count_format">
+        <item quantity="one">%d matière</item>
+        <item quantity="other">%d matières</item>
+    </plurals>
 
 
 </resources>
