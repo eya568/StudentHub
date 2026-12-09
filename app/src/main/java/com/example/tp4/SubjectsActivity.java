@@ -98,8 +98,7 @@ public class SubjectsActivity extends AppCompatActivity {
 
             SubjectAdapter adapter = new SubjectAdapter(subjectsList, matiere -> {
                 Intent intent = new Intent(SubjectsActivity.this, SubjectDetailsActivity.class);
-                // Pass only the id — safer than passing the whole object
-                intent.putExtra("MATIERE_ID", matiere.getId());
+                intent.putExtra("MATIERE", matiere);
                 intent.putExtra("USER_ID", userId);
                 startActivity(intent);
             });

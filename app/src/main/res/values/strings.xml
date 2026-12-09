@@ -140,6 +140,8 @@
     <!-- Home Banner UI -->
     <string name="home_banner_title">Une chose\nà la fois.</string>
     <string name="home_banner_subtitle">Tu gères, on t\'aide à t\'organiser au quotidien.</string>
+    <string name="toutes_count_format">Toutes · %d</string>
+    <string name="tasks_subtitle_format">%d tâches. Un petit pas à la fois.</string>
 
     <!-- Login & Register UI -->
     <string name="login_hero_title">Ton semestre,\nà ta façon.</string>
@@ -181,5 +183,25 @@
         <item quantity="other">%d matières</item>
     </plurals>
 
+
+        <!-- Add Task Screen -->
+        <string name="add_task_title">Nouvelle tâche</string>
+        <string name="label_title_required">Titre *</string>
+        <string name="hint_task_title">Ex. Réviser le chapitre 4</string>
+        <string name="label_description_optional">Description (facultatif)</string>
+        <string name="hint_task_description">Les détails à ne pas oublier...</string>
+        <string name="label_subject_required">Matière *</string>
+        <string name="hint_choose_subject">Choisir une de mes matières</string>
+        <string name="label_due_date_required">Date d\'échéance *</string>
+        <string name="hint_choose_date">Choisir une date</string>
+        <string name="label_priority">Priorité</string>
+        <string name="priority_normal">Normale</string>
+        <string name="priority_high">Élevée</string>
+        <string name="label_status">Statut</string>
+        <string name="status_todo">À faire</string>
+        <string name="status_in_progress">En cours</string>
+        <string name="status_done">Terminée</string>
+        <string name="required_fields_note">* Champs obligatoires</string>
+        <string name="btn_add_task">Ajouter la tâche</string>
 
 </resources>

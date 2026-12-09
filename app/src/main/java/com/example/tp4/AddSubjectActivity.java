@@ -44,11 +44,35 @@ public class AddSubjectActivity extends AppCompatActivity {
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
 
         if (isEditMode) {
-            matiereId = getIntent().getIntExtra(getString(R.string.matiere_id), -1);
-            etName.setText(getIntent().getStringExtra(getString(R.string.matiere_nom)));
-            etCode.setText(getIntent().getStringExtra(getString(R.string.matiere_code)));
-            etTeacher.setText(getIntent().getStringExtra(getString(R.string.matiere_enseignant)));
-            etDesc.setText(getIntent().getStringExtra(getString(R.string.matiere_desc)));
+            Matiere passedMatiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
+            if (passedMatiere != null) {
+                matiereId = passedMatiere.getId();
+                etName.setText(passedMatiere.getNom());
+                etCode.setText(passedMatiere.getCode());
+                etTeacher.setText(passedMatiere.getEnseignant());
+                etDesc.setText(passedMatiere.getDescription());
+            } else {
+                matiereId = getIntent().getIntExtra("MATIERE_ID", -1);
+                if (matiereId == -1) {
+                    matiereId = getIntent().getIntExtra(getString(R.string.matiere_id), -1);
+                }
+
+                String name = getIntent().getStringExtra("MATIERE_NOM");
+                if (name == null) name = getIntent().getStringExtra(getString(R.string.matiere_nom));
+                etName.setText(name);
+
+                String code = getIntent().getStringExtra("MATIERE_CODE");
+                if (code == null) code = getIntent().getStringExtra(getString(R.string.matiere_code));
+                etCode.setText(code);
+
+                String teacher = getIntent().getStringExtra("MATIERE_ENSEIGNANT");
+                if (teacher == null) teacher = getIntent().getStringExtra(getString(R.string.matiere_enseignant));
+                etTeacher.setText(teacher);
+
+                String desc = getIntent().getStringExtra("MATIERE_DESC");
+                if (desc == null) desc = getIntent().getStringExtra(getString(R.string.matiere_desc));
+                etDesc.setText(desc);
+            }
             btnAdd.setText(R.string.modifier);
         } else {
             btnAdd.setText(R.string.ajouter_la_matiere);

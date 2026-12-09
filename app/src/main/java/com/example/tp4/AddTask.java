@@ -9,6 +9,7 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
@@ -21,7 +22,12 @@ import java.util.List;
 public class AddTask extends AppCompatActivity {
 
     private TextInputEditText etTitle, etDescription, etDueDate;
-    private MaterialAutoCompleteTextView spinnerMatiere, spinnerPriority;
+    private MaterialAutoCompleteTextView spinnerMatiere;
+
+    // Segmented Controls
+    private TextView btnPrioNormale, btnPrioElevee;
+    private TextView btnStatutAFaire, btnStatutEnCours, btnStatutTerminee;
+
     private MaterialButton btnSaveTask;
 
     private DatabaseHelper dbHelper;
@@ -31,6 +37,10 @@ public class AddTask extends AppCompatActivity {
     private boolean isEditMode = false;
     private int taskId = -1;
     private Task existingTask = null;
+
+    // State variables Default
+    private String selectedPriority = "Normale"; 
+    private String selectedStatus = "À faire";    
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,22 +63,20 @@ public class AddTask extends AppCompatActivity {
         etDescription = findViewById(R.id.etDescription);
         etDueDate = findViewById(R.id.etDueDate);
         spinnerMatiere = findViewById(R.id.spinnerMatiere);
-        spinnerPriority = findViewById(R.id.spinnerPriority);
         btnSaveTask = findViewById(R.id.btnSaveTask);
         Button btnBack = findViewById(R.id.btnBack);
         TextView tvTitleHeader = findViewById(R.id.tvAddTaskTitle);
+
+        btnPrioNormale = findViewById(R.id.btnPrioNormale);
+        btnPrioElevee = findViewById(R.id.btnPrioElevee);
+        btnStatutAFaire = findViewById(R.id.btnStatutAFaire);
+        btnStatutEnCours = findViewById(R.id.btnStatutEnCours);
+        btnStatutTerminee = findViewById(R.id.btnStatutTerminee);
+
         btnBack.setOnClickListener(v -> finish());
 
         loadMatieres();
-
-        ArrayAdapter<String> priorityAdapter = new ArrayAdapter<>(
-                this,
-                R.layout.item_dropdown,
-                new String[]{"Basse", "Moyenne", "Haute"});
-        spinnerPriority.setAdapter(priorityAdapter);
-        spinnerPriority.setOnItemClickListener((parent, view, position, id) -> {
-            ValidationUtils.clearErrorOnField(spinnerPriority);
-        });
+        setupSegmentedControls();
 
         if (isEditMode && taskId != -1) {
             existingTask = dbHelper.getTaskById(taskId);
@@ -77,7 +85,13 @@ public class AddTask extends AppCompatActivity {
                 etTitle.setText(existingTask.getTitle());
                 etDescription.setText(existingTask.getDescription());
                 etDueDate.setText(existingTask.getDueDate());
-                spinnerPriority.setText(existingTask.getPriority(), false);
+
+                selectedPriority = existingTask.getPriority();
+                updatePriorityUI();
+
+                selectedStatus = existingTask.getStatus();
+                updateStatusUI();
+
                 selectedSubjectId = existingTask.getSubjectId();
                 for (Matiere m : matieres) {
                     if (m.getId() == selectedSubjectId) {
@@ -97,6 +111,72 @@ public class AddTask extends AppCompatActivity {
         btnSaveTask.setOnClickListener(v -> saveTask());
     }
 
+    private void setupSegmentedControls() {
+        btnPrioNormale.setOnClickListener(v -> {
+            selectedPriority = "Normale";
+            updatePriorityUI();
+        });
+        btnPrioElevee.setOnClickListener(v -> {
+            selectedPriority = "Élevée";
+            updatePriorityUI();
+        });
+
+        btnStatutAFaire.setOnClickListener(v -> {
+            selectedStatus = "À faire";
+            updateStatusUI();
+        });
+        btnStatutEnCours.setOnClickListener(v -> {
+            selectedStatus = "En cours";
+            updateStatusUI();
+        });
+        btnStatutTerminee.setOnClickListener(v -> {
+            selectedStatus = "Terminée";
+            updateStatusUI();
+        });
+    }
+
+    private void updatePriorityUI() {
+        int activeColor = ContextCompat.getColor(this, R.color.segment_text_active);
+        int inactiveColor = ContextCompat.getColor(this, R.color.segment_text_inactive);
+        int activeBg = R.drawable.bg_segment_active;
+
+        if ("Normale".equals(selectedPriority)) {
+            btnPrioNormale.setBackgroundResource(activeBg);
+            btnPrioNormale.setTextColor(activeColor);
+            btnPrioElevee.setBackground(null);
+            btnPrioElevee.setTextColor(inactiveColor);
+        } else {
+            btnPrioElevee.setBackgroundResource(activeBg);
+            btnPrioElevee.setTextColor(activeColor);
+            btnPrioNormale.setBackground(null);
+            btnPrioNormale.setTextColor(inactiveColor);
+        }
+    }
+
+    private void updateStatusUI() {
+        int activeColor = ContextCompat.getColor(this, R.color.segment_text_active);
+        int inactiveColor = ContextCompat.getColor(this, R.color.segment_text_inactive);
+        int activeBg = R.drawable.bg_segment_active;
+
+        btnStatutAFaire.setBackground(null);
+        btnStatutAFaire.setTextColor(inactiveColor);
+        btnStatutEnCours.setBackground(null);
+        btnStatutEnCours.setTextColor(inactiveColor);
+        btnStatutTerminee.setBackground(null);
+        btnStatutTerminee.setTextColor(inactiveColor);
+
+        if ("À faire".equals(selectedStatus)) {
+            btnStatutAFaire.setBackgroundResource(activeBg);
+            btnStatutAFaire.setTextColor(activeColor);
+        } else if ("En cours".equals(selectedStatus)) {
+            btnStatutEnCours.setBackgroundResource(activeBg);
+            btnStatutEnCours.setTextColor(activeColor);
+        } else if ("Terminée".equals(selectedStatus)) {
+            btnStatutTerminee.setBackgroundResource(activeBg);
+            btnStatutTerminee.setTextColor(activeColor);
+        }
+    }
+
     private void loadMatieres() {
         matieres = dbHelper.getAllMatieresByUser(userId);
 
@@ -111,10 +191,7 @@ public class AddTask extends AppCompatActivity {
             noms.add(m.getNom());
         }
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                R.layout.item_dropdown,
-                noms);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.item_dropdown, noms);
         spinnerMatiere.setAdapter(adapter);
 
         spinnerMatiere.setOnItemClickListener((parent, view, position, id) -> {
@@ -142,7 +219,6 @@ public class AddTask extends AppCompatActivity {
         String title = etTitle.getText() != null ? etTitle.getText().toString().trim() : "";
         String description = etDescription.getText() != null ? etDescription.getText().toString().trim() : "";
         String dueDate = etDueDate.getText() != null ? etDueDate.getText().toString().trim() : "";
-        String priority = spinnerPriority.getText() != null ? spinnerPriority.getText().toString().trim() : "";
 
         if (TextUtils.isEmpty(title)) {
             ValidationUtils.setErrorOnField(etTitle, getString(R.string.le_titre_est_obligatoire));
@@ -169,22 +245,13 @@ public class AddTask extends AppCompatActivity {
             ValidationUtils.clearErrorOnField(etDueDate);
         }
 
-        if (TextUtils.isEmpty(priority)) {
-            ValidationUtils.setErrorOnField(spinnerPriority, getString(R.string.la_priorite_est_obligatoire));
-            spinnerPriority.requestFocus();
-            Toast.makeText(this, R.string.la_priorite_est_obligatoire, Toast.LENGTH_SHORT).show();
-            return;
-        } else {
-            ValidationUtils.clearErrorOnField(spinnerPriority);
-        }
-
         Task task = new Task(
                 isEditMode ? taskId : 0,
                 title,
                 description,
                 dueDate,
-                priority,
-                existingTask != null ? existingTask.getStatus() : getString(R.string.en_cours),
+                selectedPriority,
+                selectedStatus, 
                 selectedSubjectId,
                 userId
         );

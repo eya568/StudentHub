@@ -60,6 +60,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                 || "Done".equalsIgnoreCase(task.getStatus())
                 || "Completed".equalsIgnoreCase(task.getStatus());
 
+        boolean isInProgress = "En cours".equalsIgnoreCase(task.getStatus())
+                || "In progress".equalsIgnoreCase(task.getStatus());
+
+        if (holder.tvTaskStatusChip != null) {
+            holder.tvTaskStatusChip.setVisibility(isInProgress ? View.VISIBLE : View.GONE);
+            holder.tvTaskStatusChip.setText(R.string.en_cours);
+        }
+
         if (isCompleted) {
             holder.ivCheckbox.setImageResource(R.drawable.ic_circle_checked);
 
@@ -108,13 +116,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
     }
 
     public static class TaskViewHolder extends RecyclerView.ViewHolder {
-        TextView tvTitle, tvSubtitle;
+        TextView tvTitle, tvSubtitle, tvTaskStatusChip;
         ImageView ivCheckbox;
 
         public TaskViewHolder(@NonNull View itemView) {
             super(itemView);
             tvTitle = itemView.findViewById(R.id.tvTaskTitle);
             tvSubtitle = itemView.findViewById(R.id.tvTaskSubtitle);
+            tvTaskStatusChip = itemView.findViewById(R.id.tvTaskStatusChip);
             ivCheckbox = itemView.findViewById(R.id.ivTaskCheckbox);
         }
     }

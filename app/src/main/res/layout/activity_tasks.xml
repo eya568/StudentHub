@@ -95,6 +95,18 @@
                 android:textColor="@color/primary_brown" />
 
             <TextView
+                android:id="@+id/filterEnCours"
+                style="@style/Text.Nunito.Label"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_filter_pill_inactive"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="@string/en_cours"
+                android:textColor="@color/primary_brown" />
+
+            <TextView
                 android:id="@+id/filterTerminees"
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
@@ -137,7 +149,7 @@
         style="@style/AppButton"
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="24dp"
-        android:text="@string/ajouter_une_matiere"
+        android:text="@string/ajouter_une_t_che"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

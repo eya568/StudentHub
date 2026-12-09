@@ -55,7 +55,7 @@
     <string name="utilisateur_non_identifi">Unidentified user</string>
     <string name="modifier_la_t_che">Edit task</string>
     <string name="nouvelle_t_che">New task</string>
-    <string name="enregistrer">SAVE</string>
+    <string name="enregistrer">Save</string>
     <string name="le_titre_est_obligatoire">Title is required</string>
     <string name="choisissez_une_mati_re">Choose a subject</string>
     <string name="la_date_limite_est_obligatoire">Due date is required</string>
@@ -138,6 +138,8 @@
     <string name="hint_description">Specify course content...</string>
     <string name="champs_obligatoires">* Required fields</string>
     <string name="ajouter_la_matiere">Add subject</string>
+    <string name="toutes_count_format">All · %d</string>
+    <string name="tasks_subtitle_format">%d tasks. One small step at a time.</string>
 
     <!-- Login & Register UI -->
     <!-- Home Banner UI -->
@@ -184,4 +186,23 @@
     <string name="_6_t_ches_un_petit_pas_la_fois">6 tasks. One small step at a time.</string>
     <string name="mes_t_ches">My tasks</string>
     <string name="math_matiques_9_d_c_lev_e">Mathematics · Dec 9 · High</string>
+        <!-- Add Task Screen -->
+        <string name="add_task_title">New task</string>
+        <string name="label_title_required">Title *</string>
+        <string name="hint_task_title">E.g. Review chapter 4</string>
+        <string name="label_description_optional">Description (optional)</string>
+        <string name="hint_task_description">Details not to forget...</string>
+        <string name="label_subject_required">Subject *</string>
+        <string name="hint_choose_subject">Choose one of my subjects</string>
+        <string name="label_due_date_required">Due date *</string>
+        <string name="hint_choose_date">Choose a date</string>
+        <string name="label_priority">Priority</string>
+        <string name="priority_normal">Normal</string>
+        <string name="priority_high">High</string>
+        <string name="label_status">Status</string>
+        <string name="status_todo">To do</string>
+        <string name="status_in_progress">In progress</string>
+        <string name="status_done">Completed</string>
+        <string name="required_fields_note">* Required fields</string>
+        <string name="btn_add_task">Add task</string>
 </resources>

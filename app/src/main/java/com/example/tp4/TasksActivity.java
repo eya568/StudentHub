@@ -18,13 +18,13 @@ import java.util.List;
 public class TasksActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private TextView tvEmptyMessage, tvSubtitle, filterToutes, filterAFaire, filterTerminees;
+    private TextView tvEmptyMessage, tvSubtitle, filterToutes, filterAFaire, filterEnCours, filterTerminees;
     private Button btnGoToAddTask, btnBack;
 
     private DatabaseHelper dbHelper;
     private SessionManager sessionManager;
     private int userId = -1;
-    private String currentFilter = "ALL"; // ALL, TODO, DONE
+    private String currentFilter = "ALL"; // ALL, TODO, IN_PROGRESS, DONE
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +39,7 @@ public class TasksActivity extends AppCompatActivity {
         tvSubtitle      = findViewById(R.id.tvSubtitle);
         filterToutes    = findViewById(R.id.filterToutes);
         filterAFaire    = findViewById(R.id.filterAFaire);
+        filterEnCours   = findViewById(R.id.filterEnCours);
         filterTerminees = findViewById(R.id.filterTerminees);
         btnGoToAddTask  = findViewById(R.id.btnGoToAddTask);
         btnBack         = findViewById(R.id.btnBack);
@@ -93,6 +94,13 @@ public class TasksActivity extends AppCompatActivity {
                 loadTasks();
             });
         }
+        if (filterEnCours != null) {
+            filterEnCours.setOnClickListener(v -> {
+                currentFilter = "IN_PROGRESS";
+                updateFilterPillUi();
+                loadTasks();
+            });
+        }
         if (filterTerminees != null) {
             filterTerminees.setOnClickListener(v -> {
                 currentFilter = "DONE";
@@ -118,6 +126,12 @@ public class TasksActivity extends AppCompatActivity {
             filterAFaire.setTextColor(isSel ? white : primaryBrown);
         }
 
+        if (filterEnCours != null) {
+            boolean isSel = "IN_PROGRESS".equals(currentFilter);
+            filterEnCours.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterEnCours.setTextColor(isSel ? white : primaryBrown);
+        }
+
         if (filterTerminees != null) {
             boolean isSel = "DONE".equals(currentFilter);
             filterTerminees.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
@@ -139,18 +153,22 @@ public class TasksActivity extends AppCompatActivity {
 
         int totalCount = allTasks.size();
         if (tvSubtitle != null) {
-            tvSubtitle.setText(totalCount + " " + (totalCount == 1 ? "tâche. Un petit pas à la fois." : "tâches. Un petit pas à la fois."));
+            tvSubtitle.setText(getString(R.string.tasks_subtitle_format, totalCount));
         }
         if (filterToutes != null) {
-            filterToutes.setText("Toutes · " + totalCount);
+            filterToutes.setText(getString(R.string.toutes_count_format, totalCount));
         }
 
         List<Task> filteredList = new ArrayList<>();
         for (Task t : allTasks) {
             boolean isDone = "Terminée".equalsIgnoreCase(t.getStatus()) || "Completed".equalsIgnoreCase(t.getStatus()) || "Done".equalsIgnoreCase(t.getStatus());
+            boolean isInProgress = "En cours".equalsIgnoreCase(t.getStatus()) || "In progress".equalsIgnoreCase(t.getStatus());
+
             if ("ALL".equals(currentFilter)) {
                 filteredList.add(t);
-            } else if ("TODO".equals(currentFilter) && !isDone) {
+            } else if ("TODO".equals(currentFilter) && !isDone && !isInProgress) {
+                filteredList.add(t);
+            } else if ("IN_PROGRESS".equals(currentFilter) && isInProgress) {
                 filteredList.add(t);
             } else if ("DONE".equals(currentFilter) && isDone) {
                 filteredList.add(t);
