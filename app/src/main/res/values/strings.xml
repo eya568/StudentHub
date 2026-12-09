@@ -124,6 +124,19 @@
     <string name="acc_der_mes_taches">Accéder à mes tâches</string>
     <string name="matiere_concernee">Matière concernée</string>
 
+    <!-- Add Subject Screen UI -->
+    <string name="add_subject_subtitle">Un cours de plus, tout au même endroit.</string>
+    <string name="nom_matiere_required">Nom de la matière *</string>
+    <string name="hint_nom_matiere">Ex. Mathématiques</string>
+    <string name="code_required">Code *</string>
+    <string name="hint_code_matiere">Ex. MAT201</string>
+    <string name="enseignant_label">Enseignant·e</string>
+    <string name="hint_enseignant">Ex. Pr. Sophie Bernard</string>
+    <string name="description_facultative">Description (facultatif)</string>
+    <string name="hint_description">Précisez le contenu du cours...</string>
+    <string name="champs_obligatoires">* Champs obligatoires</string>
+    <string name="ajouter_la_matiere">Ajouter la matière</string>
+
     <!-- Home Banner UI -->
     <string name="home_banner_title">Une chose\nà la fois.</string>
     <string name="home_banner_subtitle">Tu gères, on t\'aide à t\'organiser au quotidien.</string>

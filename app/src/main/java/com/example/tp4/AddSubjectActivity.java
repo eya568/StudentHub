@@ -29,7 +29,14 @@ public class AddSubjectActivity extends AppCompatActivity {
         etDesc = findViewById(R.id.etSubjectDesc);
         btnAdd = findViewById(R.id.btnAddSubject);
         Button btnBack = findViewById(R.id.btnBack);
-        btnBack.setOnClickListener(v -> finish());
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
+
+        Button btnCancel = findViewById(R.id.btnCancel);
+        if (btnCancel != null) {
+            btnCancel.setOnClickListener(v -> finish());
+        }
 
         dbHelper = new DatabaseHelper(this);
         userId = getIntent().getIntExtra("USER_ID", -1);
@@ -44,7 +51,7 @@ public class AddSubjectActivity extends AppCompatActivity {
             etDesc.setText(getIntent().getStringExtra(getString(R.string.matiere_desc)));
             btnAdd.setText(R.string.modifier);
         } else {
-            btnAdd.setText(R.string.ajouter);
+            btnAdd.setText(R.string.ajouter_la_matiere);
         }
 
         btnAdd.setOnClickListener(v -> {

@@ -58,13 +58,15 @@
             style="@style/Widget.Comptes.Input"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp">
+            android:layout_marginTop="4dp"
+            app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etEmail"
-                style="@style/Text.Nunito.Body"
+                style="@style/Text.Nunito.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:hint="@string/email_placeholder"
                 android:inputType="textEmailAddress" />
         </com.google.android.material.textfield.TextInputLayout>
@@ -83,13 +85,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             app:endIconMode="password_toggle"
-            app:endIconTint="@color/text_dark">
+            app:endIconTint="@color/text_dark"
+            app:hintEnabled="false">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etPassword"
-                style="@style/Text.Nunito.Body"
+                style="@style/Text.Nunito.Input"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:hint="@string/password_dots_placeholder"
                 android:inputType="textPassword" />
         </com.google.android.material.textfield.TextInputLayout>

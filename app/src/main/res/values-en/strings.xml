@@ -126,6 +126,19 @@
     <string name="acc_der_mes_taches">Access my tasks</string>
     <string name="matiere_concernee">Concerned subject</string>
 
+    <!-- Add Subject Screen UI -->
+    <string name="add_subject_subtitle">One more course, all in one place.</string>
+    <string name="nom_matiere_required">Subject Name *</string>
+    <string name="hint_nom_matiere">e.g. Mathematics</string>
+    <string name="code_required">Code *</string>
+    <string name="hint_code_matiere">e.g. MAT201</string>
+    <string name="enseignant_label">Teacher</string>
+    <string name="hint_enseignant">e.g. Prof. Sophie Bernard</string>
+    <string name="description_facultative">Description (optional)</string>
+    <string name="hint_description">Specify course content...</string>
+    <string name="champs_obligatoires">* Required fields</string>
+    <string name="ajouter_la_matiere">Add subject</string>
+
     <!-- Login & Register UI -->
     <!-- Home Banner UI -->
     <string name="home_banner_title">One thing\nat a time.</string>
