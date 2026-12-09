@@ -170,6 +170,12 @@
 
      <string name="mes_matieres">Mes matières</string>
     <string name="ajouter_une_matiere">+ Ajouter une matière</string>
+    <string name="termin_es">Terminées</string>
+    <string name="faire">À faire</string>
+    <string name="toutes_6">Toutes · 6</string>
+    <string name="_6_t_ches_un_petit_pas_la_fois">6 tâches. Un petit pas à la fois.</string>
+    <string name="mes_t_ches">Mes tâches</string>
+    <string name="math_matiques_9_d_c_lev_e">Mathématiques · 9 déc. · Élevée</string>
     <plurals name="matiere_count_format">
         <item quantity="one">%d matière</item>
         <item quantity="other">%d matières</item>

@@ -24,4 +24,14 @@
     <color name="home_card_blue">#D6EAF8</color>
     <color name="home_card_pink">#F4E6F1</color>
     <color name="home_card_orange">#FADBD8</color>
+
+    <!-- Task Screen Colors -->
+    <color name="filter_active_bg">#4A3525</color>
+    <color name="filter_inactive_bg">#F0EAE1</color>
+
+    <color name="task_bg_math">#FADBD8</color>
+    <color name="task_bg_physics">#D6EAF8</color>
+    <color name="task_bg_lang">#F4E6F1</color>
+    <color name="task_bg_comp">#DFF0D8</color>
+    <color name="task_bg_default">#F5F5F5</color>
 </resources>

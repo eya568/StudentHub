@@ -7,21 +7,24 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 public class TasksActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
-    private TextView tvEmptyMessage;
+    private TextView tvEmptyMessage, tvSubtitle, filterToutes, filterAFaire, filterTerminees;
     private Button btnGoToAddTask, btnBack;
 
     private DatabaseHelper dbHelper;
     private SessionManager sessionManager;
     private int userId = -1;
+    private String currentFilter = "ALL"; // ALL, TODO, DONE
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +36,10 @@ public class TasksActivity extends AppCompatActivity {
 
         recyclerView    = findViewById(R.id.recyclerViewTasks);
         tvEmptyMessage  = findViewById(R.id.tvEmptyMessage);
+        tvSubtitle      = findViewById(R.id.tvSubtitle);
+        filterToutes    = findViewById(R.id.filterToutes);
+        filterAFaire    = findViewById(R.id.filterAFaire);
+        filterTerminees = findViewById(R.id.filterTerminees);
         btnGoToAddTask  = findViewById(R.id.btnGoToAddTask);
         btnBack         = findViewById(R.id.btnBack);
 
@@ -67,6 +74,55 @@ public class TasksActivity extends AppCompatActivity {
                 startActivity(intent);
             });
         }
+
+        setupFilterListeners();
+    }
+
+    private void setupFilterListeners() {
+        if (filterToutes != null) {
+            filterToutes.setOnClickListener(v -> {
+                currentFilter = "ALL";
+                updateFilterPillUi();
+                loadTasks();
+            });
+        }
+        if (filterAFaire != null) {
+            filterAFaire.setOnClickListener(v -> {
+                currentFilter = "TODO";
+                updateFilterPillUi();
+                loadTasks();
+            });
+        }
+        if (filterTerminees != null) {
+            filterTerminees.setOnClickListener(v -> {
+                currentFilter = "DONE";
+                updateFilterPillUi();
+                loadTasks();
+            });
+        }
+    }
+
+    private void updateFilterPillUi() {
+        int primaryBrown = ContextCompat.getColor(this, R.color.primary_brown);
+        int white = ContextCompat.getColor(this, R.color.white);
+
+        if (filterToutes != null) {
+            boolean isSel = "ALL".equals(currentFilter);
+            filterToutes.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterToutes.setTextColor(isSel ? white : primaryBrown);
+        }
+
+        if (filterAFaire != null) {
+            boolean isSel = "TODO".equals(currentFilter);
+            filterAFaire.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterAFaire.setTextColor(isSel ? white : primaryBrown);
+        }
+
+        if (filterTerminees != null) {
+            boolean isSel = "DONE".equals(currentFilter);
+            filterTerminees.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterTerminees.setTextColor(isSel ? white : primaryBrown);
+        }
     }
 
     @Override
@@ -76,19 +132,38 @@ public class TasksActivity extends AppCompatActivity {
     }
 
     private void loadTasks() {
-        // Defensive: DB may return null if the query fails / no cursor
-        List<Task> tasksList = dbHelper.getAllTasksByUser(userId);
-        if (tasksList == null) {
-            tasksList = Collections.emptyList();
+        List<Task> allTasks = dbHelper.getAllTasksByUser(userId);
+        if (allTasks == null) {
+            allTasks = Collections.emptyList();
+        }
+
+        int totalCount = allTasks.size();
+        if (tvSubtitle != null) {
+            tvSubtitle.setText(totalCount + " " + (totalCount == 1 ? "tâche. Un petit pas à la fois." : "tâches. Un petit pas à la fois."));
+        }
+        if (filterToutes != null) {
+            filterToutes.setText("Toutes · " + totalCount);
+        }
+
+        List<Task> filteredList = new ArrayList<>();
+        for (Task t : allTasks) {
+            boolean isDone = "Terminée".equalsIgnoreCase(t.getStatus()) || "Completed".equalsIgnoreCase(t.getStatus()) || "Done".equalsIgnoreCase(t.getStatus());
+            if ("ALL".equals(currentFilter)) {
+                filteredList.add(t);
+            } else if ("TODO".equals(currentFilter) && !isDone) {
+                filteredList.add(t);
+            } else if ("DONE".equals(currentFilter) && isDone) {
+                filteredList.add(t);
+            }
         }
 
         if (tvEmptyMessage != null) {
-            tvEmptyMessage.setVisibility(tasksList.isEmpty() ? View.VISIBLE : View.GONE);
+            tvEmptyMessage.setVisibility(filteredList.isEmpty() ? View.VISIBLE : View.GONE);
         }
         if (recyclerView != null) {
-            recyclerView.setVisibility(tasksList.isEmpty() ? View.GONE : View.VISIBLE);
+            recyclerView.setVisibility(filteredList.isEmpty() ? View.GONE : View.VISIBLE);
 
-            TaskAdapter adapter = new TaskAdapter(tasksList, task -> {
+            TaskAdapter adapter = new TaskAdapter(filteredList, task -> {
                 Intent intent = new Intent(TasksActivity.this, TaskDetailsActivity.class);
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("TASK_ID", task.getId());

@@ -1,73 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
-    app:cardBackgroundColor="@color/card_bg"
-    app:cardCornerRadius="16dp"
-    app:cardElevation="4dp">
+    android:layout_marginVertical="6dp"
+    android:background="@drawable/bg_task_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <ImageView
+        android:id="@+id/ivTaskCheckbox"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:src="@drawable/ic_circle_outline"
+        app:tint="@color/primary_brown" />
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="16dp">
+        android:layout_marginStart="14dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
         <TextView
             android:id="@+id/tvTaskTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="@color/primary_brown"
-            android:textSize="18sp"
-            android:textStyle="bold"
-            tools:text="@string/titre_de_la_t_che" />
-
-        <TextView
-            android:id="@+id/tvTaskSubject"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:fontFamily="@font/dyna_puff_demi_bold"
             android:textColor="@color/text_dark"
-            android:textSize="14sp"
-            tools:text="@string/mati_re_d_veloppement_mobile" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/tvTaskDueDate"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                tools:text="Date : 10/12/2026" />
-
-            <TextView
-                android:id="@+id/tvTaskPriority"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:textColor="@color/text_dark"
-                android:textSize="13sp"
-                android:textStyle="bold"
-                tools:text="@string/priorit_lev_e" />
-        </LinearLayout>
+            android:textSize="15sp"
+            app:fontFamily="@font/dyna_puff_demi_bold"
+            tools:text="Réviser le chapitre 4" />
 
         <TextView
-            android:id="@+id/tvTaskStatus"
-            android:layout_width="wrap_content"
+            android:id="@+id/tvTaskSubtitle"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:textColor="@color/primary_brown"
-            android:textSize="13sp"
-            android:textStyle="bold"
-            tools:text="@string/statut_faire" />
-
+            android:layout_marginTop="3dp"
+            android:fontFamily="@font/nunito_regular"
+            android:textColor="#7A7067"
+            android:textSize="11sp"
+            app:fontFamily="@font/nunito_regular"
+            tools:text="@string/math_matiques_9_d_c_lev_e" />
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+
+    <ImageView
+        android:layout_width="16dp"
+        android:layout_height="16dp"
+        android:src="@drawable/ic_arrow_right"
+        app:tint="#524943" />
+
+</LinearLayout>

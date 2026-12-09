@@ -12,7 +12,9 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBack"
         style="@style/AppTextButton"
-        android:text="@string/retour" />
+        android:text="@string/retour"
+        android:layout_width="wrap_content"
+    android:layout_height="wrap_content"  />
 
     <ScrollView
         android:layout_width="match_parent"

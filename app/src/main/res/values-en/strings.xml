@@ -175,5 +175,13 @@
     <plurals name="matiere_count_format">
         <item quantity="one">%d course</item>
         <item quantity="other">%d courses</item>
+
     </plurals>
+
+    <string name="termin_es">Completed</string>
+    <string name="faire">To do</string>
+    <string name="toutes_6">All · 6</string>
+    <string name="_6_t_ches_un_petit_pas_la_fois">6 tasks. One small step at a time.</string>
+    <string name="mes_t_ches">My tasks</string>
+    <string name="math_matiques_9_d_c_lev_e">Mathematics · Dec 9 · High</string>
 </resources>
