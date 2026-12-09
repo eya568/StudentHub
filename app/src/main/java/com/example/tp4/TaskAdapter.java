@@ -70,11 +70,13 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         if (isCompleted) {
             holder.ivCheckbox.setImageResource(R.drawable.ic_circle_checked);
+            holder.ivCheckbox.setImageTintList(null);
 
             holder.tvTitle.setPaintFlags(holder.tvTitle.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
             holder.tvTitle.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.text_hint));
         } else {
             holder.ivCheckbox.setImageResource(R.drawable.ic_circle_outline);
+            holder.ivCheckbox.setImageTintList(ContextCompat.getColorStateList(holder.itemView.getContext(), R.color.primary_brown));
             holder.tvTitle.setPaintFlags(holder.tvTitle.getPaintFlags() & (~Paint.STRIKE_THRU_TEXT_FLAG));
             holder.tvTitle.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.text_dark));
         }
