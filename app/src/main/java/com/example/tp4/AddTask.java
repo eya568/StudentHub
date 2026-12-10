@@ -3,11 +3,15 @@ package com.example.tp4;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
@@ -268,18 +272,19 @@ public class AddTask extends AppCompatActivity {
                 userId
         );
 
-        boolean ok;
         if (isEditMode) {
-            ok = dbHelper.updateTask(task);
-            if (ok) {
-                Toast.makeText(this, R.string.la_t_che_a_t_modifi_e_avec_succ_s, Toast.LENGTH_SHORT).show();
-                setResult(RESULT_OK);
-                finish();
-            } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
-            }
+            showModifyConfirmationDialog(() -> {
+                boolean ok = dbHelper.updateTask(task);
+                if (ok) {
+                    Toast.makeText(this, R.string.la_t_che_a_t_modifi_e_avec_succ_s, Toast.LENGTH_SHORT).show();
+                    setResult(RESULT_OK);
+                    finish();
+                } else {
+                    Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                }
+            });
         } else {
-            ok = dbHelper.addTask(task);
+            boolean ok = dbHelper.addTask(task);
             if (ok) {
                 Toast.makeText(this, R.string.t_che_enregistr_e, Toast.LENGTH_SHORT).show();
                 setResult(RESULT_OK);
@@ -287,6 +292,43 @@ public class AddTask extends AppCompatActivity {
             } else {
                 Toast.makeText(this, R.string.erreur_lors_de_l_enregistrement, Toast.LENGTH_SHORT).show();
             }
+        }
+    }
+
+    private void showModifyConfirmationDialog(Runnable onConfirm) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm_action, null);
+        TextView tvKicker = dialogView.findViewById(R.id.tvDialogKicker);
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        TextView tvMessage = dialogView.findViewById(R.id.tvDialogMessage);
+        MaterialButton btnConfirm = dialogView.findViewById(R.id.btnDialogConfirm);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
+
+        tvKicker.setText(R.string.dialog_kicker);
+        tvTitle.setText(R.string.dialog_title_modify);
+        tvMessage.setText(R.string.dialog_message_modify);
+        btnConfirm.setText(R.string.btn_oui);
+        btnCancel.setText(R.string.btn_non);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+            onConfirm.run();
+        });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
     }
 }

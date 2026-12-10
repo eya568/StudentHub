@@ -221,4 +221,12 @@
     <string name="motivation_title">One small step is enough.</string>
     <string name="motivation_subtitle">30 minutes of revision, then a well-deserved break.</string>
     <string name="texte_trop_long">Text cannot exceed %d characters</string>
+
+    <string name="dialog_kicker">Just to be sure</string>
+    <string name="dialog_title_modify">Modify it?</string>
+    <string name="dialog_message_modify">Do you really want to save these changes?</string>
+    <string name="dialog_title_delete">Delete it?</string>
+    <string name="dialog_message_delete">Do you really want to delete this item?</string>
+    <string name="btn_oui">Yes</string>
+    <string name="btn_non">No</string>
 </resources>

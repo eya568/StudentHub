@@ -2,11 +2,17 @@ package com.example.tp4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class AddSubjectActivity extends AppCompatActivity {
@@ -85,48 +91,43 @@ public class AddSubjectActivity extends AppCompatActivity {
         }
 
         btnAdd.setOnClickListener(v -> {
-            if (validerEtEnregistrer()) {
-                finish();
-            }
+            validerEtEnregistrer();
         });
     }
 
-    private boolean validerEtEnregistrer() {
+    private void validerEtEnregistrer() {
         String name = etName.getText() != null ? etName.getText().toString().trim() : "";
         String code = etCode.getText() != null ? etCode.getText().toString().trim().toUpperCase() : "";
         String teacher = etTeacher.getText() != null ? etTeacher.getText().toString().trim() : "";
         String desc = etDesc.getText() != null ? etDesc.getText().toString().trim() : "";
 
-        if (ValidationUtils.checkRequiredField(etName, getString(R.string.veuillez_saisir_le_nom_de_la_mati_re), this)) return false;
-        if (ValidationUtils.checkRequiredField(etCode, getString(R.string.veuillez_saisir_le_code_de_la_mati_re), this)) return false;
-        if (!ValidationUtils.isTextLengthValid(etName, 50, this)) return false;
-        if (!ValidationUtils.isTextLengthValid(etCode, 20, this)) return false;
-        if (!ValidationUtils.isTextLengthValid(etTeacher, 50, this)) return false;
-        if (!ValidationUtils.isTextLengthValid(etDesc, 300, this)) return false;
-
-        boolean success;
+        if (ValidationUtils.checkRequiredField(etName, getString(R.string.veuillez_saisir_le_nom_de_la_mati_re), this)) return;
+        if (ValidationUtils.checkRequiredField(etCode, getString(R.string.veuillez_saisir_le_code_de_la_mati_re), this)) return;
+        if (!ValidationUtils.isTextLengthValid(etName, 50, this)) return;
+        if (!ValidationUtils.isTextLengthValid(etCode, 20, this)) return;
+        if (!ValidationUtils.isTextLengthValid(etTeacher, 50, this)) return;
+        if (!ValidationUtils.isTextLengthValid(etDesc, 300, this)) return;
 
         if (isEditMode) {
             Matiere updatedMatiere = new Matiere(matiereId, userId, name, code, teacher, desc);
-            success = dbHelper.updateMatiere(updatedMatiere);
+            showModifyConfirmationDialog(() -> {
+                boolean success = dbHelper.updateMatiere(updatedMatiere);
 
-            if (success) {
-                Toast.makeText(this, R.string.matiere_modifiee_avec_succes, Toast.LENGTH_SHORT).show();
+                if (success) {
+                    Toast.makeText(this, R.string.matiere_modifiee_avec_succes, Toast.LENGTH_SHORT).show();
 
-                Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
-                intent.putExtra("USER_ID", userId);
-                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-                startActivity(intent);
-                finish();
-                return true;
-            } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
-                return false;
-            }
-
+                    Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
+                    intent.putExtra("USER_ID", userId);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
+                    finish();
+                } else {
+                    Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                }
+            });
         } else {
             Matiere newMatiere = new Matiere(userId, name, code, teacher, desc);
-            success = dbHelper.addMatiere(newMatiere);
+            boolean success = dbHelper.addMatiere(newMatiere);
 
             if (success) {
                 Toast.makeText(this, R.string.mati_re_ajout_e_avec_succ_s, Toast.LENGTH_SHORT).show();
@@ -136,11 +137,46 @@ public class AddSubjectActivity extends AppCompatActivity {
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
                 finish();
-                return true;
             } else {
                 Toast.makeText(this, R.string.erreur_lors_de_l_ajout, Toast.LENGTH_SHORT).show();
-                return false;
             }
+        }
+    }
+
+    private void showModifyConfirmationDialog(Runnable onConfirm) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm_action, null);
+        TextView tvKicker = dialogView.findViewById(R.id.tvDialogKicker);
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        TextView tvMessage = dialogView.findViewById(R.id.tvDialogMessage);
+        MaterialButton btnConfirm = dialogView.findViewById(R.id.btnDialogConfirm);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
+
+        tvKicker.setText(R.string.dialog_kicker);
+        tvTitle.setText(R.string.dialog_title_modify);
+        tvMessage.setText(R.string.dialog_message_modify);
+        btnConfirm.setText(R.string.btn_oui);
+        btnCancel.setText(R.string.btn_non);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+            onConfirm.run();
+        });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
     }
 }

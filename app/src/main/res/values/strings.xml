@@ -219,4 +219,12 @@
     <string name="details_label">Détails</string>
     <string name="motivation_title">Un petit pas suffit.</string>
     <string name="motivation_subtitle">30 minutes de révision, puis une pause bien méritée.</string>
+
+    <string name="dialog_kicker">Juste pour être sûr·e</string>
+    <string name="dialog_title_modify">On la modifie ?</string>
+    <string name="dialog_message_modify">Voulez-vous vraiment enregistrer ces modifications ?</string>
+    <string name="dialog_title_delete">On la supprime ?</string>
+    <string name="dialog_message_delete">Voulez-vous vraiment supprimer cet élément ?</string>
+    <string name="btn_oui">Oui</string>
+    <string name="btn_non">Non</string>
 </resources>

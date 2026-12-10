@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="310dp"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:background="@drawable/bg_dialog_rounded"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:id="@+id/tvDialogKicker"
+        style="@style/Text.Nunito.Label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/dialog_kicker"
+        android:textColor="#C0392B"
+        android:textSize="12sp" />
+
+    <TextView
+        android:id="@+id/tvDialogTitle"
+        style="@style/Text.DynaPuff.Title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/dialog_title_modify"
+        android:textColor="@color/primary_brown"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tvDialogMessage"
+        style="@style/Text.Nunito.Body"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:lineSpacingMultiplier="1.15"
+        android:text="@string/dialog_message_modify"
+        android:textColor="@color/text_dark"
+        android:textSize="13sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDialogConfirm"
+        style="@style/AppButton"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="16dp"
+        android:textSize="14sp"
+        android:text="@string/btn_oui" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDialogCancel"
+        style="@style/AppButton.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="6dp"
+        android:textSize="14sp"
+        android:text="@string/btn_non" />
+
+</LinearLayout>

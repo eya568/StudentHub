@@ -2,14 +2,20 @@ package com.example.tp4;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
 
@@ -95,8 +101,12 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                 intent.putExtra("TASK_ID", task.getId());
                 startActivity(intent);
             });
+            taskAdapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
+                dbHelper.updateTask(task);
+                Toast.makeText(SubjectDetailsActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire", Toast.LENGTH_SHORT).show();
+            });
             recyclerViewTasks.setAdapter(taskAdapter);
-            recyclerViewTasks.setVisibility(android.view.View.VISIBLE);
+            recyclerViewTasks.setVisibility(View.VISIBLE);
         } else {
             recyclerViewTasks.setVisibility(android.view.View.GONE);
         }
@@ -112,18 +122,45 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     }
 
     private void showDeleteDialog() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.supprimer_la_matiere)
-                .setMessage(getString(R.string.voulez_vous_vraiment_supprimer_matiere, matiere.getNom()))
-                .setPositiveButton(R.string.supprimer, (dialog, which) -> {
-                    if (dbHelper.deleteMatiere(matiere.getId())) {
-                        Toast.makeText(this, R.string.matiere_supprimee_avec_succes, Toast.LENGTH_SHORT).show();
-                        finish();
-                    } else {
-                        Toast.makeText(this, R.string.erreur_lors_de_la_suppression, Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(R.string.annuler, null)
-                .show();
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm_action, null);
+        TextView tvKicker = dialogView.findViewById(R.id.tvDialogKicker);
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        TextView tvMessage = dialogView.findViewById(R.id.tvDialogMessage);
+        MaterialButton btnConfirm = dialogView.findViewById(R.id.btnDialogConfirm);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
+
+        tvKicker.setText(R.string.dialog_kicker);
+        tvTitle.setText(R.string.dialog_title_delete);
+        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_matiere, matiere.getNom()) + "\n\nCette action est irréversible.");
+        btnConfirm.setText(R.string.btn_oui);
+        btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
+        btnCancel.setText(R.string.btn_non);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (dbHelper.deleteMatiere(matiere.getId())) {
+                Toast.makeText(this, R.string.matiere_supprimee_avec_succes, Toast.LENGTH_SHORT).show();
+                finish();
+            } else {
+                Toast.makeText(this, R.string.erreur_lors_de_la_suppression, Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 }
