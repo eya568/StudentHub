@@ -19,12 +19,21 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         void onTaskClick(Task task);
     }
 
+    public interface OnTaskStatusChangedListener {
+        void onStatusChanged(Task task, boolean isCompleted);
+    }
+
     private final List<Task> tasks;
     private final OnTaskClickListener listener;
+    private OnTaskStatusChangedListener statusChangedListener;
 
     public TaskAdapter(List<Task> tasks, OnTaskClickListener listener) {
         this.tasks = tasks;
         this.listener = listener;
+    }
+
+    public void setOnTaskStatusChangedListener(OnTaskStatusChangedListener statusChangedListener) {
+        this.statusChangedListener = statusChangedListener;
     }
 
     @NonNull
@@ -104,6 +113,20 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.itemView.setBackgroundTintList(
                 ContextCompat.getColorStateList(holder.itemView.getContext(), colorResId)
         );
+
+        holder.ivCheckbox.setOnClickListener(v -> {
+            boolean currentCompleted = "Terminée".equalsIgnoreCase(task.getStatus())
+                    || "Done".equalsIgnoreCase(task.getStatus())
+                    || "Completed".equalsIgnoreCase(task.getStatus());
+
+            String newStatus = currentCompleted ? "À faire" : "Terminée";
+            task.setStatus(newStatus);
+
+            if (statusChangedListener != null) {
+                statusChangedListener.onStatusChanged(task, !currentCompleted);
+            }
+            notifyItemChanged(position);
+        });
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

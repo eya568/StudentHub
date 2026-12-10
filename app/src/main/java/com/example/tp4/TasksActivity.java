@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
@@ -186,6 +187,10 @@ public class TasksActivity extends AppCompatActivity {
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("TASK_ID", task.getId());
                 startActivity(intent);
+            });
+            adapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
+                dbHelper.updateTask(task);
+                Toast.makeText(TasksActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire", Toast.LENGTH_SHORT).show();
             });
             recyclerView.setAdapter(adapter);
         }
