@@ -74,15 +74,46 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         if (task != null) {
             tvTitle.setText(task.getTitle());
-            tvDescription.setText(task.getDescription() != null && !task.getDescription().isEmpty()
-                    ? task.getDescription() : getString(R.string.aucune_description));
+
+            String desc = task.getDescription();
+            tvDescription.setText(desc != null && !desc.isEmpty() ? desc : getString(R.string.aucune_description));
+
             tvSubject.setText(task.getSubjectName() != null ? task.getSubjectName() : getString(R.string.non_renseign));
-            tvDueDate.setText(task.getDueDate() != null ? task.getDueDate() : getString(R.string.non_d_finie));
-            tvPriority.setText(task.getPriority() != null ? task.getPriority() : getString(R.string.normale));
-            tvStatus.setText(task.getStatus() != null ? task.getStatus() : getString(R.string.en_cours));
+
+            String date = task.getDueDate();
+            tvDueDate.setText(date != null ? date : getString(R.string.non_d_finie));
+
+            String prio = task.getPriority();
+            updatePriorityChip(prio != null ? prio : getString(R.string.normale));
+
+            String status = task.getStatus();
+            updateStatusChip(status != null ? status : getString(R.string.en_cours));
         } else {
             Toast.makeText(this, R.string.t_che_introuvable, Toast.LENGTH_SHORT).show();
             finish();
+        }
+    }
+
+    private void updateStatusChip(String status) {
+        tvStatus.setText(status);
+
+        if (status.equalsIgnoreCase(getString(R.string.status_done))
+                || status.equalsIgnoreCase(getString(R.string.termine))) {
+            tvStatus.setBackgroundResource(R.drawable.bg_motivation_green);
+        } else if (status.equalsIgnoreCase(getString(R.string.status_in_progress))
+                || status.equalsIgnoreCase(getString(R.string.en_cours))) {
+            tvStatus.setBackgroundResource(R.drawable.bg_progress_blue);
+        } else {
+            tvStatus.setBackgroundResource(R.drawable.bg_filter_pill_inactive);
+        }
+    }
+
+    private void updatePriorityChip(String priority) {
+        tvPriority.setText(priority);
+        if (priority.equalsIgnoreCase("Élevée") || priority.equalsIgnoreCase("High")) {
+            tvPriority.setBackgroundResource(R.drawable.bg_priority_high);
+        } else {
+            tvPriority.setBackgroundResource(R.drawable.bg_motivation_green);
         }
     }
 
@@ -104,7 +135,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
     private void showStatusChangeDialog() {
         if (task == null) return;
-        String[] statuses = new String[]{getString(R.string.a_faire), getString(R.string.en_cours), getString(R.string.termine)};
+        String[] statuses = new String[]{getString(R.string.status_todo), getString(R.string.status_in_progress), getString(R.string.status_done)};
 
         new AlertDialog.Builder(this)
                 .setTitle(R.string.modifier_le_statut)
@@ -112,7 +143,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
                     String newStatus = statuses[which];
                     task.setStatus(newStatus);
                     if (dbHelper.updateTask(task)) {
-                        tvStatus.setText(newStatus);
+                        updateStatusChip(newStatus);
                         Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
                     } else {
                         Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();

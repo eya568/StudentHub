@@ -213,4 +213,8 @@
     <string name="enseignante">Teacher</string>
     <string name="taches_liees">Linked tasks</string>
     <string name="semestre_1">Semester 1</string>
+
+    <string name="details_label">Details</string>
+    <string name="motivation_title">One small step is enough.</string>
+    <string name="motivation_subtitle">30 minutes of revision, then a well-deserved break.</string>
 </resources>
