@@ -62,9 +62,19 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             return;
         }
 
+        int extraUserId = getIntent().getIntExtra("USER_ID", -1);
+        if (extraUserId == -1 && matiere != null) {
+            extraUserId = matiere.getUserId();
+        }
+        if (extraUserId == -1) {
+            SessionManager sessionManager = new SessionManager(this);
+            extraUserId = sessionManager.getUserId();
+        }
+        final int currentUserId = extraUserId;
+
         btnEdit.setOnClickListener(v -> {
             Intent intent = new Intent(SubjectDetailsActivity.this, AddSubjectActivity.class);
-            intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
+            intent.putExtra("USER_ID", currentUserId);
             intent.putExtra("EDIT_MODE", true);
             intent.putExtra("MATIERE_ID", matiere.getId());
             intent.putExtra("MATIERE_NOM", matiere.getNom());
@@ -82,7 +92,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         if (btnAddLinkedTask != null) {
             btnAddLinkedTask.setOnClickListener(v -> {
                 Intent intent = new Intent(SubjectDetailsActivity.this, AddTask.class);
-                intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
+                intent.putExtra("USER_ID", currentUserId);
                 intent.putExtra("SUBJECT_ID", matiere.getId());
                 startActivity(intent);
             });
@@ -90,6 +100,12 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     }
 
     private void loadLinkedTasks() {
+        int userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId == -1 && matiere != null) {
+            userId = matiere.getUserId();
+        }
+        final int targetUserId = userId;
+
         // Fetch tasks specifically for this subject
         List<Task> linkedTasks = dbHelper.getTasksBySubject(matiere.getId());
 
@@ -97,7 +113,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             recyclerViewTasks.setLayoutManager(new LinearLayoutManager(this));
             taskAdapter = new TaskAdapter(linkedTasks, task -> {
                 Intent intent = new Intent(SubjectDetailsActivity.this, TaskDetailsActivity.class);
-                intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
+                intent.putExtra("USER_ID", targetUserId);
                 intent.putExtra("TASK_ID", task.getId());
                 startActivity(intent);
             });
@@ -108,15 +124,24 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             recyclerViewTasks.setAdapter(taskAdapter);
             recyclerViewTasks.setVisibility(View.VISIBLE);
         } else {
-            recyclerViewTasks.setVisibility(android.view.View.GONE);
+            recyclerViewTasks.setVisibility(View.GONE);
         }
     }
 
     @Override
     protected void onResume() {
         super.onResume();
-        // Reload tasks in case they were edited
+        // Reload tasks in case they were added or edited
         if (matiere != null) {
+            Matiere refreshed = dbHelper.getMatiereById(matiere.getId());
+            if (refreshed != null) {
+                matiere = refreshed;
+                tvName.setText(matiere.getNom());
+                tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
+                tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
+                tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
+                        ? matiere.getDescription() : getString(R.string.aucune_description));
+            }
             loadLinkedTasks();
         }
     }

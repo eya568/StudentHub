@@ -178,6 +178,26 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return matieres;
     }
 
+    public Matiere getMatiereById(int id) {
+        Matiere matiere = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_MATIERES, null, COL_MAT_ID + "=?",
+                new String[]{String.valueOf(id)}, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            matiere = new Matiere(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_MAT_ID)),
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COL_MAT_USER_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_MAT_NOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_MAT_CODE)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_MAT_ENSEIGNANT)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COL_MAT_DESC))
+            );
+            cursor.close();
+        }
+        db.close();
+        return matiere;
+    }
+
     public boolean updateMatiere(Matiere matiere) {
         SQLiteDatabase db = this.getWritableDatabase();
         ContentValues values = new ContentValues();
@@ -289,14 +309,29 @@ public class DatabaseHelper extends SQLiteOpenHelper {
     public List<Task> getTasksBySubject(int subjectId) {
         List<Task> tasks = new ArrayList<>();
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(TABLE_TASKS, null, COL_TASK_SUBJECT_ID + "=?",
-                new String[]{String.valueOf(subjectId)}, null, null, null);
-        if (cursor.moveToFirst()) {
+        String query = "SELECT "
+                + "t." + COL_TASK_ID + " AS task_id, "
+                + "t." + COL_TASK_TITLE + ", "
+                + "t." + COL_TASK_DESCRIPTION + ", "
+                + "t." + COL_TASK_DUE_DATE + ", "
+                + "t." + COL_TASK_PRIORITY + ", "
+                + "t." + COL_TASK_STATUS + ", "
+                + "t." + COL_TASK_SUBJECT_ID + ", "
+                + "t." + COL_TASK_USER_ID + ", "
+                + "m." + COL_MAT_NOM + " AS subject_name "
+                + "FROM " + TABLE_TASKS + " t "
+                + "LEFT JOIN " + TABLE_MATIERES + " m "
+                + "ON t." + COL_TASK_SUBJECT_ID + " = m." + COL_MAT_ID + " "
+                + "WHERE t." + COL_TASK_SUBJECT_ID + " = ? "
+                + "ORDER BY t." + COL_TASK_DUE_DATE + " ASC";
+
+        Cursor cursor = db.rawQuery(query, new String[]{String.valueOf(subjectId)});
+        if (cursor != null && cursor.moveToFirst()) {
             do {
-                tasks.add(taskFromCursor(cursor));
+                tasks.add(taskWithSubjectFromCursor(cursor));
             } while (cursor.moveToNext());
+            cursor.close();
         }
-        cursor.close();
         db.close();
         return tasks;
     }

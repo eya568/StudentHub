@@ -110,6 +110,10 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
             colorResId = R.color.home_card_green;
         }
 
+        if (isCompleted) {
+            colorResId = R.color.task_bg_default;
+        }
+
         holder.itemView.setBackgroundTintList(
                 ContextCompat.getColorStateList(holder.itemView.getContext(), colorResId)
         );

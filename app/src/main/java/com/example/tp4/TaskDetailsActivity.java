@@ -100,17 +100,26 @@ public class TaskDetailsActivity extends AppCompatActivity {
         }
     }
 
-    private void updateStatusChip(String status) {
-        tvStatus.setText(status);
+    private void updateStatusChip(String rawStatus) {
+        if (rawStatus == null) rawStatus = "";
 
-        if (status.equalsIgnoreCase(getString(R.string.status_done))
-                || status.equalsIgnoreCase(getString(R.string.termine))) {
+        if (rawStatus.equalsIgnoreCase("Terminée")
+                || rawStatus.equalsIgnoreCase("Done")
+                || rawStatus.equalsIgnoreCase("Completed")
+                || rawStatus.equalsIgnoreCase(getString(R.string.status_done))) {
+            tvStatus.setText(R.string.status_done);
             tvStatus.setBackgroundResource(R.drawable.bg_motivation_green);
-        } else if (status.equalsIgnoreCase(getString(R.string.status_in_progress))
-                || status.equalsIgnoreCase(getString(R.string.en_cours))) {
+            tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
+        } else if (rawStatus.equalsIgnoreCase("En cours")
+                || rawStatus.equalsIgnoreCase("In progress")
+                || rawStatus.equalsIgnoreCase(getString(R.string.status_in_progress))) {
+            tvStatus.setText(R.string.status_in_progress);
             tvStatus.setBackgroundResource(R.drawable.bg_progress_blue);
+            tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         } else {
+            tvStatus.setText(R.string.status_todo);
             tvStatus.setBackgroundResource(R.drawable.bg_filter_pill_inactive);
+            tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         }
     }
 
@@ -168,21 +177,52 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
     private void showStatusChangeDialog() {
         if (task == null) return;
-        String[] statuses = new String[]{getString(R.string.status_todo), getString(R.string.status_in_progress), getString(R.string.status_done)};
 
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.modifier_le_statut)
-                .setItems(statuses, (dialog, which) -> {
-                    String newStatus = statuses[which];
-                    task.setStatus(newStatus);
-                    if (dbHelper.updateTask(task)) {
-                        updateStatusChip(newStatus);
-                        Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
-                    } else {
-                        Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton(R.string.annuler, null)
-                .show();
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_status, null);
+        MaterialButton btnTodo = dialogView.findViewById(R.id.btnStatusTodo);
+        MaterialButton btnInProgress = dialogView.findViewById(R.id.btnStatusInProgress);
+        MaterialButton btnDone = dialogView.findViewById(R.id.btnStatusDone);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnStatusCancel);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        View.OnClickListener listener = v -> {
+            String newStatus;
+            int id = v.getId();
+            if (id == R.id.btnStatusTodo) {
+                newStatus = "À faire";
+            } else if (id == R.id.btnStatusInProgress) {
+                newStatus = "En cours";
+            } else {
+                newStatus = "Terminée";
+            }
+
+            task.setStatus(newStatus);
+            if (dbHelper.updateTask(task)) {
+                updateStatusChip(newStatus);
+                Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+            }
+            dialog.dismiss();
+        };
+
+        btnTodo.setOnClickListener(listener);
+        btnInProgress.setOnClickListener(listener);
+        btnDone.setOnClickListener(listener);
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 }
