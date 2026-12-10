@@ -8,7 +8,7 @@
     <string name="login_subtitle">Log in to your workspace</string>
     <string name="email_hint">E-mail</string>
     <string name="password_hint">Password</string>
-    <string name="login_button_text">LOG IN</string>
+    <string name="login_button_text">Log in</string>
     <string name="no_account_link">No account? <b><u>Sign up</u></b></string>
 
     <!-- Register Screen (RegisterActivity) -->
@@ -16,11 +16,11 @@
     <string name="name_hint">Last name</string>
     <string name="firstname_hint">First name</string>
     <string name="confirm_password_hint">Confirm password</string>
-    <string name="register_button_text">SIGN UP</string>
+    <string name="register_button_text">Sign up</string>
     <string name="have_account_link">Already have an account? <b><u>Log in</u></b></string>
 
     <!-- Home Screen (HomeActivity) -->
-    <string name="logout_button_text">LOG OUT</string>
+    <string name="logout_button_text">Log out</string>
     <string name="home_title">StudentHub</string>
     <string name="welcome_user">Welcome, %s!</string>
     <string name="title_activity_main">Main Screen</string>
@@ -34,22 +34,22 @@
     <string name="calendar_section">Calendar</string>
     <string name="notes_section">Notes</string>
     <string name="profile_section">Profile</string>
-    <string name="materials_section">My Subjects</string>
-    <string name="tasks_section">My Tasks</string>
-    <string name="upcoming_events_section">Upcoming Events</string>
+    <string name="materials_section">My subjects</string>
+    <string name="tasks_section">My tasks</string>
+    <string name="upcoming_events_section">Upcoming events</string>
     <string name="description_optionnelle">Description (optional)</string>
-    <string name="nom_de_l_enseignant">Teacher Name</string>
-    <string name="code_de_la_mati_re">Subject Code</string>
-    <string name="nom_de_la_mati_re">Subject Name</string>
-    <string name="nouvelle_mati_re">New Subject</string>
-    <string name="ajouter">ADD</string>
+    <string name="nom_de_l_enseignant">Teacher name</string>
+    <string name="code_de_la_mati_re">Subject code</string>
+    <string name="nom_de_la_mati_re">Subject name</string>
+    <string name="nouvelle_mati_re">New subject</string>
+    <string name="ajouter">Add</string>
     <string name="retour">Back</string>
     <string name="acc_der_mes_mati_res">Access my subjects</string>
     <string name="enseignant">Teacher</string>
     <string name="description">Description</string>
     <string name="description_de_la_mati_re">Subject description</string>
-    <string name="modifier">EDIT</string>
-    <string name="supprimer">DELETE</string>
+    <string name="modifier">Edit</string>
+    <string name="supprimer">Delete</string>
     <string name="code">Code</string>
     <string name="aucune_mati_re_ajout_e_pour_le_moment">No subjects added yet.</string>
     <string name="utilisateur_non_identifi">Unidentified user</string>
@@ -104,7 +104,7 @@
     <string name="priorit">Priority</string>
     <string name="statut">Status</string>
     <string name="aucune_t_che_ajout_e_pour_le_moment">No tasks added yet.</string>
-    <string name="ajouter_une_t_che">ADD A TASK</string>
+    <string name="ajouter_une_t_che">Add a task</string>
     <string name="titre_de_la_t_che">Task title</string>
     <string name="mati_re_d_veloppement_mobile">Subject: Mobile Development</string>
     <string name="priorit_lev_e">Priority: High</string>
@@ -140,6 +140,9 @@
     <string name="ajouter_la_matiere">Add subject</string>
     <string name="toutes_count_format">All · %d</string>
     <string name="tasks_subtitle_format">%d tasks. One small step at a time.</string>
+    <string name="about_section">About</string>
+    <string name="linked_tasks">Linked tasks</string>
+    <string name="modifier_la_matiere">Edit subject</string>
 
     <!-- Login & Register UI -->
     <!-- Home Banner UI -->
@@ -177,32 +180,37 @@
     <plurals name="matiere_count_format">
         <item quantity="one">%d course</item>
         <item quantity="other">%d courses</item>
-
     </plurals>
 
-    <string name="termin_es">Completed</string>
+    <string name="termin_es">Done</string>
     <string name="faire">To do</string>
     <string name="toutes_6">All · 6</string>
     <string name="_6_t_ches_un_petit_pas_la_fois">6 tasks. One small step at a time.</string>
     <string name="mes_t_ches">My tasks</string>
     <string name="math_matiques_9_d_c_lev_e">Mathematics · Dec 9 · High</string>
-        <!-- Add Task Screen -->
-        <string name="add_task_title">New task</string>
-        <string name="label_title_required">Title *</string>
-        <string name="hint_task_title">E.g. Review chapter 4</string>
-        <string name="label_description_optional">Description (optional)</string>
-        <string name="hint_task_description">Details not to forget...</string>
-        <string name="label_subject_required">Subject *</string>
-        <string name="hint_choose_subject">Choose one of my subjects</string>
-        <string name="label_due_date_required">Due date *</string>
-        <string name="hint_choose_date">Choose a date</string>
-        <string name="label_priority">Priority</string>
-        <string name="priority_normal">Normal</string>
-        <string name="priority_high">High</string>
-        <string name="label_status">Status</string>
-        <string name="status_todo">To do</string>
-        <string name="status_in_progress">In progress</string>
-        <string name="status_done">Completed</string>
-        <string name="required_fields_note">* Required fields</string>
-        <string name="btn_add_task">Add task</string>
+
+    <!-- Add Task Screen -->
+    <string name="add_task_title">New task</string>
+    <string name="label_title_required">Title *</string>
+    <string name="hint_task_title">E.g. Review chapter 4</string>
+    <string name="label_description_optional">Description (optional)</string>
+    <string name="hint_task_description">Details not to forget...</string>
+    <string name="label_subject_required">Subject *</string>
+    <string name="hint_choose_subject">Choose one of my subjects</string>
+    <string name="label_due_date_required">Due date *</string>
+    <string name="hint_choose_date">Choose a date</string>
+    <string name="label_priority">Priority</string>
+    <string name="priority_normal">Normal</string>
+    <string name="priority_high">High</string>
+    <string name="label_status">Status</string>
+    <string name="status_todo">To do</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_done">Done</string>
+    <string name="required_fields_note">* Required fields</string>
+    <string name="btn_add_task">Add task</string>
+
+    <string name="a_propos">About</string>
+    <string name="enseignante">Teacher</string>
+    <string name="taches_liees">Linked tasks</string>
+    <string name="semestre_1">Semester 1</string>
 </resources>

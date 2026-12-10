@@ -8,7 +8,7 @@
     <string name="login_subtitle">Connectez-vous à votre espace</string>
     <string name="email_hint">E-mail</string>
     <string name="password_hint">Mot de passe</string>
-    <string name="login_button_text">SE CONNECTER</string>
+    <string name="login_button_text">Se connecter</string>
     <string name="no_account_link">Pas de compte ? <b><u>S\'inscrire</u></b></string>
 
     <!-- Écran d'Inscription (RegisterActivity) -->
@@ -16,16 +16,17 @@
     <string name="name_hint">Nom</string>
     <string name="firstname_hint">Prénom</string>
     <string name="confirm_password_hint">Confirmer le mot de passe</string>
-    <string name="register_button_text">S\'INSCRIRE</string>
+    <string name="register_button_text">S\'inscrire</string>
     <string name="have_account_link">Déjà un compte ? <b><u>Se connecter</u></b></string>
 
     <!-- Écran d'Accueil (HomeActivity) -->
-    <string name="logout_button_text">SE DÉCONNECTER</string>
+    <string name="logout_button_text">Se déconnecter</string>
     <string name="home_title">StudentHub</string>
     <string name="welcome_user">Bienvenue, %s !</string>
     <string name="title_activity_main">Écran Principal</string>
     <string name="title_activity_home">Accueil</string>
     <string name="title_activity_home_nav">Navigation Accueil</string>
+
     <!-- Descriptions d'accessibilité -->
     <string name="desc_mascot">Mascotte de l\'application</string>
     <string name="home_section">Acceuil</string>
@@ -40,20 +41,20 @@
     <string name="code_de_la_mati_re">Code de la matière</string>
     <string name="nom_de_la_mati_re">Nom de la matière</string>
     <string name="nouvelle_mati_re">Nouvelle matière</string>
-    <string name="ajouter">AJOUTER</string>
+    <string name="ajouter">Ajouter</string>
     <string name="retour">Retour</string>
     <string name="acc_der_mes_mati_res">Accéder à mes matières</string>
     <string name="enseignant">Enseignant</string>
     <string name="description">Description</string>
     <string name="description_de_la_mati_re">Description de la matière</string>
-    <string name="modifier">MODIFIER</string>
-    <string name="supprimer">SUPPRIMER</string>
+    <string name="modifier">Modifier</string>
+    <string name="supprimer">Supprimer</string>
     <string name="code">Code</string>
     <string name="aucune_mati_re_ajout_e_pour_le_moment">Aucune matière ajoutée pour le moment.</string>
     <string name="utilisateur_non_identifi">Utilisateur non identifié</string>
     <string name="modifier_la_t_che">Modifier la tâche</string>
     <string name="nouvelle_t_che">Nouvelle tâche</string>
-    <string name="enregistrer">ENREGISTRER</string>
+    <string name="enregistrer">Enregistrer</string>
     <string name="le_titre_est_obligatoire">Le titre est obligatoire</string>
     <string name="choisissez_une_mati_re">Choisissez une matière</string>
     <string name="la_date_limite_est_obligatoire">La date limite est obligatoire</string>
@@ -102,7 +103,7 @@
     <string name="priorit">Priorité</string>
     <string name="statut">Statut</string>
     <string name="aucune_t_che_ajout_e_pour_le_moment">Aucune tâche ajoutée pour le moment.</string>
-    <string name="ajouter_une_t_che">AJOUTER UNE TÂCHE</string>
+    <string name="ajouter_une_t_che">Ajouter une tâche</string>
     <string name="titre_de_la_t_che">Titre de la tâche</string>
     <string name="mati_re_d_veloppement_mobile">Matière : Développement Mobile</string>
     <string name="priorit_lev_e">Priorité : Élevée</string>
@@ -137,6 +138,11 @@
     <string name="champs_obligatoires">* Champs obligatoires</string>
     <string name="ajouter_la_matiere">Ajouter la matière</string>
 
+    <!-- Subject Details UI -->
+    <string name="about_section">À propos</string>
+    <string name="linked_tasks">Tâches liées</string>
+    <string name="modifier_la_matiere">Modifier la matière</string>
+
     <!-- Home Banner UI -->
     <string name="home_banner_title">Une chose\nà la fois.</string>
     <string name="home_banner_subtitle">Tu gères, on t\'aide à t\'organiser au quotidien.</string>
@@ -170,7 +176,7 @@
     <string name="salut_user">Salut %s !</string>
     <string name="task_count_format">%d à retrouver</string>
 
-     <string name="mes_matieres">Mes matières</string>
+    <string name="mes_matieres">Mes matières</string>
     <string name="ajouter_une_matiere">+ Ajouter une matière</string>
     <string name="termin_es">Terminées</string>
     <string name="faire">À faire</string>
@@ -183,25 +189,28 @@
         <item quantity="other">%d matières</item>
     </plurals>
 
+    <!-- Add Task Screen -->
+    <string name="add_task_title">Nouvelle tâche</string>
+    <string name="label_title_required">Titre *</string>
+    <string name="hint_task_title">Ex. Réviser le chapitre 4</string>
+    <string name="label_description_optional">Description (facultatif)</string>
+    <string name="hint_task_description">Les détails à ne pas oublier...</string>
+    <string name="label_subject_required">Matière *</string>
+    <string name="hint_choose_subject">Choisir une de mes matières</string>
+    <string name="label_due_date_required">Date d\'échéance *</string>
+    <string name="hint_choose_date">Choisir une date</string>
+    <string name="label_priority">Priorité</string>
+    <string name="priority_normal">Normale</string>
+    <string name="priority_high">Élevée</string>
+    <string name="label_status">Statut</string>
+    <string name="status_todo">À faire</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_done">Terminée</string>
+    <string name="required_fields_note">* Champs obligatoires</string>
+    <string name="btn_add_task">Ajouter la tâche</string>
 
-        <!-- Add Task Screen -->
-        <string name="add_task_title">Nouvelle tâche</string>
-        <string name="label_title_required">Titre *</string>
-        <string name="hint_task_title">Ex. Réviser le chapitre 4</string>
-        <string name="label_description_optional">Description (facultatif)</string>
-        <string name="hint_task_description">Les détails à ne pas oublier...</string>
-        <string name="label_subject_required">Matière *</string>
-        <string name="hint_choose_subject">Choisir une de mes matières</string>
-        <string name="label_due_date_required">Date d\'échéance *</string>
-        <string name="hint_choose_date">Choisir une date</string>
-        <string name="label_priority">Priorité</string>
-        <string name="priority_normal">Normale</string>
-        <string name="priority_high">Élevée</string>
-        <string name="label_status">Statut</string>
-        <string name="status_todo">À faire</string>
-        <string name="status_in_progress">En cours</string>
-        <string name="status_done">Terminée</string>
-        <string name="required_fields_note">* Champs obligatoires</string>
-        <string name="btn_add_task">Ajouter la tâche</string>
-
+    <string name="a_propos">À propos</string>
+    <string name="enseignante">Enseignante</string>
+    <string name="taches_liees">Tâches liées</string>
+    <string name="semestre_1">Semestre 1</string>
 </resources>

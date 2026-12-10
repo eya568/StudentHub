@@ -56,70 +56,67 @@
             android:text="@string/_6_t_ches_un_petit_pas_la_fois"
             android:textColor="@color/primary_brown" />
     </LinearLayout>
-
-    <HorizontalScrollView
-        android:id="@+id/filterScrollView"
+    <LinearLayout
+        android:id="@+id/filterContainer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
+        android:orientation="horizontal"
         android:paddingHorizontal="20dp"
-        android:scrollbars="none"
         app:layout_constraintTop_toBottomOf="@+id/headerLayout">
 
-        <LinearLayout
+        <TextView
+            android:id="@+id/filterToutes"
+            style="@style/Text.Nunito.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_filter_pill_active"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/toutes_6"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/filterToutes"
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_filter_pill_active"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:text="@string/toutes_6"
-                android:textColor="@color/white" />
+        <TextView
+            android:id="@+id/filterAFaire"
+            style="@style/Text.Nunito.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_filter_pill_inactive"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/faire"
+            android:textColor="@color/primary_brown"
+            android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/filterAFaire"
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_filter_pill_inactive"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:text="@string/faire"
-                android:textColor="@color/primary_brown" />
+        <TextView
+            android:id="@+id/filterEnCours"
+            style="@style/Text.Nunito.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_filter_pill_inactive"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/en_cours"
+            android:textColor="@color/primary_brown"
+            android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/filterEnCours"
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_filter_pill_inactive"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:text="@string/en_cours"
-                android:textColor="@color/primary_brown" />
+        <TextView
+            android:id="@+id/filterTerminees"
+            style="@style/Text.Nunito.Label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_filter_pill_inactive"
+            android:paddingHorizontal="12dp"
+            android:paddingVertical="8dp"
+            android:text="@string/termin_es"
+            android:textColor="@color/primary_brown"
+            android:textSize="12sp" />
 
-            <TextView
-                android:id="@+id/filterTerminees"
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_filter_pill_inactive"
-                android:paddingHorizontal="16dp"
-                android:paddingVertical="8dp"
-                android:text="@string/termin_es"
-                android:textColor="@color/primary_brown" />
-
-        </LinearLayout>
-    </HorizontalScrollView>
+    </LinearLayout>
 
     <TextView
         android:id="@+id/tvEmptyMessage"
@@ -131,7 +128,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/filterScrollView" />
+        app:layout_constraintTop_toBottomOf="@+id/filterContainer" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerViewTasks"
@@ -141,9 +138,8 @@
         android:clipToPadding="false"
         android:paddingBottom="80dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/filterScrollView" />
+        app:layout_constraintTop_toBottomOf="@+id/filterContainer" />
 
-    <!-- Floating Action Button (Bottom) -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnGoToAddTask"
         style="@style/AppButton"

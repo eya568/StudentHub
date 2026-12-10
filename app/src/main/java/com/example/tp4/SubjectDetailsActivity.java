@@ -1,4 +1,3 @@
-
 package com.example.tp4;
 
 import android.content.Intent;
@@ -9,25 +8,34 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
 
 public class SubjectDetailsActivity extends AppCompatActivity {
 
     TextView tvName, tvCode, tvTeacher, tvDescription;
     Button btnEdit, btnDelete;
+    RecyclerView recyclerViewTasks;
     DatabaseHelper dbHelper;
     Matiere matiere;
+    TaskAdapter taskAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_subject_details);
+
         tvName = findViewById(R.id.tvDetailName);
         tvCode = findViewById(R.id.tvDetailCode);
         tvTeacher = findViewById(R.id.tvDetailTeacher);
         tvDescription = findViewById(R.id.tvDetailDescription);
         btnEdit = findViewById(R.id.btnEdit);
         btnDelete = findViewById(R.id.btnDelete);
+        recyclerViewTasks = findViewById(R.id.recyclerViewLinkedTasks);
         Button btnBack = findViewById(R.id.btnBack);
+
         btnBack.setOnClickListener(v -> finish());
 
         dbHelper = new DatabaseHelper(this);
@@ -36,16 +44,21 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
         if (matiere != null) {
             tvName.setText(matiere.getNom());
-            tvCode.setText(matiere.getCode());
+            tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
             tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
             tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
                     ? matiere.getDescription() : getString(R.string.aucune_description));
+
+            loadLinkedTasks();
+        } else {
+            Toast.makeText(this, "Erreur: Matière introuvable", Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
 
         btnEdit.setOnClickListener(v -> {
             Intent intent = new Intent(SubjectDetailsActivity.this, AddSubjectActivity.class);
             intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
-            // On envoie les infos de la matière pour remplir le formulaire
             intent.putExtra("EDIT_MODE", true);
             intent.putExtra("MATIERE_ID", matiere.getId());
             intent.putExtra("MATIERE_NOM", matiere.getNom());
@@ -58,6 +71,34 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnDelete.setOnClickListener(v -> {
             showDeleteDialog();
         });
+    }
+
+    private void loadLinkedTasks() {
+        // Fetch tasks specifically for this subject
+        List<Task> linkedTasks = dbHelper.getTasksBySubject(matiere.getId());
+
+        if (linkedTasks != null && !linkedTasks.isEmpty()) {
+            recyclerViewTasks.setLayoutManager(new LinearLayoutManager(this));
+            taskAdapter = new TaskAdapter(linkedTasks, task -> {
+                Intent intent = new Intent(SubjectDetailsActivity.this, TaskDetailsActivity.class);
+                intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
+                intent.putExtra("TASK_ID", task.getId());
+                startActivity(intent);
+            });
+            recyclerViewTasks.setAdapter(taskAdapter);
+            recyclerViewTasks.setVisibility(android.view.View.VISIBLE);
+        } else {
+            recyclerViewTasks.setVisibility(android.view.View.GONE);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Reload tasks in case they were edited
+        if (matiere != null) {
+            loadLinkedTasks();
+        }
     }
 
     private void showDeleteDialog() {
