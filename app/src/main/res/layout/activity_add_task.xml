@@ -175,6 +175,16 @@
                 android:textColor="@color/segment_text_active" />
 
             <TextView
+                android:id="@+id/btnPrioMoyenne"
+                style="@style/Text.Nunito.Label"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/priority_medium"
+                android:textColor="@color/segment_text_inactive" />
+
+            <TextView
                 android:id="@+id/btnPrioElevee"
                 style="@style/Text.Nunito.Label"
                 android:layout_width="0dp"

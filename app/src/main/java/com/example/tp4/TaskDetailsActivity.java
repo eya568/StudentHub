@@ -60,6 +60,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         btnDelete.setOnClickListener(v -> showDeleteDialog());
         tvStatus.setOnClickListener(v -> showStatusChangeDialog());
+        tvPriority.setOnClickListener(v -> showPriorityChangeDialog());
     }
 
     @Override
@@ -123,12 +124,76 @@ public class TaskDetailsActivity extends AppCompatActivity {
         }
     }
 
-    private void updatePriorityChip(String priority) {
-        tvPriority.setText(priority);
-        if (priority.equalsIgnoreCase("Élevée") || priority.equalsIgnoreCase("High")) {
+    private void updatePriorityChip(String rawPriority) {
+        if (rawPriority == null) rawPriority = "";
+
+        if (rawPriority.equalsIgnoreCase("Élevée")
+                || rawPriority.equalsIgnoreCase("High")
+                || rawPriority.equalsIgnoreCase(getString(R.string.priority_high))) {
+            tvPriority.setText(R.string.priority_high);
             tvPriority.setBackgroundResource(R.drawable.bg_priority_high);
+            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
+        } else if (rawPriority.equalsIgnoreCase("Moyenne")
+                || rawPriority.equalsIgnoreCase("Medium")
+                || rawPriority.equalsIgnoreCase(getString(R.string.priority_medium))) {
+            tvPriority.setText(R.string.priority_medium);
+            tvPriority.setBackgroundResource(R.drawable.bg_priority_medium);
+            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         } else {
-            tvPriority.setBackgroundResource(R.drawable.bg_motivation_green);
+            tvPriority.setText(R.string.priority_normal);
+            tvPriority.setBackgroundResource(R.drawable.bg_priority_normal);
+            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
+        }
+    }
+
+    private void showPriorityChangeDialog() {
+        if (task == null) return;
+
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_priority, null);
+        MaterialButton btnNormal = dialogView.findViewById(R.id.btnPrioNormal);
+        MaterialButton btnMedium = dialogView.findViewById(R.id.btnPrioMedium);
+        MaterialButton btnHigh = dialogView.findViewById(R.id.btnPrioHigh);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnPrioCancel);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        View.OnClickListener listener = v -> {
+            String newPriority;
+            int id = v.getId();
+            if (id == R.id.btnPrioNormal) {
+                newPriority = "Normale";
+            } else if (id == R.id.btnPrioMedium) {
+                newPriority = "Moyenne";
+            } else {
+                newPriority = "Élevée";
+            }
+
+            task.setPriority(newPriority);
+            if (dbHelper.updateTask(task)) {
+                updatePriorityChip(newPriority);
+                Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+            }
+            dialog.dismiss();
+        };
+
+        btnNormal.setOnClickListener(listener);
+        btnMedium.setOnClickListener(listener);
+        btnHigh.setOnClickListener(listener);
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
     }
 

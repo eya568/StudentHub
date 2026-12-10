@@ -29,7 +29,7 @@ public class AddTask extends AppCompatActivity {
     private MaterialAutoCompleteTextView spinnerMatiere;
 
     // Segmented Controls
-    private TextView btnPrioNormale, btnPrioElevee;
+    private TextView btnPrioNormale, btnPrioMoyenne, btnPrioElevee;
     private TextView btnStatutAFaire, btnStatutEnCours, btnStatutTerminee;
 
     private MaterialButton btnSaveTask;
@@ -72,6 +72,7 @@ public class AddTask extends AppCompatActivity {
         TextView tvTitleHeader = findViewById(R.id.tvAddTaskTitle);
 
         btnPrioNormale = findViewById(R.id.btnPrioNormale);
+        btnPrioMoyenne = findViewById(R.id.btnPrioMoyenne);
         btnPrioElevee = findViewById(R.id.btnPrioElevee);
         btnStatutAFaire = findViewById(R.id.btnStatutAFaire);
         btnStatutEnCours = findViewById(R.id.btnStatutEnCours);
@@ -121,6 +122,12 @@ public class AddTask extends AppCompatActivity {
             selectedPriority = "Normale";
             updatePriorityUI();
         });
+        if (btnPrioMoyenne != null) {
+            btnPrioMoyenne.setOnClickListener(v -> {
+                selectedPriority = "Moyenne";
+                updatePriorityUI();
+            });
+        }
         btnPrioElevee.setOnClickListener(v -> {
             selectedPriority = "Élevée";
             updatePriorityUI();
@@ -145,16 +152,26 @@ public class AddTask extends AppCompatActivity {
         int inactiveColor = ContextCompat.getColor(this, R.color.segment_text_inactive);
         int activeBg = R.drawable.bg_segment_active;
 
-        if ("Normale".equals(selectedPriority)) {
-            btnPrioNormale.setBackgroundResource(activeBg);
-            btnPrioNormale.setTextColor(activeColor);
-            btnPrioElevee.setBackground(null);
-            btnPrioElevee.setTextColor(inactiveColor);
-        } else {
+        btnPrioNormale.setBackground(null);
+        btnPrioNormale.setTextColor(inactiveColor);
+        if (btnPrioMoyenne != null) {
+            btnPrioMoyenne.setBackground(null);
+            btnPrioMoyenne.setTextColor(inactiveColor);
+        }
+        btnPrioElevee.setBackground(null);
+        btnPrioElevee.setTextColor(inactiveColor);
+
+        if ("Moyenne".equalsIgnoreCase(selectedPriority) || "Medium".equalsIgnoreCase(selectedPriority)) {
+            if (btnPrioMoyenne != null) {
+                btnPrioMoyenne.setBackgroundResource(activeBg);
+                btnPrioMoyenne.setTextColor(activeColor);
+            }
+        } else if ("Élevée".equalsIgnoreCase(selectedPriority) || "High".equalsIgnoreCase(selectedPriority)) {
             btnPrioElevee.setBackgroundResource(activeBg);
             btnPrioElevee.setTextColor(activeColor);
-            btnPrioNormale.setBackground(null);
-            btnPrioNormale.setTextColor(inactiveColor);
+        } else {
+            btnPrioNormale.setBackgroundResource(activeBg);
+            btnPrioNormale.setTextColor(activeColor);
         }
     }
 

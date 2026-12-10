@@ -73,8 +73,14 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                 || "In progress".equalsIgnoreCase(task.getStatus());
 
         if (holder.tvTaskStatusChip != null) {
-            holder.tvTaskStatusChip.setVisibility(isInProgress ? View.VISIBLE : View.GONE);
-            holder.tvTaskStatusChip.setText(R.string.en_cours);
+            if (isInProgress) {
+                holder.tvTaskStatusChip.setVisibility(View.VISIBLE);
+                holder.tvTaskStatusChip.setText(R.string.status_in_progress);
+                holder.tvTaskStatusChip.setBackgroundResource(R.drawable.bg_progress_blue);
+                holder.tvTaskStatusChip.setTextColor(ContextCompat.getColor(holder.itemView.getContext(), R.color.primary_brown));
+            } else {
+                holder.tvTaskStatusChip.setVisibility(View.GONE);
+            }
         }
 
         if (isCompleted) {

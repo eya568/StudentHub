@@ -202,6 +202,7 @@
     <string name="hint_choose_date">Choisir une date</string>
     <string name="label_priority">Priorité</string>
     <string name="priority_normal">Normale</string>
+    <string name="priority_medium">Moyenne</string>
     <string name="priority_high">Élevée</string>
     <string name="label_status">Statut</string>
     <string name="status_todo">À faire</string>
