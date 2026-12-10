@@ -21,26 +21,39 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
-            android:paddingTop="12dp"
+            android:paddingTop="34dp"
             android:paddingBottom="100dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBack"
-                style="@style/AppButton.Back" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBack"
+                    style="@style/AppButton.Back" />
+
+                <TextView
+                    android:id="@+id/tvAddTaskTitle"
+                    style="@style/ScreenTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_task_title" />
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvAddTaskTitle"
-                style="@style/Text.DynaPuff.Title"
-                android:layout_width="wrap_content"
+                style="@style/ScreenSubtitle"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="16dp"
-                android:text="@string/add_task_title" />
+                android:text="@string/add_task_subtitle" />
 
             <TextView
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
                 android:text="@string/label_title_required" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -64,7 +77,7 @@
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/label_description_optional" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -80,17 +93,17 @@
                     style="@style/Text.Nunito.Input"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:hint="@string/hint_task_description"
                     android:gravity="top"
+                    android:hint="@string/hint_task_description"
                     android:inputType="textMultiLine"
-                    android:minLines="3" />
+                    android:minLines="2" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/label_subject_required" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -115,7 +128,7 @@
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/label_due_date_required" />
 
             <com.google.android.material.textfield.TextInputLayout
@@ -144,17 +157,17 @@
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/label_priority" />
 
             <LinearLayout
                 android:id="@+id/priorityGroup"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="4dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="2dp"
                 android:background="@drawable/bg_segmented_control"
                 android:orientation="horizontal"
-                android:padding="4dp">
+                android:padding="3dp">
 
                 <TextView
                     android:id="@+id/btnPrioNormale"
@@ -182,17 +195,17 @@
                 style="@style/Text.Nunito.Label"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="6dp"
                 android:text="@string/label_status" />
 
             <LinearLayout
                 android:id="@+id/statusGroup"
                 android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginTop="4dp"
+                android:layout_height="44dp"
+                android:layout_marginTop="2dp"
                 android:background="@drawable/bg_segmented_control"
                 android:orientation="horizontal"
-                android:padding="4dp">
+                android:padding="3dp">
 
                 <TextView
                     android:id="@+id/btnStatutAFaire"
@@ -225,13 +238,6 @@
                     android:text="@string/status_done"
                     android:textColor="@color/segment_text_inactive" />
             </LinearLayout>
-
-            <TextView
-                style="@style/Text.Nunito.Motivation"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/required_fields_note" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnSaveTask"

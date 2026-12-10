@@ -26,7 +26,8 @@
     <string name="title_activity_main">Main Screen</string>
     <string name="title_activity_home">Home</string>
     <string name="title_activity_home_nav">Home Navigation</string>
-
+    <string name="due_date">Due date</string>
+    <string name="not_specified">Not specified</string>
     <!-- Accessibility Descriptions -->
     <string name="desc_mascot">Application mascot</string>
 
@@ -128,6 +129,7 @@
 
     <!-- Add Subject Screen UI -->
     <string name="add_subject_subtitle">One more course, all in one place.</string>
+    <string name="add_task_subtitle">Every small step counts towards success.</string>
     <string name="nom_matiere_required">Subject Name *</string>
     <string name="hint_nom_matiere">e.g. Mathematics</string>
     <string name="code_required">Code *</string>

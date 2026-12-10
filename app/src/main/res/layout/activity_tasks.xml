@@ -8,43 +8,23 @@
     android:background="@color/screen_bg"
     tools:context=".TasksActivity">
 
-    <LinearLayout
-        android:id="@+id/headerLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="20dp"
-        android:paddingTop="20dp"
-        app:layout_constraintTop_toTopOf="parent">
+    <LinearLayout android:id="@+id/headerLayout"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="24dp"
+        android:paddingTop="34dp" app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBack"
-                style="@style/AppButton.Back" />
-
-            <TextView
-                android:id="@+id/tvTasksTitle"
-                style="@style/Text.DynaPuff.Title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:text="@string/mes_t_ches"
-                android:textSize="26sp" />
+                android:id="@+id/btnBack" style="@style/AppButton.Back" />
+            <TextView android:id="@+id/tvTasksTitle" style="@style/ScreenTitle"
+                android:text="@string/mes_t_ches" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvSubtitle"
-            style="@style/Text.Nunito.Body"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+        <TextView android:id="@+id/tvSubtitle" style="@style/ScreenSubtitle"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="@string/_6_t_ches_un_petit_pas_la_fois"
-            android:textColor="@color/primary_brown" />
+            android:text="@string/_6_t_ches_un_petit_pas_la_fois" />
     </LinearLayout>
 
     <LinearLayout
@@ -53,7 +33,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:orientation="horizontal"
-        android:paddingHorizontal="20dp"
+        android:paddingHorizontal="24dp"
         app:layout_constraintTop_toBottomOf="@+id/headerLayout">
 
         <TextView
@@ -61,9 +41,9 @@
             style="@style/Text.Nunito.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:background="@drawable/bg_filter_pill_active"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="8dp"
             android:text="@string/toutes_6"
             android:textColor="@color/white"
@@ -74,9 +54,9 @@
             style="@style/Text.Nunito.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:background="@drawable/bg_filter_pill_inactive"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="8dp"
             android:text="@string/faire"
             android:textColor="@color/primary_brown"
@@ -87,9 +67,9 @@
             style="@style/Text.Nunito.Label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="8dp"
+            android:layout_marginEnd="6dp"
             android:background="@drawable/bg_filter_pill_inactive"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="8dp"
             android:text="@string/en_cours"
             android:textColor="@color/primary_brown"
@@ -101,7 +81,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@drawable/bg_filter_pill_inactive"
-            android:paddingHorizontal="12dp"
+            android:paddingHorizontal="10dp"
             android:paddingVertical="8dp"
             android:text="@string/termin_es"
             android:textColor="@color/primary_brown"
@@ -111,7 +91,7 @@
 
     <TextView
         android:id="@+id/tvEmptyMessage"
-        style="@style/Text.Nunito.Body"
+        style="@style/ScreenSubtitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/aucune_t_che_ajout_e_pour_le_moment"
@@ -134,7 +114,10 @@
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnGoToAddTask"
         style="@style/AppButton"
-        android:layout_marginHorizontal="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginTop="0dp"
         android:layout_marginBottom="12dp"
         android:text="@string/ajouter_une_t_che"
         app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer"

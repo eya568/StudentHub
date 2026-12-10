@@ -44,5 +44,7 @@
     <color name="warning_red">#FBE8DC</color>
     <color name="priority_high">#FFD8C5</color>
     <color name="nav_active_pill">#E4F3B2</color>
+    <color name="card_stroke">#F1E4D6</color>
+
     <color name="nav_inactive">#756A63</color>
 </resources>

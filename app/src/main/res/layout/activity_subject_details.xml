@@ -11,9 +11,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:clipToPadding="false"
         android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer"
+        app:layout_constraintBottom_toTopOf="@+id/actionButtonsLayout"
         app:layout_constraintTop_toTopOf="parent">
 
         <LinearLayout
@@ -21,40 +20,41 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
-            android:paddingTop="8dp"
-            android:paddingBottom="100dp">
+            android:paddingTop="34dp"
+            android:paddingBottom="24dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnBack"
-                style="@style/AppButton.Back" />
-
-            <TextView
-                android:id="@+id/tvDetailName"
-                style="@style/Text.DynaPuff.Title"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:text="@string/nom_de_la_mati_re"
-                android:textSize="28sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnBack"
+                    style="@style/AppButton.Back" />
+
+                <TextView
+                    android:id="@+id/tvDetailName"
+                    style="@style/ScreenTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/nom_de_la_mati_re" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvDetailCode"
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="@string/code_de_la_mati_re"
-                android:textColor="@color/kicker_color" />
-
-            <androidx.cardview.widget.CardView
+                style="@style/ScreenSubtitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                app:cardBackgroundColor="@color/card_bg"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="0dp"
-                app:strokeColor="@color/filter_inactive_bg"
-                app:strokeWidth="1dp">
+                android:layout_marginTop="8dp"
+                android:text="@string/code_de_la_mati_re" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/AppCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="32dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -63,95 +63,98 @@
                     android:padding="16dp">
 
                     <TextView
-                        style="@style/Text.Nunito.Label"
+                        style="@style/Text.Detail.Section"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="@string/about_section"
-                        android:textSize="16sp" />
+                        android:layout_marginBottom="12dp"
+                        android:text="À propos" />
 
                     <TextView
-                        style="@style/Text.Nunito.Label"
-                        android:layout_width="wrap_content"
+                        style="@style/Text.Detail.Label"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/enseignant_label"
-                        android:textColor="@color/details_label" />
+                        android:text="@string/enseignant_label" />
 
                     <TextView
                         android:id="@+id/tvDetailTeacher"
-                        style="@style/Text.Nunito.Body"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/nom_de_l_enseignant"
-                        android:textColor="@color/text_dark" />
-
-                    <View
+                        style="@style/Text.Detail.Value"
                         android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginVertical="8dp"
-                        android:background="@color/filter_inactive_bg" />
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="@string/nom_de_l_enseignant" />
 
                     <TextView
-                        style="@style/Text.Nunito.Label"
-                        android:layout_width="wrap_content"
+                        style="@style/Text.Detail.Label"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/description"
-                        android:textColor="@color/details_label" />
+                        android:layout_marginTop="16dp"
+                        android:text="@string/description" />
 
                     <TextView
                         android:id="@+id/tvDetailDescription"
-                        style="@style/Text.Nunito.Body"
-                        android:layout_width="wrap_content"
+                        style="@style/Text.Detail.Value"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:text="@string/description_de_la_mati_re"
-                        android:textColor="@color/text_dark" />
-
+                        android:layout_marginTop="4dp"
+                        android:text="@string/description_de_la_mati_re" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                style="@style/Text.Nunito.Label"
-                android:layout_width="wrap_content"
+                style="@style/Text.Detail.Section"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/linked_tasks"
-                android:textSize="18sp" />
+                android:layout_marginBottom="12dp"
+                android:text="@string/linked_tasks" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewLinkedTasks"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginBottom="24dp"
+                android:layout_marginHorizontal="-16dp"
                 android:nestedScrollingEnabled="false"
-                android:clipToPadding="false"
-                android:paddingStart="-16dp"
-                android:paddingEnd="-16dp"
                 tools:listitem="@layout/item_task" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnEdit"
-                style="@style/AppButton"
-                android:layout_marginTop="24dp"
-                android:text="@string/modifier_la_matiere" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnDelete"
-                style="@style/AppButton.Secondary"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center"
-                android:paddingVertical="12dp"
-                android:text="@string/supprimer_la_matiere"
-                android:textColor="@color/color_delete"
-                android:textSize="15sp"
-                android:fontFamily="@font/nunito_extra_bold"
-                app:fontFamily="@font/nunito_extra_bold" />
-
         </LinearLayout>
     </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/actionButtonsLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavContainer">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDelete"
+            style="@style/AppButton.Secondary"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="0dp"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:letterSpacing="0"
+            android:paddingHorizontal="8dp"
+            android:stateListAnimator="@null"
+            android:text="@string/supprimer_la_matiere"
+            android:textSize="14sp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnEdit"
+            style="@style/AppButton"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="0dp"
+            android:layout_weight="1"
+            android:letterSpacing="0"
+            android:paddingHorizontal="8dp"
+            android:stateListAnimator="@null"
+            android:text="@string/modifier_la_matiere"
+            android:textSize="14sp" />
+    </LinearLayout>
 
     <include
         android:id="@+id/bottomNavContainer"

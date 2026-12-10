@@ -127,6 +127,7 @@
 
     <!-- Add Subject Screen UI -->
     <string name="add_subject_subtitle">Un cours de plus, tout au même endroit.</string>
+    <string name="add_task_subtitle">Chaque petit pas compte pour réussir.</string>
     <string name="nom_matiere_required">Nom de la matière *</string>
     <string name="hint_nom_matiere">Ex. Mathématiques</string>
     <string name="code_required">Code *</string>
@@ -213,7 +214,8 @@
     <string name="enseignante">Enseignante</string>
     <string name="taches_liees">Tâches liées</string>
     <string name="semestre_1">Semestre 1</string>
-
+    <string name="due_date">Due date</string>
+    <string name="not_specified">Not specified</string>
     <string name="details_label">Détails</string>
     <string name="motivation_title">Un petit pas suffit.</string>
     <string name="motivation_subtitle">30 minutes de révision, puis une pause bien méritée.</string>
