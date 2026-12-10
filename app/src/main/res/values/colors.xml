@@ -43,5 +43,6 @@
     <color name="details_label">#6B5E57</color>
     <color name="warning_red">#FBE8DC</color>
     <color name="priority_high">#FFD8C5</color>
-
+    <color name="nav_active_pill">#E4F3B2</color>
+    <color name="nav_inactive">#756A63</color>
 </resources>

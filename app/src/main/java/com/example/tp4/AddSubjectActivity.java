@@ -40,8 +40,14 @@ public class AddSubjectActivity extends AppCompatActivity {
 
         dbHelper = new DatabaseHelper(this);
         userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId == -1) {
+            SessionManager sessionManager = new SessionManager(this);
+            userId = sessionManager.getUserId();
+        }
 
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
+
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         if (isEditMode) {
             Matiere passedMatiere = (Matiere) getIntent().getSerializableExtra("MATIERE");

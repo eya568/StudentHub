@@ -3,24 +3,22 @@
 
     <item
         android:id="@+id/nav_home"
-        android:icon="@android:drawable/ic_menu_today"
+        android:icon="@drawable/ic_home"
         android:title="@string/home_section" />
 
     <item
         android:id="@+id/nav_calendar"
-        android:icon="@android:drawable/ic_menu_my_calendar"
-        android:title="@string/calendar_section"
-
-        />
+        android:icon="@drawable/ic_calendar"
+        android:title="@string/calendar_section" />
 
     <item
         android:id="@+id/nav_notes"
-        android:icon="@android:drawable/ic_menu_edit"
+        android:icon="@drawable/ic_note"
         android:title="@string/notes_section" />
 
     <item
         android:id="@+id/nav_profile"
-        android:icon="@android:drawable/ic_menu_compass"
+        android:icon="@drawable/ic_person"
         android:title="@string/profile_section" />
 
 </menu>

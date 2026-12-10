@@ -109,6 +109,7 @@ public class AddTask extends AppCompatActivity {
         etDueDate.setOnClickListener(v -> showDatePicker());
 
         btnSaveTask.setOnClickListener(v -> saveTask());
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
     }
 
     private void setupSegmentedControls() {
