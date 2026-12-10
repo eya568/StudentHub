@@ -44,7 +44,7 @@
         <item name="android:fontFamily">@font/nunito_regular</item>
         <item name="fontFamily">@font/nunito_regular</item>
         <item name="android:textColor">@color/primary_brown</item>
-        <item name="android:textColorHint">@color/primary_brown</item>
+        <item name="android:textColorHint">@color/input_hint_color</item>
         <item name="android:textSize">14sp</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:minHeight">52dp</item>
@@ -169,7 +169,7 @@
         <item name="boxCollapsedPaddingTop">0dp</item>
 
         <!-- Text Hint (Placeholder) Color -->
-        <item name="android:textColorHint">@color/primary_brown</item>
+        <item name="android:textColorHint">@color/input_hint_color</item>
 
         <item name="endIconTint">@color/primary_brown</item>
         <item name="errorEnabled">true</item>
@@ -190,7 +190,7 @@
         <item name="hintEnabled">false</item>
         <item name="expandedHintEnabled">false</item>
         <item name="boxCollapsedPaddingTop">0dp</item>
-        <item name="android:textColorHint">@color/primary_brown</item>
+        <item name="android:textColorHint">@color/input_hint_color</item>
         <item name="endIconTint">@color/primary_brown</item>
         <item name="errorEnabled">true</item>
         <item name="errorIconDrawable">@null</item>
