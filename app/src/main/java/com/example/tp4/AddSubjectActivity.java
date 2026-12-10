@@ -93,12 +93,16 @@ public class AddSubjectActivity extends AppCompatActivity {
 
     private boolean validerEtEnregistrer() {
         String name = etName.getText() != null ? etName.getText().toString().trim() : "";
-        String code = etCode.getText() != null ? etCode.getText().toString().trim() : "";
+        String code = etCode.getText() != null ? etCode.getText().toString().trim().toUpperCase() : "";
         String teacher = etTeacher.getText() != null ? etTeacher.getText().toString().trim() : "";
         String desc = etDesc.getText() != null ? etDesc.getText().toString().trim() : "";
 
         if (ValidationUtils.checkRequiredField(etName, getString(R.string.veuillez_saisir_le_nom_de_la_mati_re), this)) return false;
         if (ValidationUtils.checkRequiredField(etCode, getString(R.string.veuillez_saisir_le_code_de_la_mati_re), this)) return false;
+        if (!ValidationUtils.isTextLengthValid(etName, 50, this)) return false;
+        if (!ValidationUtils.isTextLengthValid(etCode, 20, this)) return false;
+        if (!ValidationUtils.isTextLengthValid(etTeacher, 50, this)) return false;
+        if (!ValidationUtils.isTextLengthValid(etDesc, 300, this)) return false;
 
         boolean success;
 

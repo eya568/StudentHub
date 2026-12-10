@@ -138,11 +138,11 @@
     <string name="hint_description">Précisez le contenu du cours...</string>
     <string name="champs_obligatoires">* Champs obligatoires</string>
     <string name="ajouter_la_matiere">Ajouter la matière</string>
-
-    <!-- Subject Details UI -->
+    <string name="texte_trop_long">Le texte ne peut pas dépasser %d caractères</string>    <!-- Subject Details UI -->
     <string name="about_section">À propos</string>
     <string name="linked_tasks">Tâches liées</string>
     <string name="modifier_la_matiere">Modifier la matière</string>
+    <string name="btn_add_short">+ Ajouter</string>
 
     <!-- Home Banner UI -->
     <string name="home_banner_title">Une chose\nà la fois.</string>

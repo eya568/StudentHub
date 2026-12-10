@@ -71,6 +71,16 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnDelete.setOnClickListener(v -> {
             showDeleteDialog();
         });
+
+        Button btnAddLinkedTask = findViewById(R.id.btnAddLinkedTask);
+        if (btnAddLinkedTask != null) {
+            btnAddLinkedTask.setOnClickListener(v -> {
+                Intent intent = new Intent(SubjectDetailsActivity.this, AddTask.class);
+                intent.putExtra("USER_ID", getIntent().getIntExtra("USER_ID", -1));
+                intent.putExtra("SUBJECT_ID", matiere.getId());
+                startActivity(intent);
+            });
+        }
     }
 
     private void loadLinkedTasks() {

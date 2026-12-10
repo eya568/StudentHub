@@ -114,4 +114,16 @@ public class ValidationUtils {
             throw new RuntimeException(ex);
         }
     }
+    public static boolean isTextLengthValid(TextInputEditText field, int maxLength, Context context) {
+        String text = field.getText() != null ? field.getText().toString().trim() : "";
+        if (text.length() > maxLength) {
+            String msg = context.getString(R.string.texte_trop_long, maxLength);
+            setErrorOnField(field, msg);
+            field.requestFocus();
+            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            return false;
+        }
+        clearErrorOnField(field);
+        return true;
+    }
 }

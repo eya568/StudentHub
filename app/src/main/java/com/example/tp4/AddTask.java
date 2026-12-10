@@ -199,6 +199,17 @@ public class AddTask extends AppCompatActivity {
             selectedSubjectId = matieres.get(position).getId();
             ValidationUtils.clearErrorOnField(spinnerMatiere);
         });
+
+        int preselectedSubjectId = getIntent().getIntExtra("SUBJECT_ID", -1);
+        if (preselectedSubjectId != -1) {
+            for (Matiere m : matieres) {
+                if (m.getId() == preselectedSubjectId) {
+                    selectedSubjectId = m.getId();
+                    spinnerMatiere.setText(m.getNom(), false);
+                    break;
+                }
+            }
+        }
     }
 
     private void showDatePicker() {

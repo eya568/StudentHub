@@ -145,6 +145,7 @@
     <string name="about_section">About</string>
     <string name="linked_tasks">Linked tasks</string>
     <string name="modifier_la_matiere">Edit subject</string>
+    <string name="btn_add_short">+ Add</string>
 
     <!-- Login & Register UI -->
     <!-- Home Banner UI -->
@@ -219,4 +220,5 @@
     <string name="details_label">Details</string>
     <string name="motivation_title">One small step is enough.</string>
     <string name="motivation_subtitle">30 minutes of revision, then a well-deserved break.</string>
+    <string name="texte_trop_long">Text cannot exceed %d characters</string>
 </resources>
