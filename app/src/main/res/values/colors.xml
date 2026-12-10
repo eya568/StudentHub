@@ -39,4 +39,7 @@
     <color name="segment_active_bg">#FF9779</color>
     <color name="segment_text_active">#FFFFFF</color>
     <color name="segment_text_inactive">#8A7B70</color>
+
+    <color name="details_label">#6B5E57</color>
+
 </resources>
