@@ -228,4 +228,13 @@
     <string name="dialog_message_delete">Voulez-vous vraiment supprimer cet élément ?</string>
     <string name="btn_oui">Oui</string>
     <string name="btn_non">Non</string>
+
+    <string name="calendar_subtitle">Vos événements et plannings.</string>
+    <string name="notes_subtitle">Vos notes et idées importantes.</string>
+    <string name="profile_subtitle">Gérez votre compte et vos préférences.</string>
+    <string name="rien_sur_la_liste">Rien sur la liste !</string>
+    <string name="aucun_evenement_pour_le_moment">Aucun événement pour le moment</string>
+    <string name="aucune_note_pour_le_moment">Aucune note pour le moment</string>
+    <string name="aucun_profil_pour_le_moment">Aucun profil pour le moment</string>
+    <string name="placeholder_motivation_text">Profite du calme... ou note la prochaine chose à faire pour plus tard.</string>
 </resources>

@@ -230,4 +230,13 @@
     <string name="dialog_message_delete">Do you really want to delete this item?</string>
     <string name="btn_oui">Yes</string>
     <string name="btn_non">No</string>
+
+    <string name="calendar_subtitle">Your events and schedules.</string>
+    <string name="notes_subtitle">Your notes and important ideas.</string>
+    <string name="profile_subtitle">Manage your account and preferences.</string>
+    <string name="rien_sur_la_liste">Nothing on the list!</string>
+    <string name="aucun_evenement_pour_le_moment">No events for now</string>
+    <string name="aucune_note_pour_le_moment">No notes for now</string>
+    <string name="aucun_profil_pour_le_moment">No profile data for now</string>
+    <string name="placeholder_motivation_text">Enjoy the calm... or note down the next thing to do for later.</string>
 </resources>
