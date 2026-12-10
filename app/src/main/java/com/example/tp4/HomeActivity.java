@@ -22,6 +22,7 @@ public class HomeActivity extends AppCompatActivity {
     private SessionManager sessionManager;
     private int userId = -1;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -61,6 +62,7 @@ public class HomeActivity extends AppCompatActivity {
             goToLogin();
             return;
         }
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         String userPrenom = getIntent().getStringExtra("USER_PRENOM");
         if (userPrenom == null || userPrenom.isEmpty()) {
