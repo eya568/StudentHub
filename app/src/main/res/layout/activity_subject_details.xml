@@ -121,11 +121,22 @@
                     android:layout_height="36dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="16dp"
                     android:text="@string/btn_add_short"
+                    android:textAllCaps="false"
                     android:textColor="@color/primary_brown"
                     android:textSize="13sp"
-                    android:fontFamily="@font/nunito_bold"
-                    app:fontFamily="@font/nunito_bold" />
+                    android:letterSpacing="0"
+                    android:fontFamily="@font/nunito_extra_bold"
+                    app:fontFamily="@font/nunito_extra_bold"
+                    app:backgroundTint="@color/warning_red"
+                    app:cornerRadius="18dp"
+                    app:icon="@android:drawable/ic_input_add"
+                    app:iconSize="16dp"
+                    app:iconPadding="4dp"
+                    app:iconTint="@color/primary_brown" />
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

@@ -145,7 +145,7 @@
     <string name="about_section">About</string>
     <string name="linked_tasks">Linked tasks</string>
     <string name="modifier_la_matiere">Edit subject</string>
-    <string name="btn_add_short">+ Add</string>
+    <string name="btn_add_short">Add</string>
 
     <!-- Login & Register UI -->
     <!-- Home Banner UI -->

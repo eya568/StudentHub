@@ -142,7 +142,7 @@
     <string name="about_section">À propos</string>
     <string name="linked_tasks">Tâches liées</string>
     <string name="modifier_la_matiere">Modifier la matière</string>
-    <string name="btn_add_short">+ Ajouter</string>
+    <string name="btn_add_short">Ajouter</string>
 
     <!-- Home Banner UI -->
     <string name="home_banner_title">Une chose\nà la fois.</string>
