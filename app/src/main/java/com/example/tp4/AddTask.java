@@ -59,6 +59,7 @@ public class AddTask extends AppCompatActivity {
             finish();
             return;
         }
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
         taskId = getIntent().getIntExtra("TASK_ID", -1);

@@ -27,6 +27,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
             SessionManager sessionManager = new SessionManager(this);
             userId = sessionManager.getUserId();
         }
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         Button btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {

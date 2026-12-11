@@ -45,7 +45,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         userId = getIntent().getIntExtra("USER_ID", -1);
         taskId = getIntent().getIntExtra("TASK_ID", -1);
-
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
         loadTaskDetails();
 
         btnEdit.setOnClickListener(v -> {

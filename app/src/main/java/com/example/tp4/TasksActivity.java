@@ -58,7 +58,7 @@ public class TasksActivity extends AppCompatActivity {
         if (recyclerView != null) {
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
         }
-
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
         if (btnBack != null) {
             btnBack.setOnClickListener(v -> {
                 Intent intent = new Intent(TasksActivity.this, HomeActivity.class);

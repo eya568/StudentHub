@@ -45,7 +45,7 @@ public class SubjectsActivity extends AppCompatActivity {
             goToLogin();
             return;
         }
-
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
         if (recyclerView != null) {
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
         }

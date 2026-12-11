@@ -50,7 +50,7 @@ public class AddSubjectActivity extends AppCompatActivity {
             SessionManager sessionManager = new SessionManager(this);
             userId = sessionManager.getUserId();
         }
-
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
 
         BottomNavHelper.setup(this, userId, R.id.nav_home);

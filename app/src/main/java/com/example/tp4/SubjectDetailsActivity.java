@@ -27,6 +27,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     DatabaseHelper dbHelper;
     Matiere matiere;
     TaskAdapter taskAdapter;
+    int userId = -1; 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,33 +49,34 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
         matiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
 
-        if (matiere != null) {
-            tvName.setText(matiere.getNom());
-            tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
-            tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
-            tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
-                    ? matiere.getDescription() : getString(R.string.aucune_description));
-
-            loadLinkedTasks();
-        } else {
+        if (matiere == null) {
             Toast.makeText(this, "Erreur: Matière introuvable", Toast.LENGTH_SHORT).show();
             finish();
             return;
         }
 
-        int extraUserId = getIntent().getIntExtra("USER_ID", -1);
-        if (extraUserId == -1 && matiere != null) {
-            extraUserId = matiere.getUserId();
+        userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId == -1) {
+            userId = matiere.getUserId();
         }
-        if (extraUserId == -1) {
+        if (userId == -1) {
             SessionManager sessionManager = new SessionManager(this);
-            extraUserId = sessionManager.getUserId();
+            userId = sessionManager.getUserId();
         }
-        final int currentUserId = extraUserId;
+
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
+
+        tvName.setText(matiere.getNom());
+        tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
+        tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
+        tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
+                ? matiere.getDescription() : getString(R.string.aucune_description));
+
+        loadLinkedTasks();
 
         btnEdit.setOnClickListener(v -> {
             Intent intent = new Intent(SubjectDetailsActivity.this, AddSubjectActivity.class);
-            intent.putExtra("USER_ID", currentUserId);
+            intent.putExtra("USER_ID", userId);
             intent.putExtra("EDIT_MODE", true);
             intent.putExtra("MATIERE_ID", matiere.getId());
             intent.putExtra("MATIERE_NOM", matiere.getNom());
@@ -84,36 +86,27 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        btnDelete.setOnClickListener(v -> {
-            showDeleteDialog();
-        });
+        btnDelete.setOnClickListener(v -> showDeleteDialog());
 
         Button btnAddLinkedTask = findViewById(R.id.btnAddLinkedTask);
         if (btnAddLinkedTask != null) {
             btnAddLinkedTask.setOnClickListener(v -> {
                 Intent intent = new Intent(SubjectDetailsActivity.this, AddTask.class);
-                intent.putExtra("USER_ID", currentUserId);
-                intent.putExtra("SUBJECT_ID", matiere.getId());
+                intent.putExtra("USER_ID", userId);
+                intent.putExtra("MATIERE_ID", matiere.getId());
                 startActivity(intent);
             });
         }
     }
 
     private void loadLinkedTasks() {
-        int userId = getIntent().getIntExtra("USER_ID", -1);
-        if (userId == -1 && matiere != null) {
-            userId = matiere.getUserId();
-        }
-        final int targetUserId = userId;
-
-        // Fetch tasks specifically for this subject
         List<Task> linkedTasks = dbHelper.getTasksBySubject(matiere.getId());
 
         if (linkedTasks != null && !linkedTasks.isEmpty()) {
             recyclerViewTasks.setLayoutManager(new LinearLayoutManager(this));
             taskAdapter = new TaskAdapter(linkedTasks, task -> {
                 Intent intent = new Intent(SubjectDetailsActivity.this, TaskDetailsActivity.class);
-                intent.putExtra("USER_ID", targetUserId);
+                intent.putExtra("USER_ID", userId);
                 intent.putExtra("TASK_ID", task.getId());
                 startActivity(intent);
             });
@@ -131,7 +124,6 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        // Reload tasks in case they were added or edited
         if (matiere != null) {
             Matiere refreshed = dbHelper.getMatiereById(matiere.getId());
             if (refreshed != null) {

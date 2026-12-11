@@ -35,6 +35,7 @@ public class ProfileActivity extends AppCompatActivity {
         if (userId == -1) {
             userId = sessionManager.getUserId();
         }
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         tvUserName = findViewById(R.id.tvUserName);
         tvUserEmail = findViewById(R.id.tvUserEmail);

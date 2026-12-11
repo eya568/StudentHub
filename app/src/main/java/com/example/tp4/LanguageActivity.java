@@ -28,6 +28,7 @@ public class LanguageActivity extends AppCompatActivity {
         if (userId == -1) {
             userId = new SessionManager(this).getUserId();
         }
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         rowFrench = findViewById(R.id.rowFrench);
         rowEnglish = findViewById(R.id.rowEnglish);
