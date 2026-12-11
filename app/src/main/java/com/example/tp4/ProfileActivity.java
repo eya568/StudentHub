@@ -69,6 +69,15 @@ public class ProfileActivity extends AppCompatActivity {
         super.onResume();
         loadUserData();
         updateLanguageLabel();
+        checkToastIntent();
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
+        }
     }
 
     private void updateLanguageLabel() {
@@ -103,8 +112,8 @@ public class ProfileActivity extends AppCompatActivity {
         MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
 
         tvKicker.setText(R.string.dialog_kicker);
-        tvTitle.setText("Se déconnecter ?");
-        tvMessage.setText("Voulez-vous vraiment vous déconnecter de votre compte ?");
+        tvTitle.setText(R.string.dialog_title_logout);
+        tvMessage.setText(R.string.dialog_message_logout);
         btnConfirm.setText(R.string.btn_oui);
         btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
         btnCancel.setText(R.string.btn_non);
@@ -121,6 +130,7 @@ public class ProfileActivity extends AppCompatActivity {
             dialog.dismiss();
             sessionManager.logout();
             Intent intent = new Intent(ProfileActivity.this, LoginActivity.class);
+            intent.putExtra("TOAST_MESSAGE", getString(R.string.deconnexion_reussie));
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

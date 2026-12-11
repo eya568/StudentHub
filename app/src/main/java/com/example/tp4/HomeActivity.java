@@ -63,6 +63,7 @@ public class HomeActivity extends AppCompatActivity {
             return;
         }
         BottomNavHelper.setup(this, userId, R.id.nav_home);
+        checkToastIntent();
 
         String userPrenom = getIntent().getStringExtra("USER_PRENOM");
         if (userPrenom == null || userPrenom.isEmpty()) {
@@ -97,9 +98,25 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        checkToastIntent();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         loadCounts();
+        checkToastIntent();
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
+        }
     }
 
     private void loadCounts() {

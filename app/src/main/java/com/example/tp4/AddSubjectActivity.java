@@ -114,15 +114,14 @@ public class AddSubjectActivity extends AppCompatActivity {
                 boolean success = dbHelper.updateMatiere(updatedMatiere);
 
                 if (success) {
-                    Toast.makeText(this, R.string.matiere_modifiee_avec_succes, Toast.LENGTH_SHORT).show();
-
                     Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
                     intent.putExtra("USER_ID", userId);
+                    intent.putExtra("TOAST_MESSAGE", getString(R.string.matiere_modifiee_avec_succes));
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                     startActivity(intent);
                     finish();
                 } else {
-                    Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                    ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
                 }
             });
         } else {
@@ -130,15 +129,14 @@ public class AddSubjectActivity extends AppCompatActivity {
             boolean success = dbHelper.addMatiere(newMatiere);
 
             if (success) {
-                Toast.makeText(this, R.string.mati_re_ajout_e_avec_succ_s, Toast.LENGTH_SHORT).show();
-
                 Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
                 intent.putExtra("USER_ID", userId);
+                intent.putExtra("TOAST_MESSAGE", getString(R.string.mati_re_ajout_e_avec_succ_s));
                 intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
                 startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_l_ajout, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_l_ajout);
             }
         }
     }

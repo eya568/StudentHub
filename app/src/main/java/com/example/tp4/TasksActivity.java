@@ -141,9 +141,25 @@ public class TasksActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        checkToastIntent();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         loadTasks();
+        checkToastIntent();
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
+        }
     }
 
     private void loadTasks() {
@@ -190,7 +206,7 @@ public class TasksActivity extends AppCompatActivity {
             });
             adapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
-                Toast.makeText(TasksActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire", Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(TasksActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire");
             });
             recyclerView.setAdapter(adapter);
         }

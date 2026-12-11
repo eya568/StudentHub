@@ -50,14 +50,14 @@ public class LoginActivity extends AppCompatActivity {
             User user = dbHelper.checkUser(email, password);
             if (user != null) {
                 sessionManager.createLoginSession(user.getId(), user.getPrenom());
-                Toast.makeText(this, R.string.connexion_r_ussie, Toast.LENGTH_SHORT).show();
                 Intent intent = new Intent(this, HomeActivity.class);
                 intent.putExtra("USER_PRENOM", user.getPrenom());
                 intent.putExtra("USER_ID", user.getId());
+                intent.putExtra("TOAST_MESSAGE", getString(R.string.connexion_r_ussie));
                 startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, R.string.identifiants_incorrects, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.identifiants_incorrects);
             }
         });
 
@@ -65,5 +65,21 @@ public class LoginActivity extends AppCompatActivity {
             Intent intent = new Intent(this, RegisterActivity.class);
             startActivity(intent);
         });
+
+        checkToastIntent();
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        checkToastIntent();
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
+        }
     }
 }

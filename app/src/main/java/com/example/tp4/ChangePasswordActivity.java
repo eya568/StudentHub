@@ -1,5 +1,6 @@
 package com.example.tp4;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.Toast;
@@ -57,7 +58,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
             String currentHashed = ValidationUtils.hashPassword(etCurrentPassword.getText().toString().trim());
             if (!currentHashed.equals(user.getPassword())) {
                 ValidationUtils.setErrorOnField(etCurrentPassword, getString(R.string.mot_de_passe_actuel_incorrect));
-                Toast.makeText(this, R.string.mot_de_passe_actuel_incorrect, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.mot_de_passe_actuel_incorrect);
                 etCurrentPassword.requestFocus();
                 return;
             } else {
@@ -68,10 +69,14 @@ public class ChangePasswordActivity extends AppCompatActivity {
         String newPass = etNewPassword.getText().toString().trim();
         boolean updated = dbHelper.updatePassword(userId, newPass);
         if (updated) {
-            Toast.makeText(this, R.string.mot_de_passe_modifie_avec_succes, Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(ChangePasswordActivity.this, ProfileActivity.class);
+            intent.putExtra("USER_ID", userId);
+            intent.putExtra("TOAST_MESSAGE", getString(R.string.mot_de_passe_modifie_avec_succes));
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
             finish();
         } else {
-            Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
         }
     }
 }

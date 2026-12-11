@@ -177,9 +177,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
             task.setPriority(newPriority);
             if (dbHelper.updateTask(task)) {
                 updatePriorityChip(newPriority);
-                Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.statut_mis_a_jour);
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
             }
             dialog.dismiss();
         };
@@ -223,10 +223,10 @@ public class TaskDetailsActivity extends AppCompatActivity {
         btnConfirm.setOnClickListener(v -> {
             dialog.dismiss();
             if (dbHelper.deleteTask(task.getId())) {
-                Toast.makeText(this, R.string.t_che_supprim_e_avec_succ_s, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.t_che_supprim_e_avec_succ_s);
                 finish();
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_suppression, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_suppression);
             }
         });
 
@@ -271,9 +271,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
             task.setStatus(newStatus);
             if (dbHelper.updateTask(task)) {
                 updateStatusChip(newStatus);
-                Toast.makeText(this, R.string.statut_mis_a_jour, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.statut_mis_a_jour);
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
             }
             dialog.dismiss();
         };

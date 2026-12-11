@@ -76,7 +76,7 @@ public class LanguageActivity extends AppCompatActivity {
             LocaleListCompat locales = LocaleListCompat.forLanguageTags(selectedLang);
             AppCompatDelegate.setApplicationLocales(locales);
 
-            Toast.makeText(this, R.string.langue_enregistree_avec_succes, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.langue_enregistree_avec_succes);
 
             // Relaunch ProfileActivity with NEW_TASK | CLEAR_TASK to re-inflate all app views in the new language!
             Intent intent = new Intent(LanguageActivity.this, ProfileActivity.class);

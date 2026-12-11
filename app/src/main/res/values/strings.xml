@@ -157,7 +157,7 @@
     <string name="email_placeholder">toi@universite.fr</string>
     <string name="ton_mot_de_passe">Ton mot de passe</string>
     <string name="password_dots_placeholder">••••••••</string>
-    <string name="se_connecter_arrow">Se connecter →</string>
+    <string name="se_connecter_arrow">Se connecter</string>
     <string name="pas_encore_de_compte_s_inscrire">Pas encore de compte ? S\'inscrire</string>
     <string name="login_motivation">Pas besoin d\'être parfait·e pour avancer.</string>
 
@@ -226,6 +226,8 @@
     <string name="dialog_message_modify">Voulez-vous vraiment enregistrer ces modifications ?</string>
     <string name="dialog_title_delete">On la supprime ?</string>
     <string name="dialog_message_delete">Voulez-vous vraiment supprimer cet élément ?</string>
+    <string name="dialog_title_logout">Se déconnecter ?</string>
+    <string name="dialog_message_logout">Voulez-vous vraiment vous déconnecter de votre compte ?</string>
     <string name="btn_oui">Oui</string>
     <string name="btn_non">Non</string>
 
@@ -265,4 +267,5 @@
     <string name="mot_de_passe_modifie_avec_succes">Mot de passe modifié avec succès.</string>
     <string name="langue_enregistree_avec_succes">Langue enregistrée avec succès.</string>
     <string name="langue_actuelle">Langue actuelle</string>
+    <string name="deconnexion_reussie">Déconnexion réussie.</string>
 </resources>

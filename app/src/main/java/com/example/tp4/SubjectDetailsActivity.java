@@ -112,7 +112,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             });
             taskAdapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
-                Toast.makeText(SubjectDetailsActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire", Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(SubjectDetailsActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire");
             });
             recyclerViewTasks.setAdapter(taskAdapter);
             recyclerViewTasks.setVisibility(View.VISIBLE);
@@ -164,10 +164,10 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         btnConfirm.setOnClickListener(v -> {
             dialog.dismiss();
             if (dbHelper.deleteMatiere(matiere.getId())) {
-                Toast.makeText(this, R.string.matiere_supprimee_avec_succes, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.matiere_supprimee_avec_succes);
                 finish();
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_la_suppression, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_suppression);
             }
         });
 

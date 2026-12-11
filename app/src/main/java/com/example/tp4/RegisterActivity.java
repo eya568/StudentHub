@@ -64,7 +64,7 @@ public class RegisterActivity extends AppCompatActivity {
             String msg = getString(R.string.cet_email_est_deja_utilise);
             ValidationUtils.setErrorOnField(emailEditText, msg);
             emailEditText.requestFocus();
-            Toast.makeText(this, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, msg);
             return false;
         }
 
@@ -74,10 +74,10 @@ public class RegisterActivity extends AppCompatActivity {
 
         boolean success = dbHelper.addUser(nom, prenom, email, password);
         if (success) {
-            Toast.makeText(this, R.string.compte_cr_avec_succ_s, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.compte_cr_avec_succ_s);
             return true;
         } else {
-            Toast.makeText(this, R.string.erreur_lors_de_l_inscription, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.erreur_lors_de_l_inscription);
             return false;
         }
     }

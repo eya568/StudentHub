@@ -4,7 +4,6 @@ import android.content.Context;
 import android.util.Patterns;
 import android.view.ViewParent;
 import android.widget.EditText;
-import android.widget.Toast;
 
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -37,7 +36,7 @@ public class ValidationUtils {
         if (value.isEmpty()) {
             setErrorOnField(field, errorMessage);
             field.requestFocus();
-            Toast.makeText(context, errorMessage, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, errorMessage);
             return true;
         }
 
@@ -51,7 +50,7 @@ public class ValidationUtils {
             String msg = context.getString(R.string.format_d_email_invalide);
             setErrorOnField(emailField, msg);
             emailField.requestFocus();
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, msg);
             return false;
         }
         clearErrorOnField(emailField);
@@ -64,7 +63,7 @@ public class ValidationUtils {
             String msg = context.getString(R.string.le_mot_de_passe_doit_contenir_au_moins_6_caract_res);
             setErrorOnField(passwordField, msg);
             passwordField.requestFocus();
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, msg);
             return false;
         }
         clearErrorOnField(passwordField);
@@ -79,7 +78,7 @@ public class ValidationUtils {
             String msg = context.getString(R.string.les_mots_de_passe_ne_correspondent_pas);
             setErrorOnField(confirmPassField, msg);
             confirmPassField.requestFocus();
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, msg);
             return false;
         }
         clearErrorOnField(confirmPassField);
@@ -92,7 +91,7 @@ public class ValidationUtils {
             String msg = context.getString(R.string.doit_contenir_au_moins_2_caracteres);
             setErrorOnField(nameField, msg);
             nameField.requestFocus();
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, msg);
             return false;
         }
         clearErrorOnField(nameField);
@@ -114,13 +113,14 @@ public class ValidationUtils {
             throw new RuntimeException(ex);
         }
     }
+
     public static boolean isTextLengthValid(TextInputEditText field, int maxLength, Context context) {
         String text = field.getText() != null ? field.getText().toString().trim() : "";
         if (text.length() > maxLength) {
             String msg = context.getString(R.string.texte_trop_long, maxLength);
             setErrorOnField(field, msg);
             field.requestFocus();
-            Toast.makeText(context, msg, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(context, msg);
             return false;
         }
         clearErrorOnField(field);

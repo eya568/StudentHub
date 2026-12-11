@@ -1,5 +1,6 @@
 package com.example.tp4;
 
+import android.content.Intent;
 import android.app.DatePickerDialog;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -55,7 +56,7 @@ public class AddTask extends AppCompatActivity {
 
         userId = getIntent().getIntExtra("USER_ID", -1);
         if (userId == -1) {
-            Toast.makeText(this, R.string.utilisateur_non_identifi, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.utilisateur_non_identifi);
             finish();
             return;
         }
@@ -265,7 +266,7 @@ public class AddTask extends AppCompatActivity {
         if (selectedSubjectId == -1) {
             ValidationUtils.setErrorOnField(spinnerMatiere, getString(R.string.choisissez_une_mati_re));
             spinnerMatiere.requestFocus();
-            Toast.makeText(this, R.string.choisissez_une_mati_re, Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.choisissez_une_mati_re);
             return;
         } else {
             ValidationUtils.clearErrorOnField(spinnerMatiere);
@@ -294,21 +295,27 @@ public class AddTask extends AppCompatActivity {
             showModifyConfirmationDialog(() -> {
                 boolean ok = dbHelper.updateTask(task);
                 if (ok) {
-                    Toast.makeText(this, R.string.la_t_che_a_t_modifi_e_avec_succ_s, Toast.LENGTH_SHORT).show();
-                    setResult(RESULT_OK);
+                    Intent intent = new Intent(AddTask.this, TasksActivity.class);
+                    intent.putExtra("USER_ID", userId);
+                    intent.putExtra("TOAST_MESSAGE", getString(R.string.la_t_che_a_t_modifi_e_avec_succ_s));
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
                     finish();
                 } else {
-                    Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+                    ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
                 }
             });
         } else {
             boolean ok = dbHelper.addTask(task);
             if (ok) {
-                Toast.makeText(this, R.string.t_che_enregistr_e, Toast.LENGTH_SHORT).show();
-                setResult(RESULT_OK);
+                Intent intent = new Intent(AddTask.this, TasksActivity.class);
+                intent.putExtra("USER_ID", userId);
+                intent.putExtra("TOAST_MESSAGE", getString(R.string.t_che_enregistr_e));
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
                 finish();
             } else {
-                Toast.makeText(this, R.string.erreur_lors_de_l_enregistrement, Toast.LENGTH_SHORT).show();
+                ToastUtils.showToast(this, R.string.erreur_lors_de_l_enregistrement);
             }
         }
     }

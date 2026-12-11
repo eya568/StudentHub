@@ -46,6 +46,7 @@ public class SubjectsActivity extends AppCompatActivity {
             return;
         }
         BottomNavHelper.setup(this, userId, R.id.nav_home);
+        checkToastIntent();
         if (recyclerView != null) {
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
         }
@@ -70,9 +71,25 @@ public class SubjectsActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        checkToastIntent();
+    }
+
+    @Override
     protected void onResume() {
         super.onResume();
         loadSubjects();
+        checkToastIntent();
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
+        }
     }
 
     private void loadSubjects() {
