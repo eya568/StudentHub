@@ -141,6 +141,35 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         return exists;
     }
 
+    public User getUserById(int userId) {
+        User user = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_USERS, null, COLUMN_ID + "=?",
+                new String[]{String.valueOf(userId)}, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            user = new User(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PRENOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_EMAIL)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PASSWORD))
+            );
+            cursor.close();
+        }
+        db.close();
+        return user;
+    }
+
+    public boolean updatePassword(int userId, String newPassword) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put(COLUMN_PASSWORD, ValidationUtils.hashPassword(newPassword));
+        int result = db.update(TABLE_USERS, values, COLUMN_ID + "=?",
+                new String[]{String.valueOf(userId)});
+        db.close();
+        return result > 0;
+    }
+
 
     public boolean addMatiere(Matiere matiere) {
         SQLiteDatabase db = this.getWritableDatabase();

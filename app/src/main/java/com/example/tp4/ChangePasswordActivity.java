@@ -1,0 +1,76 @@
+package com.example.tp4;
+
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.textfield.TextInputEditText;
+
+public class ChangePasswordActivity extends AppCompatActivity {
+
+    private int userId;
+    private DatabaseHelper dbHelper;
+    private TextInputEditText etCurrentPassword, etNewPassword, etConfirmPassword;
+    private Button btnSavePassword;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_change_password);
+
+        dbHelper = new DatabaseHelper(this);
+
+        userId = getIntent().getIntExtra("USER_ID", -1);
+        if (userId == -1) {
+            SessionManager sessionManager = new SessionManager(this);
+            userId = sessionManager.getUserId();
+        }
+
+        Button btnBack = findViewById(R.id.btnBack);
+        if (btnBack != null) {
+            btnBack.setOnClickListener(v -> finish());
+        }
+
+        etCurrentPassword = findViewById(R.id.etCurrentPassword);
+        etNewPassword = findViewById(R.id.etNewPassword);
+        etConfirmPassword = findViewById(R.id.etConfirmPassword);
+        btnSavePassword = findViewById(R.id.btnSavePassword);
+
+        btnSavePassword.setOnClickListener(v -> validateAndChangePassword());
+
+        BottomNavHelper.setup(this, userId, R.id.nav_profile);
+    }
+
+    private void validateAndChangePassword() {
+        if (ValidationUtils.checkRequiredField(etCurrentPassword, getString(R.string.saisir_le_mot_de_passe_actuel), this)) return;
+        if (ValidationUtils.checkRequiredField(etNewPassword, getString(R.string.saisir_un_nouveau_mot_de_passe), this)) return;
+        if (ValidationUtils.checkRequiredField(etConfirmPassword, getString(R.string.repeter_le_nouveau_mot_de_passe), this)) return;
+
+        if (!ValidationUtils.isValidPassword(etNewPassword, this)) return;
+        if (!ValidationUtils.doPasswordsMatch(etNewPassword, etConfirmPassword, this)) return;
+
+        User user = dbHelper.getUserById(userId);
+        if (user != null) {
+            String currentHashed = ValidationUtils.hashPassword(etCurrentPassword.getText().toString().trim());
+            if (!currentHashed.equals(user.getPassword())) {
+                ValidationUtils.setErrorOnField(etCurrentPassword, getString(R.string.mot_de_passe_actuel_incorrect));
+                Toast.makeText(this, R.string.mot_de_passe_actuel_incorrect, Toast.LENGTH_SHORT).show();
+                etCurrentPassword.requestFocus();
+                return;
+            } else {
+                ValidationUtils.clearErrorOnField(etCurrentPassword);
+            }
+        }
+
+        String newPass = etNewPassword.getText().toString().trim();
+        boolean updated = dbHelper.updatePassword(userId, newPass);
+        if (updated) {
+            Toast.makeText(this, R.string.mot_de_passe_modifie_avec_succes, Toast.LENGTH_SHORT).show();
+            finish();
+        } else {
+            Toast.makeText(this, R.string.erreur_lors_de_la_modification, Toast.LENGTH_SHORT).show();
+        }
+    }
+}

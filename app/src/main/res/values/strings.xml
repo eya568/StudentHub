@@ -237,4 +237,32 @@
     <string name="aucune_note_pour_le_moment">Aucune note pour le moment</string>
     <string name="aucun_profil_pour_le_moment">Aucun profil pour le moment</string>
     <string name="placeholder_motivation_text">Profite du calme... ou note la prochaine chose à faire pour plus tard.</string>
+
+    <string name="preferences_label">Préférences</string>
+    <string name="langue_application">Langue de l\'application</string>
+    <string name="notifications_label">Notifications</string>
+    <string name="rappels_taches_examens">Rappels de tâches et d\'examens</string>
+    <string name="securite_label">Sécurité</string>
+    <string name="changer_le_mot_de_passe">Changer le mot de passe</string>
+    <string name="se_deconnecter">Se déconnecter</string>
+    <string name="langue_title">Langue</string>
+    <string name="langue_subtitle">Choisis la langue des menus et des notifications.</string>
+    <string name="langue_application_label">Langue de l\'application</string>
+    <string name="lang_french">Français</string>
+    <string name="lang_english">English</string>
+    <string name="langue_helper_text">Tes tâches, matières et notes gardent leur texte d\'origine.</string>
+    <string name="enregistrer_la_langue">Enregistrer la langue</string>
+    <string name="change_password_subtitle">Confirme ton mot de passe actuel pour sécuriser la modification.</string>
+    <string name="mot_de_passe_actuel">Mot de passe actuel</string>
+    <string name="saisir_le_mot_de_passe_actuel">Saisir le mot de passe actuel</string>
+    <string name="nouveau_mot_de_passe">Nouveau mot de passe</string>
+    <string name="saisir_un_nouveau_mot_de_passe">Saisir un nouveau mot de passe</string>
+    <string name="confirmer_le_nouveau_mot_de_passe">Confirmer le nouveau mot de passe</string>
+    <string name="repeter_le_nouveau_mot_de_passe">Répéter le nouveau mot de passe</string>
+    <string name="choisis_une_phrase_de_passe">Choisis une phrase de passe longue et unique.</string>
+    <string name="enregistrer_le_mot_de_passe">Enregistrer le mot de passe</string>
+    <string name="mot_de_passe_actuel_incorrect">Le mot de passe actuel est incorrect.</string>
+    <string name="mot_de_passe_modifie_avec_succes">Mot de passe modifié avec succès.</string>
+    <string name="langue_enregistree_avec_succes">Langue enregistrée avec succès.</string>
+    <string name="langue_actuelle">Langue actuelle</string>
 </resources>
