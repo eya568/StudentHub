@@ -38,6 +38,12 @@
     <string name="materials_section">My subjects</string>
     <string name="tasks_section">My tasks</string>
     <string name="upcoming_events_section">Upcoming events</string>
+    <string name="upcoming_events_subtitle">Next 7 days</string>
+    <string name="no_upcoming_events">No upcoming events in the next 7 days</string>
+    <plurals name="upcoming_events_banner_format">
+        <item quantity="one">%d event this week.</item>
+        <item quantity="other">%d events this week.</item>
+    </plurals>
     <string name="description_optionnelle">Description (optional)</string>
     <string name="nom_de_l_enseignant">Teacher name</string>
     <string name="code_de_la_mati_re">Subject code</string>

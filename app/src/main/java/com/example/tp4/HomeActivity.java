@@ -9,12 +9,22 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class HomeActivity extends AppCompatActivity {
 
-    private TextView tvWelcome, tvSubjectsCount, tvTasksCount;
+    private TextView tvCurrentDate, tvWelcome, tvSubjectsCount, tvTasksCount;
+    private RecyclerView recyclerViewUpcomingEvents;
+    private View layoutEmptyUpcoming;
 
     private View btnMySubjects, btnMyTasks, btnLogout;
 
@@ -46,12 +56,24 @@ public class HomeActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
         sessionManager = new SessionManager(this);
 
+        tvCurrentDate  = findViewById(R.id.tvCurrentDate);
         tvWelcome      = findViewById(R.id.tvWelcome);
         tvSubjectsCount = findViewById(R.id.tvSubjectsCount);
         tvTasksCount   = findViewById(R.id.tvTasksCount);
         btnMySubjects  = findViewById(R.id.btnMySubjects);
         btnMyTasks     = findViewById(R.id.btnMyTasks);
         btnLogout      = findViewById(R.id.btnLogout);
+        recyclerViewUpcomingEvents = findViewById(R.id.recyclerViewUpcomingEvents);
+        layoutEmptyUpcoming = findViewById(R.id.layoutEmptyUpcoming);
+
+        if (tvCurrentDate != null) {
+            SimpleDateFormat dateFormat = new SimpleDateFormat("EEEE d MMMM", Locale.getDefault());
+            String formattedDate = dateFormat.format(new Date());
+            if (!formattedDate.isEmpty()) {
+                formattedDate = Character.toUpperCase(formattedDate.charAt(0)) + formattedDate.substring(1);
+            }
+            tvCurrentDate.setText(formattedDate);
+        }
 
         // ---- Resolve user id: intent first, then session, else bounce to login ----
         userId = getIntent().getIntExtra("USER_ID", -1);
@@ -95,6 +117,8 @@ public class HomeActivity extends AppCompatActivity {
                 goToLogin();
             });
         }
+
+        loadUpcomingEvents();
     }
 
     @Override
@@ -108,6 +132,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         loadCounts();
+        loadUpcomingEvents();
         checkToastIntent();
     }
 
@@ -137,6 +162,73 @@ public class HomeActivity extends AppCompatActivity {
         if (tvTasksCount != null) {
             tvTasksCount.setText(getString(R.string.task_count_format, taskCount));
         }
+    }
+
+    private void loadUpcomingEvents() {
+        if (userId == -1 || dbHelper == null) return;
+
+        List<Task> allTasks = dbHelper.getTasksWithSubjectByUser(userId);
+        if (allTasks == null) {
+            allTasks = new ArrayList<>();
+        }
+
+        Calendar cal = Calendar.getInstance();
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        Date startOfDay = cal.getTime();
+
+        cal.add(Calendar.DAY_OF_YEAR, 7);
+        cal.set(Calendar.HOUR_OF_DAY, 23);
+        cal.set(Calendar.MINUTE, 59);
+        cal.set(Calendar.SECOND, 59);
+        cal.set(Calendar.MILLISECOND, 999);
+        Date endOf7Days = cal.getTime();
+
+        List<Task> upcomingTasks = new ArrayList<>();
+        for (Task task : allTasks) {
+            if (task.getDueDate() != null && isDateInNext7Days(task.getDueDate(), startOfDay, endOf7Days)) {
+                upcomingTasks.add(task);
+            }
+        }
+
+        if (upcomingTasks.isEmpty()) {
+            if (recyclerViewUpcomingEvents != null) recyclerViewUpcomingEvents.setVisibility(View.GONE);
+            if (layoutEmptyUpcoming != null) layoutEmptyUpcoming.setVisibility(View.VISIBLE);
+        } else {
+            if (layoutEmptyUpcoming != null) layoutEmptyUpcoming.setVisibility(View.GONE);
+            if (recyclerViewUpcomingEvents != null) {
+                recyclerViewUpcomingEvents.setVisibility(View.VISIBLE);
+                recyclerViewUpcomingEvents.setLayoutManager(new LinearLayoutManager(this));
+                UpcomingEventsAdapter adapter = new UpcomingEventsAdapter(upcomingTasks, task -> {
+                    Intent intent = new Intent(HomeActivity.this, TaskDetailsActivity.class);
+                    intent.putExtra("USER_ID", userId);
+                    intent.putExtra("TASK_ID", task.getId());
+                    startActivity(intent);
+                });
+                recyclerViewUpcomingEvents.setAdapter(adapter);
+            }
+        }
+    }
+
+    private boolean isDateInNext7Days(String dueDateStr, Date startDate, Date endDate) {
+        if (dueDateStr == null || dueDateStr.trim().isEmpty()) {
+            return false;
+        }
+        String[] dateFormats = new String[]{"yyyy-MM-dd", "dd/MM/yyyy", "yyyy/MM/dd"};
+        for (String format : dateFormats) {
+            try {
+                SimpleDateFormat sdf = new SimpleDateFormat(format, Locale.getDefault());
+                sdf.setLenient(false);
+                Date date = sdf.parse(dueDateStr.trim());
+                if (date != null) {
+                    return !date.before(startDate) && !date.after(endDate);
+                }
+            } catch (ParseException ignored) {
+            }
+        }
+        return false;
     }
 
     /** Clears the back stack and returns the user to the login screen. */

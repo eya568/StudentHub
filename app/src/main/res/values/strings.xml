@@ -36,6 +36,12 @@
     <string name="materials_section">Mes matières</string>
     <string name="tasks_section">Mes tâches</string>
     <string name="upcoming_events_section">Prochains évènements</string>
+    <string name="upcoming_events_subtitle">7 prochains jours</string>
+    <string name="no_upcoming_events">Aucun événement dans les 7 prochains jours</string>
+    <plurals name="upcoming_events_banner_format">
+        <item quantity="one">%d rendez-vous cette semaine.</item>
+        <item quantity="other">%d rendez-vous cette semaine.</item>
+    </plurals>
     <string name="description_optionnelle">Description (optionnelle)</string>
     <string name="nom_de_l_enseignant">Nom de l\'enseignant</string>
     <string name="code_de_la_mati_re">Code de la matière</string>
