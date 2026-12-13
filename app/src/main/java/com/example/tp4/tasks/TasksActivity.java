@@ -2,26 +2,27 @@ package com.example.tp4.tasks;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tp4.R;
-import com.example.tp4.model.User;
-import com.example.tp4.model.Task;
-import com.example.tp4.model.Matiere;
 import com.example.tp4.data.DatabaseHelper;
 import com.example.tp4.data.SessionManager;
+import com.example.tp4.model.Task;
 import com.example.tp4.util.BottomNavHelper;
 import com.example.tp4.util.ToastUtils;
-import com.example.tp4.util.ValidationUtils;
 import com.example.tp4.auth.LoginActivity;
 import com.example.tp4.home.HomeActivity;
+import com.google.android.material.button.MaterialButton;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -224,6 +225,7 @@ public class TasksActivity extends AppCompatActivity {
                 intent.putExtra("TASK_ID", task.getId());
                 startActivity(intent);
             });
+            adapter.setOnTaskLongClickListener(this::showDeleteTaskDialog);
             adapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
                 ToastUtils.showToast(TasksActivity.this,
@@ -231,6 +233,49 @@ public class TasksActivity extends AppCompatActivity {
                 loadTasks();
             });
             recyclerView.setAdapter(adapter);
+        }
+    }
+
+    private void showDeleteTaskDialog(Task task) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm_action, null);
+        TextView tvKicker = dialogView.findViewById(R.id.tvDialogKicker);
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        TextView tvMessage = dialogView.findViewById(R.id.tvDialogMessage);
+        MaterialButton btnConfirm = dialogView.findViewById(R.id.btnDialogConfirm);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
+
+        tvKicker.setText(R.string.dialog_kicker);
+        tvTitle.setText(R.string.dialog_title_delete);
+        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_tache, task.getTitle()) + "\n\n" + getString(R.string.action_irreversible));
+        btnConfirm.setText(R.string.btn_oui);
+        btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
+        btnCancel.setText(R.string.btn_non);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (dbHelper.deleteTask(task.getId())) {
+                ToastUtils.showToast(this, R.string.t_che_supprim_e_avec_succ_s);
+                loadTasks();
+            } else {
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_suppression);
+            }
+        });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
         }
     }
 

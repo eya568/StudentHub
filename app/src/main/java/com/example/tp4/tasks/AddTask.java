@@ -84,7 +84,7 @@ public class AddTask extends AppCompatActivity {
             subjectIdFromIntent = getIntent().getIntExtra("MATIERE_ID", -1);
         }
         String origin = getIntent().getStringExtra("ORIGIN");
-        isFromSubjectDetails = "SUBJECT_DETAILS".equals(origin) || (subjectIdFromIntent != -1 && !isEditMode);
+        isFromSubjectDetails = "SUBJECT_DETAILS".equals(origin) || (subjectIdFromIntent != -1);
         if (isFromSubjectDetails) {
             lockedSubjectId = subjectIdFromIntent;
         }

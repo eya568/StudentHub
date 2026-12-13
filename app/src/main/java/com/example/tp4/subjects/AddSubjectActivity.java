@@ -28,6 +28,7 @@ public class AddSubjectActivity extends AppCompatActivity {
     DatabaseHelper dbHelper;
     int userId;
     boolean isEditMode = false;
+    boolean isFromSubjectDetails = false;
     int matiereId = -1;
 
     @Override
@@ -126,7 +127,13 @@ public class AddSubjectActivity extends AppCompatActivity {
                 boolean success = dbHelper.updateMatiere(updatedMatiere);
 
                 if (success) {
-                    Intent intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
+                    Intent intent;
+                    if (isFromSubjectDetails) {
+                        intent = new Intent(AddSubjectActivity.this, SubjectDetailsActivity.class);
+                        intent.putExtra("MATIERE_ID", matiereId);
+                    } else {
+                        intent = new Intent(AddSubjectActivity.this, SubjectsActivity.class);
+                    }
                     intent.putExtra("USER_ID", userId);
                     intent.putExtra("TOAST_MESSAGE", getString(R.string.matiere_modifiee_avec_succes));
                     intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);

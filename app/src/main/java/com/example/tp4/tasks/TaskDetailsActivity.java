@@ -63,6 +63,9 @@ public class TaskDetailsActivity extends AppCompatActivity {
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("EDIT_MODE", true);
                 intent.putExtra("TASK_ID", task.getId());
+                if (getIntent().hasExtra("ORIGIN")) {
+                    intent.putExtra("ORIGIN", getIntent().getStringExtra("ORIGIN"));
+                }
                 startActivity(intent);
             }
         });

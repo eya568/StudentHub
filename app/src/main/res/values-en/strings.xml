@@ -140,7 +140,7 @@
     <string name="hint_nom_matiere">e.g. Mathematics</string>
     <string name="code_required">Code *</string>
     <string name="hint_code_matiere">e.g. MAT201</string>
-    <string name="enseignant_label">Teacher</string>
+    <string name="enseignant_label">Teacher (optional)</string>
     <string name="hint_enseignant">e.g. Prof. Sophie Bernard</string>
     <string name="description_facultative">Description (optional)</string>
     <string name="hint_description">Specify course content...</string>

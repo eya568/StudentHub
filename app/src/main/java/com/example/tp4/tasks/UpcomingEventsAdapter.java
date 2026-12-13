@@ -10,14 +10,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tp4.R;
-import com.example.tp4.model.User;
 import com.example.tp4.model.Task;
-import com.example.tp4.model.Matiere;
-import com.example.tp4.data.DatabaseHelper;
-import com.example.tp4.data.SessionManager;
-import com.example.tp4.util.BottomNavHelper;
-import com.example.tp4.util.ToastUtils;
-import com.example.tp4.util.ValidationUtils;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -32,12 +25,21 @@ public class UpcomingEventsAdapter extends RecyclerView.Adapter<UpcomingEventsAd
         void onEventClick(Task task);
     }
 
+    public interface OnEventLongClickListener {
+        void onEventLongClick(Task task);
+    }
+
     private final List<Task> tasks;
     private final OnEventClickListener listener;
+    private OnEventLongClickListener longClickListener;
 
     public UpcomingEventsAdapter(List<Task> tasks, OnEventClickListener listener) {
         this.tasks = tasks;
         this.listener = listener;
+    }
+
+    public void setOnEventLongClickListener(OnEventLongClickListener longClickListener) {
+        this.longClickListener = longClickListener;
     }
 
     @NonNull
@@ -129,6 +131,14 @@ public class UpcomingEventsAdapter extends RecyclerView.Adapter<UpcomingEventsAd
             if (listener != null) {
                 listener.onEventClick(task);
             }
+        });
+
+        holder.itemView.setOnLongClickListener(v -> {
+            if (longClickListener != null) {
+                longClickListener.onEventLongClick(task);
+                return true;
+            }
+            return false;
         });
     }
 

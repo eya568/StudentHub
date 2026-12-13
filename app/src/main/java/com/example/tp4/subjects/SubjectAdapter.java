@@ -11,14 +11,7 @@ import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tp4.R;
-import com.example.tp4.model.User;
-import com.example.tp4.model.Task;
 import com.example.tp4.model.Matiere;
-import com.example.tp4.data.DatabaseHelper;
-import com.example.tp4.data.SessionManager;
-import com.example.tp4.util.BottomNavHelper;
-import com.example.tp4.util.ToastUtils;
-import com.example.tp4.util.ValidationUtils;
 
 import java.util.List;
 
@@ -26,6 +19,7 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
 
     private List<Matiere> subjects;
     private OnItemClickListener listener;
+    private OnItemLongClickListener longClickListener;
 
     private final int[] colorResIds = {
             R.color.home_card_blue,
@@ -38,9 +32,17 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
         void onItemClick(Matiere matiere);
     }
 
+    public interface OnItemLongClickListener {
+        void onItemLongClick(Matiere matiere);
+    }
+
     public SubjectAdapter(List<Matiere> subjects, OnItemClickListener listener) {
         this.subjects = subjects;
         this.listener = listener;
+    }
+
+    public void setOnItemLongClickListener(OnItemLongClickListener longClickListener) {
+        this.longClickListener = longClickListener;
     }
 
     @NonNull
@@ -85,6 +87,14 @@ public class SubjectAdapter extends RecyclerView.Adapter<SubjectAdapter.ViewHold
             if (listener != null) {
                 listener.onItemClick(matiere);
             }
+        });
+
+        holder.itemView.setOnLongClickListener(v -> {
+            if (longClickListener != null) {
+                longClickListener.onItemLongClick(matiere);
+                return true;
+            }
+            return false;
         });
     }
 

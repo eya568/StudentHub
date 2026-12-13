@@ -138,7 +138,7 @@
     <string name="hint_nom_matiere">Ex. Mathématiques</string>
     <string name="code_required">Code *</string>
     <string name="hint_code_matiere">Ex. MAT201</string>
-    <string name="enseignant_label">Enseignant·e</string>
+    <string name="enseignant_label">Enseignant·e (facultatif)</string>
     <string name="hint_enseignant">Ex. Pr. Sophie Bernard</string>
     <string name="description_facultative">Description (facultatif)</string>
     <string name="hint_description">Précisez le contenu du cours...</string>

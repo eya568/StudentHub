@@ -76,6 +76,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
         String newPass = etNewPassword.getText() != null ? etNewPassword.getText().toString().trim() : "";
         boolean updated = dbHelper.updatePassword(userId, newPass);
         if (updated) {
+            ToastUtils.showToast(this, R.string.mot_de_passe_modifie_avec_succes);
             Intent intent = new Intent(ChangePasswordActivity.this, ProfileActivity.class);
             intent.putExtra("USER_ID", userId);
             intent.putExtra("TOAST_MESSAGE", getString(R.string.mot_de_passe_modifie_avec_succes));

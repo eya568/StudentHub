@@ -15,17 +15,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tp4.R;
-import com.example.tp4.model.User;
-import com.example.tp4.model.Task;
-import com.example.tp4.model.Matiere;
 import com.example.tp4.data.DatabaseHelper;
 import com.example.tp4.data.SessionManager;
-import com.example.tp4.util.BottomNavHelper;
-import com.example.tp4.util.ToastUtils;
-import com.example.tp4.util.ValidationUtils;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.model.Task;
 import com.example.tp4.tasks.AddTask;
 import com.example.tp4.tasks.TaskAdapter;
 import com.example.tp4.tasks.TaskDetailsActivity;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
 import com.google.android.material.button.MaterialButton;
 
 import java.util.List;
@@ -100,6 +98,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             intent.putExtra("MATIERE_CODE", matiere.getCode());
             intent.putExtra("MATIERE_ENSEIGNANT", matiere.getEnseignant());
             intent.putExtra("MATIERE_DESC", matiere.getDescription());
+            intent.putExtra("ORIGIN", "SUBJECT_DETAILS");
             startActivity(intent);
         });
 
@@ -145,8 +144,10 @@ public class SubjectDetailsActivity extends AppCompatActivity {
                 Intent intent = new Intent(SubjectDetailsActivity.this, TaskDetailsActivity.class);
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("TASK_ID", task.getId());
+                intent.putExtra("ORIGIN", "SUBJECT_DETAILS");
                 startActivity(intent);
             });
+            taskAdapter.setOnTaskLongClickListener(this::showDeleteTaskDialog);
             taskAdapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
                 ToastUtils.showToast(SubjectDetailsActivity.this, isCompleted ? getString(R.string.status_done) : getString(R.string.status_todo));
@@ -174,6 +175,49 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             loadLinkedTasks();
         }
         checkToastIntent();
+    }
+
+    private void showDeleteTaskDialog(Task task) {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_confirm_action, null);
+        TextView tvKicker = dialogView.findViewById(R.id.tvDialogKicker);
+        TextView tvTitle = dialogView.findViewById(R.id.tvDialogTitle);
+        TextView tvMessage = dialogView.findViewById(R.id.tvDialogMessage);
+        MaterialButton btnConfirm = dialogView.findViewById(R.id.btnDialogConfirm);
+        MaterialButton btnCancel = dialogView.findViewById(R.id.btnDialogCancel);
+
+        tvKicker.setText(R.string.dialog_kicker);
+        tvTitle.setText(R.string.dialog_title_delete);
+        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_tache, task.getTitle()) + "\n\n" + getString(R.string.action_irreversible));
+        btnConfirm.setText(R.string.btn_oui);
+        btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
+        btnCancel.setText(R.string.btn_non);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
+
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        btnConfirm.setOnClickListener(v -> {
+            dialog.dismiss();
+            if (dbHelper.deleteTask(task.getId())) {
+                ToastUtils.showToast(this, R.string.t_che_supprim_e_avec_succ_s);
+                loadLinkedTasks();
+            } else {
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_suppression);
+            }
+        });
+
+        btnCancel.setOnClickListener(v -> dialog.dismiss());
+
+        dialog.show();
+
+        if (dialog.getWindow() != null) {
+            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
+            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
     }
 
     private void showDeleteDialog() {
