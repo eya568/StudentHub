@@ -128,7 +128,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
             tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         } else {
             tvStatus.setText(R.string.a_faire);
-            tvStatus.setBackgroundResource(R.drawable.bg_priority_normal);
+            tvStatus.setBackgroundResource(R.drawable.bg_filter_pill_inactive);
             tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         }
     }

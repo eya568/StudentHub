@@ -276,4 +276,6 @@
     <string name="erreur_matiere_introuvable">Erreur: Matière introuvable</string>
     <string name="action_irreversible">Cette action est irréversible.</string>
     <string name="voulez_vous_vraiment_supprimer_tache">Voulez-vous vraiment supprimer « %s » ?</string>
+    <string name="export_tasks">Partager / Exporter mes tâches</string>
+    <string name="export_tasks_subtitle">Envoyer la liste de vos tâches</string>
 </resources>

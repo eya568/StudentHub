@@ -60,7 +60,7 @@
                     android:layout_height="48dp"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
-                    app:backgroundTint="@color/card_bg"
+                    app:backgroundTint="@color/warning_red"
                     app:cornerRadius="24dp"
                     app:icon="@drawable/ic_logout"
                     app:iconGravity="textStart"

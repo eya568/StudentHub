@@ -278,4 +278,6 @@
     <string name="erreur_matiere_introuvable">Error: Subject not found</string>
     <string name="action_irreversible">This action is irreversible.</string>
     <string name="voulez_vous_vraiment_supprimer_tache">Do you really want to delete "%s"?</string>
+    <string name="export_tasks">Share / Export tasks</string>
+    <string name="export_tasks_subtitle">Send your task list</string>
 </resources>

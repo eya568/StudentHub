@@ -17,10 +17,13 @@ import com.example.tp4.auth.ChangePasswordActivity;
 import com.example.tp4.auth.LoginActivity;
 import com.example.tp4.data.DatabaseHelper;
 import com.example.tp4.data.SessionManager;
+import com.example.tp4.model.Task;
 import com.example.tp4.model.User;
 import com.example.tp4.util.BottomNavHelper;
 import com.example.tp4.util.ToastUtils;
 import com.google.android.material.button.MaterialButton;
+
+import java.util.List;
 
 public class ProfileActivity extends AppCompatActivity {
 
@@ -28,7 +31,7 @@ public class ProfileActivity extends AppCompatActivity {
     private DatabaseHelper dbHelper;
     private SessionManager sessionManager;
     private TextView tvUserName, tvUserEmail, tvSelectedLang;
-    private LinearLayout rowLanguage, rowChangePassword;
+    private LinearLayout rowLanguage, rowChangePassword, rowExportTasks;
     private MaterialButton btnLogout;
 
     @Override
@@ -49,6 +52,7 @@ public class ProfileActivity extends AppCompatActivity {
         tvSelectedLang = findViewById(R.id.tvSelectedLang);
         rowLanguage = findViewById(R.id.rowLanguage);
         rowChangePassword = findViewById(R.id.rowChangePassword);
+        rowExportTasks = findViewById(R.id.rowExportTasks);
         btnLogout = findViewById(R.id.btnLogout);
 
         loadUserData();
@@ -65,6 +69,10 @@ public class ProfileActivity extends AppCompatActivity {
             intent.putExtra("USER_ID", userId);
             startActivity(intent);
         });
+
+        if (rowExportTasks != null) {
+            rowExportTasks.setOnClickListener(v -> exportTasks());
+        }
 
         btnLogout.setOnClickListener(v -> showLogoutDialog());
 
@@ -109,6 +117,31 @@ public class ProfileActivity extends AppCompatActivity {
                 tvUserEmail.setText(user.getEmail());
             }
         }
+    }
+
+    private void exportTasks() {
+        if (userId == -1 || dbHelper == null) return;
+        List<Task> tasks = dbHelper.getAllTasksByUser(userId);
+        if (tasks == null || tasks.isEmpty()) {
+            ToastUtils.showToast(this, R.string.aucune_t_che_ajout_e_pour_le_moment);
+            return;
+        }
+
+        StringBuilder sb = new StringBuilder("=== StudentHub - Mes Tâches ===\n\n");
+        for (Task t : tasks) {
+            sb.append("• ").append(t.getTitle())
+              .append("\n  - Matière : ").append(t.getSubjectName() != null ? t.getSubjectName() : "N/A")
+              .append("\n  - Échéance : ").append(t.getDueDate() != null ? t.getDueDate() : "N/A")
+              .append("\n  - Statut : ").append(t.getStatus() != null ? t.getStatus() : "N/A")
+              .append("\n  - Priorité : ").append(t.getPriority() != null ? t.getPriority() : "N/A")
+              .append("\n\n");
+        }
+
+        Intent shareIntent = new Intent(Intent.ACTION_SEND);
+        shareIntent.setType("text/plain");
+        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "StudentHub - Export des tâches");
+        shareIntent.putExtra(Intent.EXTRA_TEXT, sb.toString());
+        startActivity(Intent.createChooser(shareIntent, "Partager via"));
     }
 
     private void showLogoutDialog() {

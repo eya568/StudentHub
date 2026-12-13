@@ -141,7 +141,14 @@ public class AddTask extends AppCompatActivity {
                     break;
                 }
             }
-            if (tilMatiere != null) tilMatiere.setVisibility(View.GONE);
+            if (tilMatiere != null) {
+                tilMatiere.setVisibility(View.VISIBLE);
+            }
+            if (spinnerMatiere != null) {
+                spinnerMatiere.setEnabled(false);
+                spinnerMatiere.setFocusable(false);
+                spinnerMatiere.setClickable(false);
+            }
         }
 
         if (etDueDate != null) {
@@ -153,6 +160,14 @@ public class AddTask extends AppCompatActivity {
         }
 
         BottomNavHelper.setup(this, userId, R.id.nav_home);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (userId != -1) {
+            BottomNavHelper.setup(this, userId, R.id.nav_home);
+        }
     }
 
     private void loadMatieres() {

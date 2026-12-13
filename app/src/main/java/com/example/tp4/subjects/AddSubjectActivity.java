@@ -12,8 +12,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.tp4.R;
-import com.example.tp4.model.User;
-import com.example.tp4.model.Task;
 import com.example.tp4.model.Matiere;
 import com.example.tp4.data.DatabaseHelper;
 import com.example.tp4.data.SessionManager;
@@ -61,8 +59,6 @@ public class AddSubjectActivity extends AppCompatActivity {
         BottomNavHelper.setup(this, userId, R.id.nav_home);
         isEditMode = getIntent().getBooleanExtra("EDIT_MODE", false);
 
-        BottomNavHelper.setup(this, userId, R.id.nav_home);
-
         if (isEditMode) {
             Matiere passedMatiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
             if (passedMatiere != null) {
@@ -101,6 +97,14 @@ public class AddSubjectActivity extends AppCompatActivity {
         btnAdd.setOnClickListener(v -> {
             validerEtEnregistrer();
         });
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (userId != -1) {
+            BottomNavHelper.setup(this, userId, R.id.nav_home);
+        }
     }
 
     private void validerEtEnregistrer() {
