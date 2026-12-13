@@ -1,12 +1,19 @@
-package com.example.tp4;
+package com.example.tp4.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.tp4.R;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.model.User;
+import com.example.tp4.settings.ProfileActivity;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class ChangePasswordActivity extends AppCompatActivity {
@@ -28,7 +35,6 @@ public class ChangePasswordActivity extends AppCompatActivity {
             SessionManager sessionManager = new SessionManager(this);
             userId = sessionManager.getUserId();
         }
-        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         Button btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {
@@ -55,7 +61,8 @@ public class ChangePasswordActivity extends AppCompatActivity {
 
         User user = dbHelper.getUserById(userId);
         if (user != null) {
-            String currentHashed = ValidationUtils.hashPassword(etCurrentPassword.getText().toString().trim());
+            String passText = etCurrentPassword.getText() != null ? etCurrentPassword.getText().toString().trim() : "";
+            String currentHashed = ValidationUtils.hashPassword(passText);
             if (!currentHashed.equals(user.getPassword())) {
                 ValidationUtils.setErrorOnField(etCurrentPassword, getString(R.string.mot_de_passe_actuel_incorrect));
                 ToastUtils.showToast(this, R.string.mot_de_passe_actuel_incorrect);
@@ -66,7 +73,7 @@ public class ChangePasswordActivity extends AppCompatActivity {
             }
         }
 
-        String newPass = etNewPassword.getText().toString().trim();
+        String newPass = etNewPassword.getText() != null ? etNewPassword.getText().toString().trim() : "";
         boolean updated = dbHelper.updatePassword(userId, newPass);
         if (updated) {
             Intent intent = new Intent(ChangePasswordActivity.this, ProfileActivity.class);

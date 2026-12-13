@@ -1,14 +1,22 @@
-package com.example.tp4;
+package com.example.tp4.auth;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.example.tp4.R;
+import com.example.tp4.home.HomeActivity;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class LoginActivity extends AppCompatActivity {
@@ -44,8 +52,8 @@ public class LoginActivity extends AppCompatActivity {
             if (ValidationUtils.checkRequiredField(passwordEditText, getString(R.string.veuillez_saisir_votre_mot_de_passe), this)) return;
             if (!ValidationUtils.isValidEmail(emailEditText, this)) return;
 
-            String email = emailEditText.getText().toString().trim();
-            String password = passwordEditText.getText().toString().trim();
+            String email = emailEditText.getText() != null ? emailEditText.getText().toString().trim() : "";
+            String password = passwordEditText.getText() != null ? passwordEditText.getText().toString().trim() : "";
 
             User user = dbHelper.checkUser(email, password);
             if (user != null) {

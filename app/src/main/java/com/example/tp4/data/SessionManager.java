@@ -1,5 +1,4 @@
-package com.example.tp4;
-
+package com.example.tp4.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -11,8 +10,8 @@ public class SessionManager {
     private static final String KEY_USER_ID = "userId";
     private static final String KEY_USER_PRENOM = "userPrenom";
 
-    private SharedPreferences prefs;
-    private SharedPreferences.Editor editor;
+    private final SharedPreferences prefs;
+    private final SharedPreferences.Editor editor;
 
     public SessionManager(Context context) {
         prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);

@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.tasks;
 
 import android.graphics.Paint;
 import android.view.LayoutInflater;
@@ -10,6 +10,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.tp4.R;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.settings;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -12,6 +12,14 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.example.tp4.R;
+import com.example.tp4.auth.ChangePasswordActivity;
+import com.example.tp4.auth.LoginActivity;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.model.User;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
 import com.google.android.material.button.MaterialButton;
 
 public class ProfileActivity extends AppCompatActivity {
@@ -35,7 +43,6 @@ public class ProfileActivity extends AppCompatActivity {
         if (userId == -1) {
             userId = sessionManager.getUserId();
         }
-        BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         tvUserName = findViewById(R.id.tvUserName);
         tvUserEmail = findViewById(R.id.tvUserEmail);
@@ -69,6 +76,7 @@ public class ProfileActivity extends AppCompatActivity {
         super.onResume();
         loadUserData();
         updateLanguageLabel();
+        BottomNavHelper.setup(this, userId, R.id.nav_profile);
         checkToastIntent();
     }
 

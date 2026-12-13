@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.tasks;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -13,6 +13,15 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.example.tp4.R;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
 import com.google.android.material.button.MaterialButton;
 
 public class TaskDetailsActivity extends AppCompatActivity {
@@ -118,43 +127,33 @@ public class TaskDetailsActivity extends AppCompatActivity {
             tvStatus.setBackgroundResource(R.drawable.bg_progress_blue);
             tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         } else {
-            tvStatus.setText(R.string.status_todo);
-            tvStatus.setBackgroundResource(R.drawable.bg_filter_pill_inactive);
+            tvStatus.setText(R.string.a_faire);
+            tvStatus.setBackgroundResource(R.drawable.bg_priority_normal);
             tvStatus.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         }
     }
 
-    private void updatePriorityChip(String rawPriority) {
-        if (rawPriority == null) rawPriority = "";
+    private void updatePriorityChip(String rawPrio) {
+        if (rawPrio == null) rawPrio = "";
 
-        if (rawPriority.equalsIgnoreCase("Élevée")
-                || rawPriority.equalsIgnoreCase("High")
-                || rawPriority.equalsIgnoreCase(getString(R.string.priority_high))) {
+        if (rawPrio.equalsIgnoreCase("Élevée")
+                || rawPrio.equalsIgnoreCase("High")
+                || rawPrio.equalsIgnoreCase(getString(R.string.priority_high))) {
             tvPriority.setText(R.string.priority_high);
             tvPriority.setBackgroundResource(R.drawable.bg_priority_high);
-            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
-        } else if (rawPriority.equalsIgnoreCase("Moyenne")
-                || rawPriority.equalsIgnoreCase("Medium")
-                || rawPriority.equalsIgnoreCase(getString(R.string.priority_medium))) {
+        } else if (rawPrio.equalsIgnoreCase("Moyenne")
+                || rawPrio.equalsIgnoreCase("Medium")
+                || rawPrio.equalsIgnoreCase(getString(R.string.priority_medium))) {
             tvPriority.setText(R.string.priority_medium);
             tvPriority.setBackgroundResource(R.drawable.bg_priority_medium);
-            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         } else {
-            tvPriority.setText(R.string.priority_normal);
+            tvPriority.setText(R.string.normale);
             tvPriority.setBackgroundResource(R.drawable.bg_priority_normal);
-            tvPriority.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
         }
     }
 
-    private void showPriorityChangeDialog() {
-        if (task == null) return;
-
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_priority, null);
-        MaterialButton btnNormal = dialogView.findViewById(R.id.btnPrioNormal);
-        MaterialButton btnMedium = dialogView.findViewById(R.id.btnPrioMedium);
-        MaterialButton btnHigh = dialogView.findViewById(R.id.btnPrioHigh);
-        MaterialButton btnCancel = dialogView.findViewById(R.id.btnPrioCancel);
-
+    private void showStatusChangeDialog() {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_status, null);
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setView(dialogView)
                 .create();
@@ -163,37 +162,79 @@ public class TaskDetailsActivity extends AppCompatActivity {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
 
-        View.OnClickListener listener = v -> {
-            String newPriority;
-            int id = v.getId();
-            if (id == R.id.btnPrioNormal) {
-                newPriority = "Normale";
-            } else if (id == R.id.btnPrioMedium) {
-                newPriority = "Moyenne";
-            } else {
-                newPriority = "Élevée";
-            }
+        dialogView.findViewById(R.id.btnStatusTodo).setOnClickListener(v -> {
+            updateTaskStatus(getString(R.string.status_todo));
+            dialog.dismiss();
+        });
+        dialogView.findViewById(R.id.btnStatusInProgress).setOnClickListener(v -> {
+            updateTaskStatus(getString(R.string.status_in_progress));
+            dialog.dismiss();
+        });
+        dialogView.findViewById(R.id.btnStatusDone).setOnClickListener(v -> {
+            updateTaskStatus(getString(R.string.status_done));
+            dialog.dismiss();
+        });
+        View cancelBtn = dialogView.findViewById(R.id.btnStatusCancel);
+        if (cancelBtn != null) {
+            cancelBtn.setOnClickListener(v -> dialog.dismiss());
+        }
 
-            task.setPriority(newPriority);
-            if (dbHelper.updateTask(task)) {
-                updatePriorityChip(newPriority);
+        dialog.show();
+    }
+
+    private void updateTaskStatus(String newStatus) {
+        if (task != null) {
+            task.setStatus(newStatus);
+            boolean ok = dbHelper.updateTask(task);
+            if (ok) {
                 ToastUtils.showToast(this, R.string.statut_mis_a_jour);
+                loadTaskDetails();
             } else {
                 ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
             }
-            dialog.dismiss();
-        };
+        }
+    }
 
-        btnNormal.setOnClickListener(listener);
-        btnMedium.setOnClickListener(listener);
-        btnHigh.setOnClickListener(listener);
-        btnCancel.setOnClickListener(v -> dialog.dismiss());
-
-        dialog.show();
+    private void showPriorityChangeDialog() {
+        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_priority, null);
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .create();
 
         if (dialog.getWindow() != null) {
-            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
-            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        dialogView.findViewById(R.id.btnPrioNormal).setOnClickListener(v -> {
+            updateTaskPriority(getString(R.string.normale));
+            dialog.dismiss();
+        });
+        dialogView.findViewById(R.id.btnPrioMedium).setOnClickListener(v -> {
+            updateTaskPriority(getString(R.string.priority_medium));
+            dialog.dismiss();
+        });
+        dialogView.findViewById(R.id.btnPrioHigh).setOnClickListener(v -> {
+            updateTaskPriority(getString(R.string.priority_high));
+            dialog.dismiss();
+        });
+        View cancelBtn = dialogView.findViewById(R.id.btnPrioCancel);
+        if (cancelBtn != null) {
+            cancelBtn.setOnClickListener(v -> dialog.dismiss());
+        }
+
+        dialog.show();
+    }
+
+    private void updateTaskPriority(String newPrio) {
+        if (task != null) {
+            task.setPriority(newPrio);
+            boolean ok = dbHelper.updateTask(task);
+            if (ok) {
+                ToastUtils.showToast(this, R.string.statut_mis_a_jour);
+                loadTaskDetails();
+            } else {
+                ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
+            }
         }
     }
 
@@ -224,63 +265,16 @@ public class TaskDetailsActivity extends AppCompatActivity {
             dialog.dismiss();
             if (dbHelper.deleteTask(task.getId())) {
                 ToastUtils.showToast(this, R.string.t_che_supprim_e_avec_succ_s);
+                Intent intent = new Intent(TaskDetailsActivity.this, TasksActivity.class);
+                intent.putExtra("USER_ID", userId);
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
                 finish();
             } else {
                 ToastUtils.showToast(this, R.string.erreur_lors_de_la_suppression);
             }
         });
 
-        btnCancel.setOnClickListener(v -> dialog.dismiss());
-
-        dialog.show();
-
-        if (dialog.getWindow() != null) {
-            int widthPx = (int) (getResources().getDisplayMetrics().density * 300);
-            dialog.getWindow().setLayout(widthPx, ViewGroup.LayoutParams.WRAP_CONTENT);
-        }
-    }
-
-    private void showStatusChangeDialog() {
-        if (task == null) return;
-
-        View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_select_status, null);
-        MaterialButton btnTodo = dialogView.findViewById(R.id.btnStatusTodo);
-        MaterialButton btnInProgress = dialogView.findViewById(R.id.btnStatusInProgress);
-        MaterialButton btnDone = dialogView.findViewById(R.id.btnStatusDone);
-        MaterialButton btnCancel = dialogView.findViewById(R.id.btnStatusCancel);
-
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(dialogView)
-                .create();
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-
-        View.OnClickListener listener = v -> {
-            String newStatus;
-            int id = v.getId();
-            if (id == R.id.btnStatusTodo) {
-                newStatus = "À faire";
-            } else if (id == R.id.btnStatusInProgress) {
-                newStatus = "En cours";
-            } else {
-                newStatus = "Terminée";
-            }
-
-            task.setStatus(newStatus);
-            if (dbHelper.updateTask(task)) {
-                updateStatusChip(newStatus);
-                ToastUtils.showToast(this, R.string.statut_mis_a_jour);
-            } else {
-                ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
-            }
-            dialog.dismiss();
-        };
-
-        btnTodo.setOnClickListener(listener);
-        btnInProgress.setOnClickListener(listener);
-        btnDone.setOnClickListener(listener);
         btnCancel.setOnClickListener(v -> dialog.dismiss());
 
         dialog.show();

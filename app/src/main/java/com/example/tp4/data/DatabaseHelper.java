@@ -1,10 +1,15 @@
-package com.example.tp4;
+package com.example.tp4.data;
 
 import android.content.ContentValues;
 import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.database.sqlite.SQLiteOpenHelper;
+
+import com.example.tp4.model.Matiere;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.User;
+import com.example.tp4.util.ValidationUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -146,6 +151,25 @@ public class DatabaseHelper extends SQLiteOpenHelper {
         SQLiteDatabase db = this.getReadableDatabase();
         Cursor cursor = db.query(TABLE_USERS, null, COLUMN_ID + "=?",
                 new String[]{String.valueOf(userId)}, null, null, null);
+        if (cursor != null && cursor.moveToFirst()) {
+            user = new User(
+                    cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_NOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PRENOM)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_EMAIL)),
+                    cursor.getString(cursor.getColumnIndexOrThrow(COLUMN_PASSWORD))
+            );
+            cursor.close();
+        }
+        db.close();
+        return user;
+    }
+
+    public User getUserByEmail(String email) {
+        User user = null;
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.query(TABLE_USERS, null, COLUMN_EMAIL + "=?",
+                new String[]{email}, null, null, null);
         if (cursor != null && cursor.moveToFirst()) {
             user = new User(
                     cursor.getInt(cursor.getColumnIndexOrThrow(COLUMN_ID)),

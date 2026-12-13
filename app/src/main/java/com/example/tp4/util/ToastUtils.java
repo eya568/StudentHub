@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.util;
 
 import android.app.Activity;
 import android.content.Context;
@@ -10,6 +10,8 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import com.example.tp4.R;
 
 public class ToastUtils {
 

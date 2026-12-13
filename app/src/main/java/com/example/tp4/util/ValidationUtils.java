@@ -1,10 +1,11 @@
-package com.example.tp4;
+package com.example.tp4.util;
 
 import android.content.Context;
 import android.util.Patterns;
 import android.view.ViewParent;
 import android.widget.EditText;
 
+import com.example.tp4.R;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 

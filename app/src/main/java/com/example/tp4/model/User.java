@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.model;
 
 public class User {
     private int id;

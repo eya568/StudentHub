@@ -4,6 +4,8 @@ import android.app.Application;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import com.example.tp4.data.DatabaseSeeder;
+
 public class App extends Application {
     @Override
     public void onCreate() {
@@ -17,5 +19,8 @@ public class App extends Application {
             LocaleListCompat locales = LocaleListCompat.forLanguageTags(savedLang);
             AppCompatDelegate.setApplicationLocales(locales);
         }
+
+        // Seed demo data if database is empty
+        DatabaseSeeder.seedIfEmpty(this);
     }
 }

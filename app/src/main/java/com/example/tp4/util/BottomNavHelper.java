@@ -1,9 +1,16 @@
-package com.example.tp4;
+package com.example.tp4.util;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.view.View;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+
+import com.example.tp4.R;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.home.HomeActivity;
+import com.example.tp4.settings.CalendarActivity;
+import com.example.tp4.settings.NotesActivity;
+import com.example.tp4.settings.ProfileActivity;
 
 public final class BottomNavHelper {
 

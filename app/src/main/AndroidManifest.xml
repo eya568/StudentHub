@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.TP4">
         <activity
-            android:name=".LoginActivity"
+            android:name=".auth.LoginActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustPan">
             <intent-filter>
@@ -23,55 +23,55 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".RegisterActivity"
+            android:name=".auth.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".HomeActivity"
+            android:name=".home.HomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".AddSubjectActivity"
+            android:name=".subjects.AddSubjectActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".SubjectsActivity"
+            android:name=".subjects.SubjectsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".SubjectDetailsActivity"
+            android:name=".subjects.SubjectDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".AddTask"
+            android:name=".tasks.AddTask"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".TasksActivity"
+            android:name=".tasks.TasksActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".TaskDetailsActivity"
+            android:name=".tasks.TaskDetailsActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".CalendarActivity"
+            android:name=".settings.CalendarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".NotesActivity"
+            android:name=".settings.NotesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".ProfileActivity"
+            android:name=".settings.ProfileActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".LanguageActivity"
+            android:name=".settings.LanguageActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
         <activity
-            android:name=".ChangePasswordActivity"
+            android:name=".auth.ChangePasswordActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustPan" />
     </application>

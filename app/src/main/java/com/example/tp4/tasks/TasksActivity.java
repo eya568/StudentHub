@@ -1,16 +1,27 @@
-package com.example.tp4;
+package com.example.tp4.tasks;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.tp4.R;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
+import com.example.tp4.auth.LoginActivity;
+import com.example.tp4.home.HomeActivity;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -121,41 +132,38 @@ public class TasksActivity extends AppCompatActivity {
         int white = ContextCompat.getColor(this, R.color.white);
 
         if (filterToutes != null) {
-            boolean isSel = FILTER_ALL.equals(currentFilter);
-            filterToutes.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
-            filterToutes.setTextColor(isSel ? white : primaryBrown);
+            boolean active = FILTER_ALL.equals(currentFilter);
+            filterToutes.setBackgroundResource(active ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterToutes.setTextColor(active ? white : primaryBrown);
         }
-
         if (filterAFaire != null) {
-            boolean isSel = FILTER_TODO.equals(currentFilter);
-            filterAFaire.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
-            filterAFaire.setTextColor(isSel ? white : primaryBrown);
+            boolean active = FILTER_TODO.equals(currentFilter);
+            filterAFaire.setBackgroundResource(active ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterAFaire.setTextColor(active ? white : primaryBrown);
         }
-
         if (filterEnCours != null) {
-            boolean isSel = FILTER_IN_PROGRESS.equals(currentFilter);
-            filterEnCours.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
-            filterEnCours.setTextColor(isSel ? white : primaryBrown);
+            boolean active = FILTER_IN_PROGRESS.equals(currentFilter);
+            filterEnCours.setBackgroundResource(active ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterEnCours.setTextColor(active ? white : primaryBrown);
         }
-
         if (filterTerminees != null) {
-            boolean isSel = FILTER_DONE.equals(currentFilter);
-            filterTerminees.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
-            filterTerminees.setTextColor(isSel ? white : primaryBrown);
+            boolean active = FILTER_DONE.equals(currentFilter);
+            filterTerminees.setBackgroundResource(active ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
+            filterTerminees.setTextColor(active ? white : primaryBrown);
         }
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        checkToastIntent();
     }
 
     @Override
     protected void onResume() {
         super.onResume();
         loadTasks();
+        checkToastIntent();
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
         checkToastIntent();
     }
 
@@ -168,42 +176,49 @@ public class TasksActivity extends AppCompatActivity {
     }
 
     private void loadTasks() {
-        List<Task> allTasks = dbHelper.getAllTasksByUser(userId);
+        List<Task> allTasks = dbHelper.getTasksWithSubjectByUser(userId);
         if (allTasks == null) {
             allTasks = Collections.emptyList();
         }
 
-        int totalCount = allTasks.size();
-        if (tvSubtitle != null) {
-            tvSubtitle.setText(getString(R.string.tasks_subtitle_format, totalCount));
-        }
-        if (filterToutes != null) {
-            filterToutes.setText(getString(R.string.toutes_count_format, totalCount));
-        }
+        List<Task> filteredTasks = new ArrayList<>();
+        int todoCount = 0;
+        int inProgressCount = 0;
+        int doneCount = 0;
 
-        List<Task> filteredList = new ArrayList<>();
         for (Task t : allTasks) {
-            boolean isDone = t.isCompleted();
-            boolean isInProgress = t.isInProgress();
+            if (t.isCompleted()) {
+                doneCount++;
+            } else if (t.isInProgress()) {
+                inProgressCount++;
+            } else {
+                todoCount++;
+            }
 
-            if (FILTER_ALL.equals(currentFilter)) {
-                filteredList.add(t);
-            } else if (FILTER_TODO.equals(currentFilter) && !isDone && !isInProgress) {
-                filteredList.add(t);
-            } else if (FILTER_IN_PROGRESS.equals(currentFilter) && isInProgress) {
-                filteredList.add(t);
-            } else if (FILTER_DONE.equals(currentFilter) && isDone) {
-                filteredList.add(t);
+            if (FILTER_TODO.equals(currentFilter)) {
+                if (!t.isCompleted() && !t.isInProgress()) filteredTasks.add(t);
+            } else if (FILTER_IN_PROGRESS.equals(currentFilter)) {
+                if (t.isInProgress()) filteredTasks.add(t);
+            } else if (FILTER_DONE.equals(currentFilter)) {
+                if (t.isCompleted()) filteredTasks.add(t);
+            } else {
+                filteredTasks.add(t);
             }
         }
 
-        if (tvEmptyMessage != null) {
-            tvEmptyMessage.setVisibility(filteredList.isEmpty() ? View.VISIBLE : View.GONE);
-        }
-        if (recyclerView != null) {
-            recyclerView.setVisibility(filteredList.isEmpty() ? View.GONE : View.VISIBLE);
+        updatePillCounts(allTasks.size(), todoCount, inProgressCount, doneCount);
 
-            TaskAdapter adapter = new TaskAdapter(filteredList, task -> {
+        if (tvSubtitle != null) {
+            tvSubtitle.setText(getString(R.string.tasks_subtitle_format, allTasks.size()));
+        }
+
+        if (tvEmptyMessage != null) {
+            tvEmptyMessage.setVisibility(filteredTasks.isEmpty() ? View.VISIBLE : View.GONE);
+        }
+
+        if (recyclerView != null) {
+            recyclerView.setVisibility(filteredTasks.isEmpty() ? View.GONE : View.VISIBLE);
+            TaskAdapter adapter = new TaskAdapter(filteredTasks, task -> {
                 Intent intent = new Intent(TasksActivity.this, TaskDetailsActivity.class);
                 intent.putExtra("USER_ID", userId);
                 intent.putExtra("TASK_ID", task.getId());
@@ -211,10 +226,19 @@ public class TasksActivity extends AppCompatActivity {
             });
             adapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
-                ToastUtils.showToast(TasksActivity.this, isCompleted ? getString(R.string.status_done) : getString(R.string.status_todo));
+                ToastUtils.showToast(TasksActivity.this,
+                        isCompleted ? getString(R.string.status_done) : getString(R.string.status_todo));
+                loadTasks();
             });
             recyclerView.setAdapter(adapter);
         }
+    }
+
+    private void updatePillCounts(int total, int todo, int inProgress, int done) {
+        if (filterToutes != null) filterToutes.setText(getString(R.string.toutes_count_format, total));
+        if (filterAFaire != null) filterAFaire.setText(getString(R.string.faire) + " · " + todo);
+        if (filterEnCours != null) filterEnCours.setText(getString(R.string.en_cours) + " · " + inProgress);
+        if (filterTerminees != null) filterTerminees.setText(getString(R.string.termine) + " · " + done);
     }
 
     private void goToLogin() {

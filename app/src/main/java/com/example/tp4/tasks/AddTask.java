@@ -1,7 +1,8 @@
-package com.example.tp4;
+package com.example.tp4.tasks;
 
-import android.content.Intent;
 import android.app.DatePickerDialog;
+import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -10,12 +11,21 @@ import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
+import com.example.tp4.R;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
+import com.example.tp4.subjects.SubjectDetailsActivity;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.MaterialAutoCompleteTextView;
 import com.google.android.material.textfield.TextInputEditText;
@@ -24,6 +34,7 @@ import com.google.android.material.textfield.TextInputLayout;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Locale;
 
 public class AddTask extends AppCompatActivity {
 
@@ -122,177 +133,113 @@ public class AddTask extends AppCompatActivity {
                 }
                 btnSaveTask.setText(R.string.modifier);
             }
-        } else {
-            if (tvTitleHeader != null) tvTitleHeader.setText(R.string.nouvelle_t_che);
-            btnSaveTask.setText(R.string.enregistrer);
-        }
-
-        etDueDate.setOnClickListener(v -> showDatePicker());
-
-        btnSaveTask.setOnClickListener(v -> saveTask());
-        BottomNavHelper.setup(this, userId, R.id.nav_home);
-    }
-
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        int subjectIdFromIntent = getIntent().getIntExtra("SUBJECT_ID", -1);
-        if (subjectIdFromIntent == -1) {
-            subjectIdFromIntent = getIntent().getIntExtra("MATIERE_ID", -1);
-        }
-        String origin = getIntent().getStringExtra("ORIGIN");
-        isFromSubjectDetails = "SUBJECT_DETAILS".equals(origin) || (subjectIdFromIntent != -1 && !isEditMode);
-        if (isFromSubjectDetails) {
-            lockedSubjectId = subjectIdFromIntent;
-        }
-        userId = getIntent().getIntExtra("USER_ID", userId);
-        loadMatieres();
-    }
-
-    private void setupSegmentedControls() {
-        btnPrioNormale.setOnClickListener(v -> {
-            selectedPriority = "Normale";
-            updatePriorityUI();
-        });
-        if (btnPrioMoyenne != null) {
-            btnPrioMoyenne.setOnClickListener(v -> {
-                selectedPriority = "Moyenne";
-                updatePriorityUI();
-            });
-        }
-        btnPrioElevee.setOnClickListener(v -> {
-            selectedPriority = "Élevée";
-            updatePriorityUI();
-        });
-
-        btnStatutAFaire.setOnClickListener(v -> {
-            selectedStatus = "À faire";
-            updateStatusUI();
-        });
-        btnStatutEnCours.setOnClickListener(v -> {
-            selectedStatus = "En cours";
-            updateStatusUI();
-        });
-        btnStatutTerminee.setOnClickListener(v -> {
-            selectedStatus = "Terminée";
-            updateStatusUI();
-        });
-    }
-
-    private void updatePriorityUI() {
-        int activeColor = ContextCompat.getColor(this, R.color.segment_text_active);
-        int inactiveColor = ContextCompat.getColor(this, R.color.segment_text_inactive);
-        int activeBg = R.drawable.bg_segment_active;
-
-        btnPrioNormale.setBackground(null);
-        btnPrioNormale.setTextColor(inactiveColor);
-        if (btnPrioMoyenne != null) {
-            btnPrioMoyenne.setBackground(null);
-            btnPrioMoyenne.setTextColor(inactiveColor);
-        }
-        btnPrioElevee.setBackground(null);
-        btnPrioElevee.setTextColor(inactiveColor);
-
-        if ("Moyenne".equalsIgnoreCase(selectedPriority) || "Medium".equalsIgnoreCase(selectedPriority)) {
-            if (btnPrioMoyenne != null) {
-                btnPrioMoyenne.setBackgroundResource(activeBg);
-                btnPrioMoyenne.setTextColor(activeColor);
+        } else if (isFromSubjectDetails && lockedSubjectId != -1) {
+            selectedSubjectId = lockedSubjectId;
+            for (Matiere m : matieres) {
+                if (m.getId() == lockedSubjectId) {
+                    spinnerMatiere.setText(m.getNom(), false);
+                    break;
+                }
             }
-        } else if ("Élevée".equalsIgnoreCase(selectedPriority) || "High".equalsIgnoreCase(selectedPriority)) {
-            btnPrioElevee.setBackgroundResource(activeBg);
-            btnPrioElevee.setTextColor(activeColor);
-        } else {
-            btnPrioNormale.setBackgroundResource(activeBg);
-            btnPrioNormale.setTextColor(activeColor);
+            if (tilMatiere != null) tilMatiere.setVisibility(View.GONE);
         }
-    }
 
-    private void updateStatusUI() {
-        int activeColor = ContextCompat.getColor(this, R.color.segment_text_active);
-        int inactiveColor = ContextCompat.getColor(this, R.color.segment_text_inactive);
-        int activeBg = R.drawable.bg_segment_active;
-
-        btnStatutAFaire.setBackground(null);
-        btnStatutAFaire.setTextColor(inactiveColor);
-        btnStatutEnCours.setBackground(null);
-        btnStatutEnCours.setTextColor(inactiveColor);
-        btnStatutTerminee.setBackground(null);
-        btnStatutTerminee.setTextColor(inactiveColor);
-
-        if ("À faire".equals(selectedStatus)) {
-            btnStatutAFaire.setBackgroundResource(activeBg);
-            btnStatutAFaire.setTextColor(activeColor);
-        } else if ("En cours".equals(selectedStatus)) {
-            btnStatutEnCours.setBackgroundResource(activeBg);
-            btnStatutEnCours.setTextColor(activeColor);
-        } else if ("Terminée".equals(selectedStatus)) {
-            btnStatutTerminee.setBackgroundResource(activeBg);
-            btnStatutTerminee.setTextColor(activeColor);
+        if (etDueDate != null) {
+            etDueDate.setOnClickListener(v -> showDatePicker());
         }
+
+        if (btnSaveTask != null) {
+            btnSaveTask.setOnClickListener(v -> saveTask());
+        }
+
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
     }
 
     private void loadMatieres() {
         matieres = dbHelper.getAllMatieresByUser(userId);
+        if (matieres == null) matieres = new ArrayList<>();
 
-        if (matieres.isEmpty()) {
-            Toast.makeText(this, R.string.aucune_matiere_ajoutez_en_d_abord, Toast.LENGTH_LONG).show();
-            btnSaveTask.setEnabled(false);
-            return;
+        List<String> names = new ArrayList<>();
+        for (Matiere m : matieres) {
+            names.add(m.getNom());
         }
 
-        if (isFromSubjectDetails && lockedSubjectId != -1) {
-            selectedSubjectId = lockedSubjectId;
-            String lockedName = "";
-            for (Matiere m : matieres) {
-                if (m.getId() == lockedSubjectId) {
-                    lockedName = m.getNom();
-                    break;
-                }
-            }
-            spinnerMatiere.setAdapter(null);
-            spinnerMatiere.setText(lockedName, false);
-            spinnerMatiere.setEnabled(true);
-            spinnerMatiere.setInputType(0);
-            spinnerMatiere.setFocusable(false);
-            spinnerMatiere.setFocusableInTouchMode(false);
-            spinnerMatiere.setClickable(false);
-            spinnerMatiere.setLongClickable(false);
-            spinnerMatiere.setKeyListener(null);
-            spinnerMatiere.setTextColor(ContextCompat.getColor(this, R.color.primary_brown));
-            if (tilMatiere != null) {
-                tilMatiere.setEnabled(true);
-                tilMatiere.setEndIconMode(TextInputLayout.END_ICON_NONE);
-            }
-        } else {
-            List<String> noms = new ArrayList<>();
-            for (Matiere m : matieres) {
-                noms.add(m.getNom());
-            }
-
-            ArrayAdapter<String> adapter = new ArrayAdapter<>(this, R.layout.item_dropdown, noms);
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, names);
+        if (spinnerMatiere != null) {
             spinnerMatiere.setAdapter(adapter);
-            spinnerMatiere.setEnabled(true);
-
             spinnerMatiere.setOnItemClickListener((parent, view, position, id) -> {
-                selectedSubjectId = matieres.get(position).getId();
-                ValidationUtils.clearErrorOnField(spinnerMatiere);
-            });
-
-            int preselectedSubjectId = getIntent().getIntExtra("SUBJECT_ID", -1);
-            if (preselectedSubjectId == -1) {
-                preselectedSubjectId = getIntent().getIntExtra("MATIERE_ID", -1);
-            }
-
-            if (preselectedSubjectId != -1) {
+                String selectedName = (String) parent.getItemAtPosition(position);
                 for (Matiere m : matieres) {
-                    if (m.getId() == preselectedSubjectId) {
+                    if (m.getNom().equals(selectedName)) {
                         selectedSubjectId = m.getId();
-                        spinnerMatiere.setText(m.getNom(), false);
                         break;
                     }
                 }
-            }
+                ValidationUtils.clearErrorOnField(spinnerMatiere);
+            });
+        }
+    }
+
+    private void setupSegmentedControls() {
+        if (btnPrioNormale != null) {
+            btnPrioNormale.setOnClickListener(v -> {
+                selectedPriority = getString(R.string.normale);
+                updatePriorityUI();
+            });
+        }
+        if (btnPrioMoyenne != null) {
+            btnPrioMoyenne.setOnClickListener(v -> {
+                selectedPriority = getString(R.string.priority_medium);
+                updatePriorityUI();
+            });
+        }
+        if (btnPrioElevee != null) {
+            btnPrioElevee.setOnClickListener(v -> {
+                selectedPriority = getString(R.string.priority_high);
+                updatePriorityUI();
+            });
+        }
+
+        if (btnStatutAFaire != null) {
+            btnStatutAFaire.setOnClickListener(v -> {
+                selectedStatus = getString(R.string.status_todo);
+                updateStatusUI();
+            });
+        }
+        if (btnStatutEnCours != null) {
+            btnStatutEnCours.setOnClickListener(v -> {
+                selectedStatus = getString(R.string.status_in_progress);
+                updateStatusUI();
+            });
+        }
+        if (btnStatutTerminee != null) {
+            btnStatutTerminee.setOnClickListener(v -> {
+                selectedStatus = getString(R.string.status_done);
+                updateStatusUI();
+            });
+        }
+    }
+
+    private void updatePriorityUI() {
+        setSegmentActive(btnPrioNormale, selectedPriority.equals(getString(R.string.normale)));
+        setSegmentActive(btnPrioMoyenne, selectedPriority.equals(getString(R.string.priority_medium)));
+        setSegmentActive(btnPrioElevee, selectedPriority.equals(getString(R.string.priority_high)));
+    }
+
+    private void updateStatusUI() {
+        setSegmentActive(btnStatutAFaire, selectedStatus.equals(getString(R.string.status_todo)));
+        setSegmentActive(btnStatutEnCours, selectedStatus.equals(getString(R.string.status_in_progress)));
+        setSegmentActive(btnStatutTerminee, selectedStatus.equals(getString(R.string.status_done)));
+    }
+
+    private void setSegmentActive(TextView view, boolean active) {
+        if (view == null) return;
+        if (active) {
+            view.setBackgroundResource(R.drawable.bg_segment_active);
+            view.setTextColor(ContextCompat.getColor(this, R.color.segment_text_active));
+        } else {
+            view.setBackgroundColor(Color.TRANSPARENT);
+            view.setTextColor(ContextCompat.getColor(this, R.color.segment_text_inactive));
         }
     }
 
@@ -301,7 +248,7 @@ public class AddTask extends AppCompatActivity {
         DatePickerDialog dialog = new DatePickerDialog(
                 this,
                 (view, year, month, dayOfMonth) -> {
-                    String date = String.format("%04d-%02d-%02d", year, month + 1, dayOfMonth);
+                    String date = String.format(Locale.getDefault(), "%04d-%02d-%02d", year, month + 1, dayOfMonth);
                     etDueDate.setText(date);
                     ValidationUtils.clearErrorOnField(etDueDate);
                 },
@@ -331,7 +278,6 @@ public class AddTask extends AppCompatActivity {
         if (selectedSubjectId == -1) {
             ValidationUtils.setErrorOnField(spinnerMatiere, getString(R.string.choisissez_une_mati_re));
             spinnerMatiere.requestFocus();
-            ToastUtils.showToast(this, R.string.choisissez_une_mati_re);
             return;
         } else {
             ValidationUtils.clearErrorOnField(spinnerMatiere);
@@ -345,54 +291,56 @@ public class AddTask extends AppCompatActivity {
             ValidationUtils.clearErrorOnField(etDueDate);
         }
 
-        Task task = new Task(
-                isEditMode ? taskId : 0,
-                title,
-                description,
-                dueDate,
-                selectedPriority,
-                selectedStatus, 
-                selectedSubjectId,
-                userId
-        );
+        if (!ValidationUtils.isTextLengthValid(etTitle, 50, this)) return;
+        if (!ValidationUtils.isTextLengthValid(etDescription, 300, this)) return;
 
-        if (isEditMode) {
+        if (isEditMode && existingTask != null) {
+            existingTask.setTitle(title);
+            existingTask.setDescription(description);
+            existingTask.setDueDate(dueDate);
+            existingTask.setPriority(selectedPriority);
+            existingTask.setStatus(selectedStatus);
+            existingTask.setSubjectId(selectedSubjectId);
+
             showModifyConfirmationDialog(() -> {
-                boolean ok = dbHelper.updateTask(task);
+                boolean ok = dbHelper.updateTask(existingTask);
                 if (ok) {
-                    redirectAfterSave(getString(R.string.la_t_che_a_t_modifi_e_avec_succ_s));
+                    Intent intent;
+                    if (isFromSubjectDetails) {
+                        intent = new Intent(AddTask.this, SubjectDetailsActivity.class);
+                        intent.putExtra("MATIERE_ID", selectedSubjectId);
+                    } else {
+                        intent = new Intent(AddTask.this, TasksActivity.class);
+                    }
+                    intent.putExtra("USER_ID", userId);
+                    intent.putExtra("TOAST_MESSAGE", getString(R.string.la_t_che_a_t_modifi_e_avec_succ_s));
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    startActivity(intent);
+                    finish();
                 } else {
-                    ToastUtils.showToast(this, R.string.erreur_lors_de_la_modification);
+                    ToastUtils.showToast(AddTask.this, R.string.erreur_lors_de_la_modification);
                 }
             });
         } else {
-            boolean ok = dbHelper.addTask(task);
+            Task newTask = new Task(0, title, description, dueDate, selectedPriority, selectedStatus, selectedSubjectId, userId);
+            boolean ok = dbHelper.addTask(newTask);
             if (ok) {
-                redirectAfterSave(getString(R.string.t_che_enregistr_e));
+                Intent intent;
+                if (isFromSubjectDetails) {
+                    intent = new Intent(AddTask.this, SubjectDetailsActivity.class);
+                    intent.putExtra("MATIERE_ID", selectedSubjectId);
+                } else {
+                    intent = new Intent(AddTask.this, TasksActivity.class);
+                }
+                intent.putExtra("USER_ID", userId);
+                intent.putExtra("TOAST_MESSAGE", getString(R.string.t_che_enregistr_e));
+                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
             } else {
-                ToastUtils.showToast(this, R.string.erreur_lors_de_l_enregistrement);
+                ToastUtils.showToast(AddTask.this, R.string.erreur_lors_de_l_enregistrement);
             }
         }
-    }
-
-    private void redirectAfterSave(String toastMsg) {
-        Intent intent;
-        if (isFromSubjectDetails && lockedSubjectId != -1) {
-            Matiere subject = dbHelper.getMatiereById(lockedSubjectId);
-            intent = new Intent(AddTask.this, SubjectDetailsActivity.class);
-            if (subject != null) {
-                intent.putExtra("MATIERE", subject);
-            }
-            intent.putExtra("MATIERE_ID", lockedSubjectId);
-            intent.putExtra("USER_ID", userId);
-        } else {
-            intent = new Intent(AddTask.this, TasksActivity.class);
-            intent.putExtra("USER_ID", userId);
-        }
-        intent.putExtra("TOAST_MESSAGE", toastMsg);
-        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-        startActivity(intent);
-        finish();
     }
 
     private void showModifyConfirmationDialog(Runnable onConfirm) {

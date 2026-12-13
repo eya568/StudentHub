@@ -1,4 +1,4 @@
-package com.example.tp4;
+package com.example.tp4.home;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -11,6 +11,21 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.example.tp4.R;
+import com.example.tp4.model.User;
+import com.example.tp4.model.Task;
+import com.example.tp4.model.Matiere;
+import com.example.tp4.data.DatabaseHelper;
+import com.example.tp4.data.SessionManager;
+import com.example.tp4.util.BottomNavHelper;
+import com.example.tp4.util.ToastUtils;
+import com.example.tp4.util.ValidationUtils;
+import com.example.tp4.auth.LoginActivity;
+import com.example.tp4.subjects.SubjectsActivity;
+import com.example.tp4.tasks.TaskDetailsActivity;
+import com.example.tp4.tasks.TasksActivity;
+import com.example.tp4.tasks.UpcomingEventsAdapter;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -133,6 +148,7 @@ public class HomeActivity extends AppCompatActivity {
         super.onResume();
         loadCounts();
         loadUpcomingEvents();
+        BottomNavHelper.setup(this, userId, R.id.nav_home);
         checkToastIntent();
     }
 
