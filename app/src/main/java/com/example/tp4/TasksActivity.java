@@ -18,6 +18,11 @@ import java.util.List;
 
 public class TasksActivity extends AppCompatActivity {
 
+    private static final String FILTER_ALL = "ALL";
+    private static final String FILTER_TODO = "TODO";
+    private static final String FILTER_IN_PROGRESS = "IN_PROGRESS";
+    private static final String FILTER_DONE = "DONE";
+
     private RecyclerView recyclerView;
     private TextView tvEmptyMessage, tvSubtitle, filterToutes, filterAFaire, filterEnCours, filterTerminees;
     private Button btnGoToAddTask, btnBack;
@@ -25,7 +30,7 @@ public class TasksActivity extends AppCompatActivity {
     private DatabaseHelper dbHelper;
     private SessionManager sessionManager;
     private int userId = -1;
-    private String currentFilter = "ALL"; // ALL, TODO, IN_PROGRESS, DONE
+    private String currentFilter = FILTER_ALL;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -83,28 +88,28 @@ public class TasksActivity extends AppCompatActivity {
     private void setupFilterListeners() {
         if (filterToutes != null) {
             filterToutes.setOnClickListener(v -> {
-                currentFilter = "ALL";
+                currentFilter = FILTER_ALL;
                 updateFilterPillUi();
                 loadTasks();
             });
         }
         if (filterAFaire != null) {
             filterAFaire.setOnClickListener(v -> {
-                currentFilter = "TODO";
+                currentFilter = FILTER_TODO;
                 updateFilterPillUi();
                 loadTasks();
             });
         }
         if (filterEnCours != null) {
             filterEnCours.setOnClickListener(v -> {
-                currentFilter = "IN_PROGRESS";
+                currentFilter = FILTER_IN_PROGRESS;
                 updateFilterPillUi();
                 loadTasks();
             });
         }
         if (filterTerminees != null) {
             filterTerminees.setOnClickListener(v -> {
-                currentFilter = "DONE";
+                currentFilter = FILTER_DONE;
                 updateFilterPillUi();
                 loadTasks();
             });
@@ -116,25 +121,25 @@ public class TasksActivity extends AppCompatActivity {
         int white = ContextCompat.getColor(this, R.color.white);
 
         if (filterToutes != null) {
-            boolean isSel = "ALL".equals(currentFilter);
+            boolean isSel = FILTER_ALL.equals(currentFilter);
             filterToutes.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
             filterToutes.setTextColor(isSel ? white : primaryBrown);
         }
 
         if (filterAFaire != null) {
-            boolean isSel = "TODO".equals(currentFilter);
+            boolean isSel = FILTER_TODO.equals(currentFilter);
             filterAFaire.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
             filterAFaire.setTextColor(isSel ? white : primaryBrown);
         }
 
         if (filterEnCours != null) {
-            boolean isSel = "IN_PROGRESS".equals(currentFilter);
+            boolean isSel = FILTER_IN_PROGRESS.equals(currentFilter);
             filterEnCours.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
             filterEnCours.setTextColor(isSel ? white : primaryBrown);
         }
 
         if (filterTerminees != null) {
-            boolean isSel = "DONE".equals(currentFilter);
+            boolean isSel = FILTER_DONE.equals(currentFilter);
             filterTerminees.setBackgroundResource(isSel ? R.drawable.bg_filter_pill_active : R.drawable.bg_filter_pill_inactive);
             filterTerminees.setTextColor(isSel ? white : primaryBrown);
         }
@@ -178,16 +183,16 @@ public class TasksActivity extends AppCompatActivity {
 
         List<Task> filteredList = new ArrayList<>();
         for (Task t : allTasks) {
-            boolean isDone = "Terminée".equalsIgnoreCase(t.getStatus()) || "Completed".equalsIgnoreCase(t.getStatus()) || "Done".equalsIgnoreCase(t.getStatus());
-            boolean isInProgress = "En cours".equalsIgnoreCase(t.getStatus()) || "In progress".equalsIgnoreCase(t.getStatus());
+            boolean isDone = t.isCompleted();
+            boolean isInProgress = t.isInProgress();
 
-            if ("ALL".equals(currentFilter)) {
+            if (FILTER_ALL.equals(currentFilter)) {
                 filteredList.add(t);
-            } else if ("TODO".equals(currentFilter) && !isDone && !isInProgress) {
+            } else if (FILTER_TODO.equals(currentFilter) && !isDone && !isInProgress) {
                 filteredList.add(t);
-            } else if ("IN_PROGRESS".equals(currentFilter) && isInProgress) {
+            } else if (FILTER_IN_PROGRESS.equals(currentFilter) && isInProgress) {
                 filteredList.add(t);
-            } else if ("DONE".equals(currentFilter) && isDone) {
+            } else if (FILTER_DONE.equals(currentFilter) && isDone) {
                 filteredList.add(t);
             }
         }
@@ -206,7 +211,7 @@ public class TasksActivity extends AppCompatActivity {
             });
             adapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
-                ToastUtils.showToast(TasksActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire");
+                ToastUtils.showToast(TasksActivity.this, isCompleted ? getString(R.string.status_done) : getString(R.string.status_todo));
             });
             recyclerView.setAdapter(adapter);
         }

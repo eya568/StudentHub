@@ -207,7 +207,7 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         tvKicker.setText(R.string.dialog_kicker);
         tvTitle.setText(R.string.dialog_title_delete);
-        tvMessage.setText("Voulez-vous vraiment supprimer « " + task.getTitle() + " » ?\n\nCette action est irréversible.");
+        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_tache, task.getTitle()) + "\n\n" + getString(R.string.action_irreversible));
         btnConfirm.setText(R.string.btn_oui);
         btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
         btnCancel.setText(R.string.btn_non);

@@ -55,4 +55,18 @@ public class Task implements Serializable {
     public void setUserId(int userId) { this.userId = userId; }
     public void setSubjectName(String subjectName) { this.subjectName = subjectName; }
 
+    public boolean isCompleted() {
+        if (status == null) return false;
+        return status.equalsIgnoreCase("Terminée")
+                || status.equalsIgnoreCase("Done")
+                || status.equalsIgnoreCase("Completed")
+                || status.equalsIgnoreCase("DONE");
+    }
+
+    public boolean isInProgress() {
+        if (status == null) return false;
+        return status.equalsIgnoreCase("En cours")
+                || status.equalsIgnoreCase("In progress")
+                || status.equalsIgnoreCase("IN_PROGRESS");
+    }
 }

@@ -216,7 +216,6 @@
     <string name="a_propos">About</string>
     <string name="enseignante">Teacher</string>
     <string name="taches_liees">Linked tasks</string>
-    <string name="semestre_1">Semester 1</string>
 
     <string name="details_label">Details</string>
     <string name="motivation_title">One small step is enough.</string>
@@ -270,4 +269,7 @@
     <string name="langue_enregistree_avec_succes">Language saved successfully.</string>
     <string name="langue_actuelle">Current language</string>
     <string name="deconnexion_reussie">Logged out successfully.</string>
+    <string name="erreur_matiere_introuvable">Error: Subject not found</string>
+    <string name="action_irreversible">This action is irreversible.</string>
+    <string name="voulez_vous_vraiment_supprimer_tache">Do you really want to delete "%s"?</string>
 </resources>

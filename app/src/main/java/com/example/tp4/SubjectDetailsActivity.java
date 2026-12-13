@@ -27,7 +27,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     DatabaseHelper dbHelper;
     Matiere matiere;
     TaskAdapter taskAdapter;
-    int userId = -1; 
+    int userId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,9 +48,14 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         dbHelper = new DatabaseHelper(this);
 
         matiere = (Matiere) getIntent().getSerializableExtra("MATIERE");
+        int extraMatId = getIntent().getIntExtra("MATIERE_ID", -1);
+
+        if (matiere == null && extraMatId != -1) {
+            matiere = dbHelper.getMatiereById(extraMatId);
+        }
 
         if (matiere == null) {
-            Toast.makeText(this, "Erreur: Matière introuvable", Toast.LENGTH_SHORT).show();
+            ToastUtils.showToast(this, R.string.erreur_matiere_introuvable);
             finish();
             return;
         }
@@ -67,12 +72,13 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         BottomNavHelper.setup(this, userId, R.id.nav_home);
 
         tvName.setText(matiere.getNom());
-        tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
+        tvCode.setText(matiere.getCode());
         tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
         tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
                 ? matiere.getDescription() : getString(R.string.aucune_description));
 
         loadLinkedTasks();
+        checkToastIntent();
 
         btnEdit.setOnClickListener(v -> {
             Intent intent = new Intent(SubjectDetailsActivity.this, AddSubjectActivity.class);
@@ -93,9 +99,29 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             btnAddLinkedTask.setOnClickListener(v -> {
                 Intent intent = new Intent(SubjectDetailsActivity.this, AddTask.class);
                 intent.putExtra("USER_ID", userId);
+                intent.putExtra("SUBJECT_ID", matiere.getId());
                 intent.putExtra("MATIERE_ID", matiere.getId());
+                intent.putExtra("ORIGIN", "SUBJECT_DETAILS");
                 startActivity(intent);
             });
+        }
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        checkToastIntent();
+        if (matiere != null) {
+            loadLinkedTasks();
+        }
+    }
+
+    private void checkToastIntent() {
+        if (getIntent() != null && getIntent().hasExtra("TOAST_MESSAGE")) {
+            String msg = getIntent().getStringExtra("TOAST_MESSAGE");
+            getIntent().removeExtra("TOAST_MESSAGE");
+            ToastUtils.showToast(this, msg);
         }
     }
 
@@ -112,7 +138,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             });
             taskAdapter.setOnTaskStatusChangedListener((task, isCompleted) -> {
                 dbHelper.updateTask(task);
-                ToastUtils.showToast(SubjectDetailsActivity.this, isCompleted ? "Tâche marquée comme terminée" : "Tâche marquée comme à faire");
+                ToastUtils.showToast(SubjectDetailsActivity.this, isCompleted ? getString(R.string.status_done) : getString(R.string.status_todo));
             });
             recyclerViewTasks.setAdapter(taskAdapter);
             recyclerViewTasks.setVisibility(View.VISIBLE);
@@ -129,13 +155,14 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             if (refreshed != null) {
                 matiere = refreshed;
                 tvName.setText(matiere.getNom());
-                tvCode.setText(matiere.getCode() + "  ·  Semestre 1");
+                tvCode.setText(matiere.getCode());
                 tvTeacher.setText(matiere.getEnseignant() != null ? matiere.getEnseignant() : getString(R.string.non_renseign));
                 tvDescription.setText(matiere.getDescription() != null && !matiere.getDescription().isEmpty()
                         ? matiere.getDescription() : getString(R.string.aucune_description));
             }
             loadLinkedTasks();
         }
+        checkToastIntent();
     }
 
     private void showDeleteDialog() {
@@ -148,7 +175,7 @@ public class SubjectDetailsActivity extends AppCompatActivity {
 
         tvKicker.setText(R.string.dialog_kicker);
         tvTitle.setText(R.string.dialog_title_delete);
-        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_matiere, matiere.getNom()) + "\n\nCette action est irréversible.");
+        tvMessage.setText(getString(R.string.voulez_vous_vraiment_supprimer_matiere, matiere.getNom()) + "\n\n" + getString(R.string.action_irreversible));
         btnConfirm.setText(R.string.btn_oui);
         btnConfirm.setBackgroundTintList(ContextCompat.getColorStateList(this, R.color.color_delete));
         btnCancel.setText(R.string.btn_non);

@@ -214,7 +214,6 @@
     <string name="a_propos">À propos</string>
     <string name="enseignante">Enseignante</string>
     <string name="taches_liees">Tâches liées</string>
-    <string name="semestre_1">Semestre 1</string>
     <string name="due_date">Due date</string>
     <string name="not_specified">Not specified</string>
     <string name="details_label">Détails</string>
@@ -268,4 +267,7 @@
     <string name="langue_enregistree_avec_succes">Langue enregistrée avec succès.</string>
     <string name="langue_actuelle">Langue actuelle</string>
     <string name="deconnexion_reussie">Déconnexion réussie.</string>
+    <string name="erreur_matiere_introuvable">Erreur: Matière introuvable</string>
+    <string name="action_irreversible">Cette action est irréversible.</string>
+    <string name="voulez_vous_vraiment_supprimer_tache">Voulez-vous vraiment supprimer « %s » ?</string>
 </resources>

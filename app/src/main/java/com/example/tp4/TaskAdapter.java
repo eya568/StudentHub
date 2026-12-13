@@ -65,12 +65,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         holder.tvSubtitle.setText(subtitle.toString());
 
-        boolean isCompleted = "Terminée".equalsIgnoreCase(task.getStatus())
-                || "Done".equalsIgnoreCase(task.getStatus())
-                || "Completed".equalsIgnoreCase(task.getStatus());
-
-        boolean isInProgress = "En cours".equalsIgnoreCase(task.getStatus())
-                || "In progress".equalsIgnoreCase(task.getStatus());
+        boolean isCompleted = task.isCompleted();
+        boolean isInProgress = task.isInProgress();
 
         if (holder.tvTaskStatusChip != null) {
             if (isInProgress) {
@@ -125,11 +121,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         );
 
         holder.ivCheckbox.setOnClickListener(v -> {
-            boolean currentCompleted = "Terminée".equalsIgnoreCase(task.getStatus())
-                    || "Done".equalsIgnoreCase(task.getStatus())
-                    || "Completed".equalsIgnoreCase(task.getStatus());
-
-            String newStatus = currentCompleted ? "À faire" : "Terminée";
+            boolean currentCompleted = task.isCompleted();
+            String newStatus = currentCompleted ? holder.itemView.getContext().getString(R.string.status_todo) : holder.itemView.getContext().getString(R.string.status_done);
             task.setStatus(newStatus);
 
             if (statusChangedListener != null) {
