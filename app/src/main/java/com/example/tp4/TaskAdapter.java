@@ -40,8 +40,8 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
         holder.tvTitle.setText(task.getTitle());
         holder.tvSubject.setText(task.getSubjectName());
         holder.tvDueDate.setText(task.getDueDate());
-        holder.tvPriority.setText(task.getPriority());
-        holder.tvStatus.setText(task.getStatus());
+        holder.tvPriority.setText(ValidationUtils.getLocalizedPriority(holder.itemView.getContext(), task.getPriority()));
+        holder.tvStatus.setText(ValidationUtils.getLocalizedStatus(holder.itemView.getContext(), task.getStatus()));
 
         holder.itemView.setOnClickListener(v -> {
             if (listener != null) {

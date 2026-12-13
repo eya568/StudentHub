@@ -114,4 +114,32 @@ public class ValidationUtils {
             throw new RuntimeException(ex);
         }
     }
+
+    public static String getLocalizedStatus(Context context, String status) {
+        if (status == null || status.isEmpty()) return context.getString(R.string.en_cours);
+        String s = status.toLowerCase().trim();
+        if (s.equals("à faire") || s.equals("a faire") || s.equals("to do") || s.equals("a_faire") || s.equals("todo")) {
+            return context.getString(R.string.a_faire);
+        } else if (s.equals("en cours") || s.equals("in progress") || s.equals("en_cours") || s.equals("inprogress")) {
+            return context.getString(R.string.en_cours);
+        } else if (s.equals("terminée") || s.equals("terminee") || s.equals("done") || s.equals("termine")) {
+            return context.getString(R.string.termine);
+        }
+        return status;
+    }
+
+    public static String getLocalizedPriority(Context context, String priority) {
+        if (priority == null || priority.isEmpty()) return context.getString(R.string.normale);
+        String p = priority.toLowerCase().trim();
+        if (p.equals("basse") || p.equals("low")) {
+            return context.getString(R.string.priority_low);
+        } else if (p.equals("moyenne") || p.equals("medium")) {
+            return context.getString(R.string.priority_medium);
+        } else if (p.equals("haute") || p.equals("high")) {
+            return context.getString(R.string.priority_high);
+        } else if (p.equals("normale") || p.equals("normal")) {
+            return context.getString(R.string.normale);
+        }
+        return priority;
+    }
 }

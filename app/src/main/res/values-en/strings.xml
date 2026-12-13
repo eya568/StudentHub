@@ -115,4 +115,10 @@
     <string name="doit_contenir_au_moins_2_caracteres">Must contain at least 2 characters</string>
     <string name="acc_der_mes_taches">Access my tasks</string>
     <string name="matiere_concernee">Concerned subject</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="priorit_lev_e">Priority : High</string>
+    <string name="statut_faire">Status : To do</string>
+    <string name="mati_re_d_veloppement_mobile">Subject : Mobile Development</string>
 </resources>

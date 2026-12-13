@@ -123,6 +123,9 @@
     <string name="doit_contenir_au_moins_2_caracteres">Doit contenir au moins 2 caractères</string>
     <string name="acc_der_mes_taches">Accéder à mes tâches</string>
     <string name="matiere_concernee">Matière concernée</string>
+    <string name="priority_low">Basse</string>
+    <string name="priority_medium">Moyenne</string>
+    <string name="priority_high">Haute</string>
 
 
 </resources>

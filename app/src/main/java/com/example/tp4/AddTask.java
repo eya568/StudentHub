@@ -21,7 +21,7 @@ import java.util.List;
 public class AddTask extends AppCompatActivity {
 
     private TextInputEditText etTitle, etDescription, etDueDate;
-    private MaterialAutoCompleteTextView spinnerMatiere, spinnerPriority;
+    private MaterialAutoCompleteTextView spinnerMatiere, spinnerPriority, spinnerStatus;
     private MaterialButton btnSaveTask;
 
     private DatabaseHelper dbHelper;
@@ -54,6 +54,7 @@ public class AddTask extends AppCompatActivity {
         etDueDate = findViewById(R.id.etDueDate);
         spinnerMatiere = findViewById(R.id.spinnerMatiere);
         spinnerPriority = findViewById(R.id.spinnerPriority);
+        spinnerStatus = findViewById(R.id.spinnerStatus);
         btnSaveTask = findViewById(R.id.btnSaveTask);
         Button btnBack = findViewById(R.id.btnBack);
         TextView tvTitleHeader = findViewById(R.id.tvAddTaskTitle);
@@ -64,10 +65,23 @@ public class AddTask extends AppCompatActivity {
         ArrayAdapter<String> priorityAdapter = new ArrayAdapter<>(
                 this,
                 R.layout.item_dropdown,
-                new String[]{"Basse", "Moyenne", "Haute"});
+                new String[]{
+                        getString(R.string.priority_low),
+                        getString(R.string.priority_medium),
+                        getString(R.string.priority_high)
+                });
         spinnerPriority.setAdapter(priorityAdapter);
         spinnerPriority.setOnItemClickListener((parent, view, position, id) -> {
             ValidationUtils.clearErrorOnField(spinnerPriority);
+        });
+
+        ArrayAdapter<String> statusAdapter = new ArrayAdapter<>(
+                this,
+                R.layout.item_dropdown,
+                new String[]{getString(R.string.a_faire), getString(R.string.en_cours), getString(R.string.termine)});
+        spinnerStatus.setAdapter(statusAdapter);
+        spinnerStatus.setOnItemClickListener((parent, view, position, id) -> {
+            ValidationUtils.clearErrorOnField(spinnerStatus);
         });
 
         if (isEditMode && taskId != -1) {
@@ -77,7 +91,8 @@ public class AddTask extends AppCompatActivity {
                 etTitle.setText(existingTask.getTitle());
                 etDescription.setText(existingTask.getDescription());
                 etDueDate.setText(existingTask.getDueDate());
-                spinnerPriority.setText(existingTask.getPriority(), false);
+                spinnerPriority.setText(existingTask.getPriority() != null ? ValidationUtils.getLocalizedPriority(this, existingTask.getPriority()) : getString(R.string.priority_medium), false);
+                spinnerStatus.setText(existingTask.getStatus() != null ? ValidationUtils.getLocalizedStatus(this, existingTask.getStatus()) : getString(R.string.en_cours), false);
                 selectedSubjectId = existingTask.getSubjectId();
                 for (Matiere m : matieres) {
                     if (m.getId() == selectedSubjectId) {
@@ -89,6 +104,7 @@ public class AddTask extends AppCompatActivity {
             }
         } else {
             if (tvTitleHeader != null) tvTitleHeader.setText(R.string.nouvelle_t_che);
+            spinnerStatus.setText(getString(R.string.a_faire), false);
             btnSaveTask.setText(R.string.enregistrer);
         }
 
@@ -178,13 +194,18 @@ public class AddTask extends AppCompatActivity {
             ValidationUtils.clearErrorOnField(spinnerPriority);
         }
 
+        String status = spinnerStatus.getText() != null ? spinnerStatus.getText().toString().trim() : "";
+        if (TextUtils.isEmpty(status)) {
+            status = getString(R.string.a_faire);
+        }
+
         Task task = new Task(
                 isEditMode ? taskId : 0,
                 title,
                 description,
                 dueDate,
                 priority,
-                existingTask != null ? existingTask.getStatus() : getString(R.string.en_cours),
+                status,
                 selectedSubjectId,
                 userId
         );

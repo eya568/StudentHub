@@ -78,8 +78,8 @@ public class TaskDetailsActivity extends AppCompatActivity {
                     ? task.getDescription() : getString(R.string.aucune_description));
             tvSubject.setText(task.getSubjectName() != null ? task.getSubjectName() : getString(R.string.non_renseign));
             tvDueDate.setText(task.getDueDate() != null ? task.getDueDate() : getString(R.string.non_d_finie));
-            tvPriority.setText(task.getPriority() != null ? task.getPriority() : getString(R.string.normale));
-            tvStatus.setText(task.getStatus() != null ? task.getStatus() : getString(R.string.en_cours));
+            tvPriority.setText(task.getPriority() != null ? ValidationUtils.getLocalizedPriority(this, task.getPriority()) : getString(R.string.normale));
+            tvStatus.setText(task.getStatus() != null ? ValidationUtils.getLocalizedStatus(this, task.getStatus()) : getString(R.string.en_cours));
         } else {
             Toast.makeText(this, R.string.t_che_introuvable, Toast.LENGTH_SHORT).show();
             finish();
